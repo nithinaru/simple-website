@@ -83,7 +83,7 @@ const pen = (colour: string, seed: number, weight = 1.2) => ({
   strokeWidth: weight,
 });
 
-/** one stroke along the top of some hills, a little past both ends */
+/** one stroke along the top of some hills, end to end */
 const ridge = (
   wide: number,
   tall: number,
@@ -92,7 +92,11 @@ const ridge = (
   seed: number,
 ) => {
   const top: [number, number][] = [];
-  for (let x = -30; x <= wide + 30; x += 46) top.push([x, n(tall - at(x))]);
+  const steps = Math.round(wide / 46);
+  for (let i = 0; i <= steps; i++) {
+    const x = (i * wide) / steps;
+    top.push([n(x), n(tall - at(x))]);
+  }
   return gen.curve(top, pen(colour, seed, 1.3));
 };
 
@@ -129,8 +133,8 @@ const BUILD: { bridge: (season: Season) => Built } = {
       zig += ` L ${x + 5} ${floor + 1.5} L ${x + 10} ${floor + 7}`;
     }
     const built: Drawable[] = [
-      gen.line(-12, floor + 1, span + 12, floor + 1, paint(1, 1.7)),
-      gen.line(-12, floor + 7, span + 12, floor + 7, paint(2, 1.1)),
+      gen.line(0, floor + 1, span, floor + 1, paint(1, 1.7)),
+      gen.line(0, floor + 7, span, floor + 7, paint(2, 1.1)),
       gen.path(zig, { ...paint(3, 0.7), roughness: 0.4 }),
     ];
 
@@ -406,7 +410,7 @@ const BUILD: { bridge: (season: Season) => Built } = {
     const sun: Drawable[] = [];
     const gulls: Drawable[] = [];
     if (season === "summer") {
-      const [sx, sy] = [1180, 26];
+      const [sx, sy] = [330, 26];
       sun.push(
         gen.circle(sx, sy, 22, {
           ...hatch(YELLOW, 501, 1.6),
@@ -816,9 +820,15 @@ export function Scene({ show }: { show: boolean }) {
             style={{ width: `calc(var(--u) * ${s.wide}px)` }}
             aria-hidden="true"
           >
-            {/* drawn once; the copies beside it point back at the first */}
+            {/* drawn once; the copies beside it point back at the first.
+                anything hanging over either end of the drawing is drawn
+                again over the other end, so nothing is cut at the seams */}
             {i === 0 ? (
-              <g id={`strip-${key}`}>{s.art}</g>
+              <g id={`strip-${key}`}>
+                <g id={`strip-${key}-art`}>{s.art}</g>
+                <use href={`#strip-${key}-art`} x={-s.wide} />
+                <use href={`#strip-${key}-art`} x={s.wide} />
+              </g>
             ) : (
               <use href={`#strip-${key}`} />
             )}
