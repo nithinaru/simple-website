@@ -836,6 +836,27 @@ html {
   }
 }
 
+/* winter: snow comes down slower and barely turns */
+.v2 .leaves[data-snow] .leaf svg {
+  animation-name: snow-sway;
+}
+
+@keyframes snow-sway {
+  from {
+    rotate: -20deg;
+    translate: -5px 0;
+  }
+  to {
+    rotate: 25deg;
+    translate: 5px 0;
+  }
+}
+
+/* the fog sits over the bridge but you can still see through it */
+.v2 .scene[data-season="fog"] .scene-strip:last-of-type {
+  opacity: 0.75;
+}
+
 @keyframes leaf-turn {
   from {
     rotate: -55deg;

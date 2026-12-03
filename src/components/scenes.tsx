@@ -27,6 +27,20 @@ const YELLOW = "#fdb515";
 const PENCIL = "#9c9c9c";
 const GREEN = "#2f8f5b";
 const AUTUMN = [ORANGE, YELLOW, "#a34a1e", "#e0861f"];
+const ICE = "#7fa6d6"; // snow, drawn in a pale blue pencil on the white page
+const PINE = "#2c6e49";
+const FOG = "#b9c3cf";
+const BULBS = [ORANGE, YELLOW, BLUE, GREEN, "#d6336c"];
+
+/*
+ * the season the scene is dressed for. autumn is what the site shows; the
+ * winter ones are options to look at, picked with ?winter= in the address:
+ *   snow    snowfall, pines with snow on them, snowmen in the road
+ *   fog     karl the fog rolling through, cypresses, dungeness crabs
+ *   lights  lights strung along the cable, lit pines, presents in the road
+ */
+export type Season = "fall" | "snow" | "fog" | "lights";
+const SEASONS: Season[] = ["fall", "snow", "fog", "lights"];
 
 const WAVE = Math.PI * 2;
 
@@ -88,8 +102,8 @@ type Built = {
   strips: Strip[];
 };
 
-const BUILD: { bridge: () => Built } = {
-  bridge() {
+const BUILD: { bridge: (season: Season) => Built } = {
+  bridge(season) {
     const tall = 142;
     const ground = 37; // the roadway is a long way above the water
     const floor = tall - ground;
@@ -146,6 +160,13 @@ const BUILD: { bridge: () => Built } = {
         // and the cap the cable sits on
         gen.rectangle(cx - 2.8, top - 4, 5.6, 4, paint(34 + side, 1.1)),
       );
+      if (season === "snow")
+        built.push(
+          gen.path(
+            `M ${cx - 4} ${top - 4} Q ${cx - 2} ${top - 9} ${cx} ${top - 7.5} Q ${cx + 2.5} ${top - 9.5} ${cx + 4} ${top - 4}`,
+            pen(ICE, 36 + side, 1.1),
+          ),
+        );
     }
     // the four portals between the legs above the road
     // solid bands, deepest at the bottom, each with a rib across it
@@ -193,6 +214,34 @@ const BUILD: { bridge: () => Built } = {
           roughness: 0.35,
         }),
       );
+    }
+    if (season === "lights") {
+      // a string of bulbs hung along the cable, a little below it
+      const bulb = dice(9);
+      for (let x = 8, i = 0; x < span - 4; x += 15, i++) {
+        if (Math.abs(x - mid) < 14) continue;
+        built.push(
+          gen.circle(n(x), n(cable(x) + 3.2), 3.4, {
+            ...hatch(BULBS[i % BULBS.length], 600 + i, 0.9),
+            strokeWidth: 0.8,
+            roughness: 0.6 + bulb() * 0.4,
+          }),
+        );
+      }
+    }
+    if (season === "snow") {
+      // snow along the road and on the tops of the portals
+      let drift = `M -12 ${floor + 0.6}`;
+      for (let x = -12; x < span + 12; x += 9)
+        drift += ` Q ${x + 4.5} ${floor - 2.2} ${x + 9} ${floor + 0.6}`;
+      built.push(gen.path(drift, { ...pen(ICE, 70, 0.9), roughness: 0.5 }));
+      for (const y of [floor - 41, floor - 67, floor - 86])
+        built.push(
+          gen.path(
+            `M ${mid - 8} ${y} Q ${mid - 3} ${y - 3.5} ${mid} ${y - 2} Q ${mid + 4} ${y - 4} ${mid + 8} ${y}`,
+            pen(ICE, 72 + y, 0.9),
+          ),
+        );
     }
     // the pier it stands on in the water
     built.push(
@@ -259,23 +308,104 @@ const BUILD: { bridge: () => Built } = {
       gen.line(x - 27, sea - 15, x - 27, sea - 25, pen(PENCIL, 94, 0.9)),
       gen.rectangle(x - 30, sea - 29, 6, 4, pen(PENCIL, 95, 0.9)),
     ];
-    // the headlands, and the autumn trees along the top of them
+    // the headlands, and the trees along the top of them
     const hills = (x: number) =>
       50 +
       13 * Math.sin((WAVE * x) / 800 + 1) +
       7 * Math.sin((WAVE * x) / (1600 / 3) + 2.2);
     const trees: Drawable[] = [];
     const grow = dice(77);
-    for (let x = 12; x < 1590; x += 13 + grow() * 30) {
+    for (
+      let x = 12;
+      x < 1590;
+      x += (season === "fog" ? 30 : 13) + grow() * 30
+    ) {
       const r = 4.5 + grow() * 4.5;
       const y = tall - hills(x);
-      const colour = AUTUMN[Math.floor(grow() * AUTUMN.length)];
-      trees.push(
-        gen.line(n(x), n(y + 1), n(x), n(y - r * 0.9), pen(PENCIL, 5, 0.8)),
-        gen.circle(n(x), n(y - r * 1.5), n(r * 2), {
-          ...hatch(colour, Math.round(x), 1.5),
-          strokeWidth: 0.8,
-        }),
+      const seed = Math.round(x);
+      if (season === "fall") {
+        const colour = AUTUMN[Math.floor(grow() * AUTUMN.length)];
+        trees.push(
+          gen.line(n(x), n(y + 1), n(x), n(y - r * 0.9), pen(PENCIL, 5, 0.8)),
+          gen.circle(n(x), n(y - r * 1.5), n(r * 2), {
+            ...hatch(colour, seed, 1.5),
+            strokeWidth: 0.8,
+          }),
+        );
+      } else if (season === "fog") {
+        // a monterey cypress, flattened and leaning away from the sea wind
+        const lean = r * 0.8;
+        trees.push(
+          gen.path(
+            `M ${n(x)} ${n(y + 1)} Q ${n(x + lean * 0.3)} ${n(y - r)} ${n(x + lean)} ${n(y - r * 1.7)}`,
+            pen(PENCIL, 5, 0.9),
+          ),
+          gen.ellipse(n(x + lean), n(y - r * 2), n(r * 3.4), n(r * 1.3), {
+            ...hatch("#3f6b52", seed, 1.6),
+            strokeWidth: 0.8,
+            hachureAngle: -12,
+          }),
+        );
+      } else {
+        // a pine: a tall triangle on a short trunk
+        const t = y - r * 2.9;
+        trees.push(
+          gen.line(n(x), n(y + 1), n(x), n(y - r * 0.5), pen(PENCIL, 5, 0.8)),
+          gen.polygon(
+            [
+              [n(x - r), n(y - r * 0.4)],
+              [n(x), n(t)],
+              [n(x + r), n(y - r * 0.4)],
+            ],
+            { ...hatch(PINE, seed, 1.5), strokeWidth: 0.8 },
+          ),
+        );
+        if (season === "snow")
+          trees.push(
+            gen.path(
+              `M ${n(x - r * 0.55)} ${n(t + r * 1.4)} L ${n(x - r * 0.25)} ${n(t + r * 1.15)} L ${n(x)} ${n(t + r * 1.45)} L ${n(x + r * 0.25)} ${n(t + r * 1.15)} L ${n(x + r * 0.55)} ${n(t + r * 1.4)}`,
+              pen(ICE, seed + 1, 0.9),
+            ),
+          );
+        else
+          for (let k = 0; k < 3; k++) {
+            const up = 0.7 + k * 0.6;
+            trees.push(
+              gen.circle(
+                n(x + (k % 2 ? 0.35 : -0.3) * r * (1.1 - k * 0.3)),
+                n(y - r * up),
+                2.4,
+                {
+                  ...hatch(BULBS[(seed + k) % BULBS.length], seed + k, 0.8),
+                  strokeWidth: 0.6,
+                },
+              ),
+            );
+          }
+      }
+    }
+    // karl the fog: long low banks, scribbled flat, rolling in off the sea
+    const fog: Drawable[] = [];
+    const bank = dice(13);
+    for (let x = 60; x < 1400; x += 170 + bank() * 200) {
+      fog.push(
+        gen.ellipse(
+          n(x),
+          n(22 + bank() * 48),
+          n(220 + bank() * 260),
+          n(12 + bank() * 14),
+          {
+            seed: Math.round(x),
+            roughness: 1.4,
+            stroke: FOG,
+            strokeWidth: 0.7,
+            fill: FOG,
+            fillStyle: "hachure",
+            hachureGap: 3.4,
+            fillWeight: 0.8,
+            hachureAngle: -4,
+          },
+        ),
       );
     }
     return {
@@ -301,6 +431,9 @@ const BUILD: { bridge: () => Built } = {
         },
         { wide: 600, drift: 0.3, art: <Paths shapes={water} /> },
         { wide: span, drift: 1, art: <Paths shapes={built} /> },
+        ...(season === "fog"
+          ? [{ wide: 1400, drift: 0.55, art: <Paths shapes={fog} /> }]
+          : []),
       ],
     };
   },
@@ -315,13 +448,25 @@ const leaf = (colour: string, seed: number): Drawable[] => [
   gen.line(12, 4, 12, 23.5, pen(colour, seed + 1, 1.1)),
 ];
 
-/** leaves coming down through the scene, blown back the way she came */
-function Leaves({ count }: { count: number }) {
+/* a snowflake: three strokes crossed */
+const flake = (seed: number): Drawable[] =>
+  [0, 60, 120].map((a, k) => {
+    const r = (a * Math.PI) / 180;
+    const dx = n(Math.cos(r) * 8);
+    const dy = n(Math.sin(r) * 8);
+    return gen.line(12 - dx, 12 - dy, 12 + dx, 12 + dy, {
+      ...pen(ICE, seed + k, 1.6),
+      roughness: 0.5,
+    });
+  });
+
+/** leaves (or snow) coming down through the scene, blown back the way she came */
+function Leaves({ count, snow }: { count: number; snow?: boolean }) {
   const roll = dice(19);
   return (
-    <div className="leaves">
+    <div className="leaves" data-snow={snow ? "" : undefined}>
       {Array.from({ length: count }, (_, i) => {
-        const fall = 5 + roll() * 5; // seconds down
+        const fall = (snow ? 8 : 5) + roll() * 5; // seconds down
         return (
           <span
             // biome-ignore lint/suspicious/noArrayIndexKey: a fixed handful
@@ -330,16 +475,22 @@ function Leaves({ count }: { count: number }) {
             style={
               {
                 "--x": `${n(roll() * 118 - 4)}%`,
-                "--s": `${n(9 + roll() * 6)}px`,
+                "--s": `${n(snow ? 6 + roll() * 6 : 9 + roll() * 6)}px`,
                 "--d": `${n(fall)}s`,
                 "--delay": `${n(-roll() * fall)}s`,
                 "--w": `${n(1.1 + roll() * 1.6)}s`,
-                "--blow": `${Math.round(-240 * (0.5 + roll()))}px`,
+                "--blow": `${Math.round((snow ? -120 : -240) * (0.5 + roll()))}px`,
               } as React.CSSProperties
             }
           >
             <svg viewBox="0 0 24 24" aria-hidden="true">
-              <Paths shapes={leaf(AUTUMN[i % AUTUMN.length], 200 + i)} />
+              <Paths
+                shapes={
+                  snow
+                    ? flake(200 + i)
+                    : leaf(AUTUMN[i % AUTUMN.length], 200 + i)
+                }
+              />
             </svg>
           </span>
         );
@@ -350,18 +501,67 @@ function Leaves({ count }: { count: number }) {
 
 const HURDLES = 4; // how many can be on the road at once
 
-// something in the road to jump
-const PUMPKIN: Drawable[] = [
-  gen.ellipse(8, 9, 14, 9.5, { ...hatch(ORANGE, 311, 1.5), strokeWidth: 1.2 }),
-  gen.ellipse(8, 9, 6, 9.5, pen(ORANGE, 312, 0.9)),
-  gen.line(8, 4.4, 9.2, 1.4, pen(GREEN, 313, 1.5)),
-];
+// something in the road to jump, for each season; each fits a 16 x 14 box
+const HURDLE: Record<Season, Drawable[]> = {
+  fall: [
+    gen.ellipse(8, 9, 14, 9.5, {
+      ...hatch(ORANGE, 311, 1.5),
+      strokeWidth: 1.2,
+    }),
+    gen.ellipse(8, 9, 6, 9.5, pen(ORANGE, 312, 0.9)),
+    gen.line(8, 4.4, 9.2, 1.4, pen(GREEN, 313, 1.5)),
+  ],
+  // a snowman with a carrot nose and a hat
+  snow: [
+    gen.circle(8, 9.8, 8.4, { ...hatch(ICE, 321, 1.7), strokeWidth: 1.5 }),
+    gen.circle(8, 4.4, 5.4, { ...hatch(ICE, 322, 1.7), strokeWidth: 1.5 }),
+    gen.line(8.6, 4.6, 12, 5.2, pen(ORANGE, 323, 1.4)),
+    gen.rectangle(6, -0.6, 4, 3, {
+      ...hatch("#3a3a3a", 324, 1),
+      strokeWidth: 0.9,
+    }),
+    gen.line(4.6, 2.2, 11.4, 2.2, pen("#3a3a3a", 325, 1.1)),
+  ],
+  // a dungeness crab, out of season on the road
+  fog: [
+    gen.ellipse(8, 9.5, 11, 6.5, {
+      ...hatch(ORANGE, 331, 1.3),
+      strokeWidth: 1.1,
+    }),
+    gen.path("M 3 8.5 Q 0.5 6 2 3.5", pen(ORANGE, 332, 1.1)),
+    gen.path("M 13 8.5 Q 15.5 6 14 3.5", pen(ORANGE, 333, 1.1)),
+    gen.circle(2, 3.2, 2.6, hatch(ORANGE, 334, 1)),
+    gen.circle(14, 3.2, 2.6, hatch(ORANGE, 335, 1)),
+    gen.line(4, 11.5, 1.5, 13.5, pen(ORANGE, 336, 0.9)),
+    gen.line(12, 11.5, 14.5, 13.5, pen(ORANGE, 337, 0.9)),
+  ],
+  // a present
+  lights: [
+    gen.rectangle(2, 5, 12, 8.5, {
+      ...hatch(BLUE, 341, 1.5),
+      strokeWidth: 1.1,
+    }),
+    gen.line(8, 5, 8, 13.5, pen(YELLOW, 342, 1.8)),
+    gen.line(2, 9, 14, 9, pen(YELLOW, 343, 1.8)),
+    gen.path(
+      "M 8 5 Q 4.5 1 5 4.5 Q 6 5.2 8 5 Q 11.5 1 11 4.5 Q 10 5.2 8 5",
+      pen(ORANGE, 344, 1.2),
+    ),
+  ],
+};
 
 export function Scene({ show }: { show: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const riderRef = useRef<HTMLSpanElement>(null);
   const [width, setWidth] = useState(0);
-  const built = useMemo(() => BUILD.bridge(), []);
+  // which season to dress the scene for: autumn unless ?winter= says
+  const [season, setSeason] = useState<Season>("fall");
+  useEffect(() => {
+    const pick = new URLSearchParams(window.location.search).get("winter");
+    const want = (pick === "" ? "snow" : pick) as Season;
+    if (want && want !== "fall" && SEASONS.includes(want)) setSeason(want);
+  }, []);
+  const built = useMemo(() => BUILD.bridge(season), [season]);
 
   useEffect(() => {
     const scene = ref.current;
@@ -588,6 +788,7 @@ export function Scene({ show }: { show: boolean }) {
       ref={ref}
       className="scene"
       data-scene="bridge"
+      data-season={season}
       data-show={show ? "" : undefined}
       aria-hidden="true"
       style={
@@ -598,7 +799,13 @@ export function Scene({ show }: { show: boolean }) {
       }
     >
       {built.strips.map(strip)}
-      <Leaves count={16} />
+      {season !== "fog" && (
+        <Leaves
+          key={season}
+          count={season === "fall" ? 16 : season === "snow" ? 46 : 20}
+          snow={season !== "fall"}
+        />
+      )}
       {Array.from({ length: HURDLES }, (_, i) => (
         <svg
           // biome-ignore lint/suspicious/noArrayIndexKey: a fixed few
@@ -607,7 +814,7 @@ export function Scene({ show }: { show: boolean }) {
           viewBox="0 0 16 14"
           aria-hidden="true"
         >
-          <Paths shapes={PUMPKIN} />
+          <Paths shapes={HURDLE[season]} />
         </svg>
       ))}
       <span ref={riderRef} className="rider">
