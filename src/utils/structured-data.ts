@@ -188,7 +188,7 @@ const person = {
   familyName: "Aruswamy",
   url: SITE_URL,
   email: AUTHOR_EMAIL,
-  image: `${SITE_URL}/og.png`,
+  image: `${SITE_URL}/share.png`,
   jobTitle: "Operations Researcher & Student",
   description: SITE_DESCRIPTION,
   worksFor: currentEmployers,

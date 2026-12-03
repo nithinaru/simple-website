@@ -63,7 +63,7 @@ export default function App({ Component, pageProps, router }: AppProps) {
         <meta property="og:locale" content="en_US" />
         <meta property="og:title" content={title} />
         <meta property="og:description" content={description} />
-        <meta property="og:image" content={`${SITE_URL}/og.png`} />
+        <meta property="og:image" content={`${SITE_URL}/share.png`} />
         <meta property="og:image:width" content="1200" />
         <meta property="og:image:height" content="630" />
         <meta property="og:image:alt" content={SHARE_IMAGE_ALT} />
@@ -79,7 +79,7 @@ export default function App({ Component, pageProps, router }: AppProps) {
         <meta name="twitter:creator" content={TWITTER_HANDLE} />
         <meta name="twitter:title" content={title} />
         <meta name="twitter:description" content={description} />
-        <meta name="twitter:image" content={`${SITE_URL}/og.png`} />
+        <meta name="twitter:image" content={`${SITE_URL}/share.png`} />
         <meta name="twitter:image:alt" content={SHARE_IMAGE_ALT} />
 
         <script
