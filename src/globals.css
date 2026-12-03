@@ -854,7 +854,7 @@ html {
 
 /* the fog sits over the bridge but you can still see through it */
 .v2 .scene[data-season="summer"] .scene-strip:last-of-type {
-  opacity: 0.75;
+  opacity: 0.6;
 }
 
 @keyframes leaf-turn {

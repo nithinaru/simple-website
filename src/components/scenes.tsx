@@ -37,7 +37,7 @@ const BLOSSOM = ["#ec7fa6", "#f4a6c0", "#d6336c"];
 /*
  * the season the scene is dressed for, from the date (northern, by month):
  *   spring  march-may      blossom on the hills, poppies, petals, eggs
- *   summer  june-august    karl the fog rolling in, cypresses, crabs
+ *   summer  june-august    sun, gulls, a little fog, cypresses, crabs
  *   fall    september-nov  autumn trees, leaves coming down, pumpkins
  *   winter  december-feb   lights strung along the cable, lit pines, snow,
  *                          snowmen
@@ -378,16 +378,16 @@ const BUILD: { bridge: (season: Season) => Built } = {
         }
       }
     }
-    // karl the fog: long low banks, scribbled flat, rolling in off the sea
+    // karl the fog: a few thin banks, scribbled flat, drifting in off the sea
     const fog: Drawable[] = [];
     const bank = dice(13);
-    for (let x = 60; x < 1400; x += 170 + bank() * 200) {
+    for (let x = 160; x < 1400; x += 480 + bank() * 260) {
       fog.push(
         gen.ellipse(
           n(x),
-          n(22 + bank() * 48),
-          n(220 + bank() * 260),
-          n(12 + bank() * 14),
+          n(46 + bank() * 26),
+          n(200 + bank() * 180),
+          n(7 + bank() * 6),
           {
             seed: Math.round(x),
             roughness: 1.4,
@@ -402,6 +402,41 @@ const BUILD: { bridge: (season: Season) => Built } = {
         ),
       );
     }
+    // summer: the sun up over the headlands, and gulls over the water
+    const sun: Drawable[] = [];
+    const gulls: Drawable[] = [];
+    if (season === "summer") {
+      const [sx, sy] = [1180, 26];
+      sun.push(
+        gen.circle(sx, sy, 22, {
+          ...hatch(YELLOW, 501, 1.6),
+          strokeWidth: 1.2,
+        }),
+      );
+      for (let k = 0; k < 10; k++) {
+        const a = (k / 10) * WAVE;
+        sun.push(
+          gen.line(
+            n(sx + Math.cos(a) * 15),
+            n(sy + Math.sin(a) * 15),
+            n(sx + Math.cos(a) * 21),
+            n(sy + Math.sin(a) * 21),
+            pen(YELLOW, 510 + k, 1.3),
+          ),
+        );
+      }
+      const fly = dice(23);
+      for (let x = 120; x < 1250; x += 170 + fly() * 220) {
+        const y = 28 + fly() * 34;
+        const w = 4 + fly() * 2.5;
+        gulls.push(
+          gen.path(
+            `M ${n(x - w)} ${n(y - 1.5)} Q ${n(x - w / 2)} ${n(y - 3.5)} ${n(x)} ${n(y)} Q ${n(x + w / 2)} ${n(y - 3.5)} ${n(x + w)} ${n(y - 1.5)}`,
+            pen(PENCIL, 520 + Math.round(x), 1),
+          ),
+        );
+      }
+    }
     return {
       tall,
       ground,
@@ -411,7 +446,9 @@ const BUILD: { bridge: (season: Season) => Built } = {
           wide: 1600,
           drift: 0.03,
           art: (
-            <Paths shapes={[ridge(1600, tall, hills, PENCIL, 3), ...trees]} />
+            <Paths
+              shapes={[...sun, ridge(1600, tall, hills, PENCIL, 3), ...trees]}
+            />
           ),
         },
         {
@@ -419,7 +456,12 @@ const BUILD: { bridge: (season: Season) => Built } = {
           drift: 0.1,
           art: (
             <Paths
-              shapes={[...boat(300, 70), ...rock(640), ...boat(1040, 80)]}
+              shapes={[
+                ...gulls,
+                ...boat(300, 70),
+                ...rock(640),
+                ...boat(1040, 80),
+              ]}
             />
           ),
         },
