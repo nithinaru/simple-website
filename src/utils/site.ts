@@ -3,7 +3,7 @@ export const SITE_TITLE = "Nithin Aruswamy";
 export const AUTHOR_EMAIL = "nithin.alaska@gmail.com";
 // the line under the title in a search result; it says what the page says
 export const SITE_DESCRIPTION =
-  "Currently on a gap year from UC Berkeley, exploring human-computer interaction & RL. He's visited 50+ countries & is a #1 Amazon new release author.";
+  "Nithin Aruswamy is currently on a gap year from UC Berkeley, exploring human-computer interaction & RL. He's visited 50+ countries & is a #1 Amazon new release author.";
 export const TWITTER_HANDLE = "@nithinaru";
 // what the share image shows, for anyone who can't see it
 export const SHARE_IMAGE_ALT =
