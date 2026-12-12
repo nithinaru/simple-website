@@ -45,6 +45,8 @@ type Link = {
   preview?: string;
   /** the page moves: there's a looping clip beside the screenshot */
   moving?: boolean;
+  /** a link, but without the drawn underline */
+  plain?: boolean;
 };
 /** a phrase that opens the socials when hovered */
 type Net = { net: string };
@@ -86,8 +88,11 @@ const COPY: Token[][] = [
     ", and breaking AI agents at ",
     {
       text: "Idler",
+      href: "https://idler.ai/",
       logo: "idler.ai",
+      preview: "idler-widget-factory",
       moving: true,
+      plain: true,
     },
     " (YC S25).",
   ],
@@ -382,7 +387,7 @@ export default function Home() {
           </span>
         ) : null}
         <span
-          className={l.href ? "lnk-t" : undefined}
+          className={l.href && !l.plain ? "lnk-t" : undefined}
           style={{ "--pen": underline(seed) } as React.CSSProperties}
         >
           <span className={l.wordless ? "tx sr-only" : "tx"}>{l.text}</span>
