@@ -86,9 +86,7 @@ const COPY: Token[][] = [
     ", and breaking AI agents at ",
     {
       text: "Idler",
-      href: "https://idler.ai/",
       logo: "idler.ai",
-      preview: "idler-widget-factory",
       moving: true,
     },
     " (YC S25).",
