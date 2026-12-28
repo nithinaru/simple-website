@@ -13,15 +13,15 @@ const SAID =
   );
 const KEY = SAID.indexOf("Warfarin");
 const STEPS = [
-  "voice",
-  "structure",
-  "history",
-  "diagnosis",
-  "plan",
-  "drug check",
-  "safety",
-  "supervisor",
-  "doctor",
+  "Voice",
+  "Structure",
+  "History",
+  "Diagnosis",
+  "Plan",
+  "Drug check",
+  "Safety",
+  "Supervisor",
+  "Doctor",
 ];
 const STRIKE = [
   gen.line(2, 11, 98, 9, {

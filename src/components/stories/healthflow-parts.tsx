@@ -143,17 +143,17 @@ export function Filling() {
 
 /* the log's own entries, and whether each still matches its fingerprint */
 const LOG = [
-  ["voice", true],
-  ["structuring", false],
-  ["history", true],
-  ["diagnosis", false],
-  ["planner", false],
-  ["drug check", true],
-  ["safety", true],
-  ["supervisor", true],
-  ["nurse", false],
-  ["care plan", false],
-  ["finished", true],
+  ["Voice", true],
+  ["Structuring", false],
+  ["History", true],
+  ["Diagnosis", false],
+  ["Planner", false],
+  ["Drug check", true],
+  ["Safety", true],
+  ["Supervisor", true],
+  ["Nurse", false],
+  ["Care plan", false],
+  ["Finished", true],
 ] as const;
 
 export function Log() {

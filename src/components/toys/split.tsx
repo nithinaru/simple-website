@@ -390,7 +390,7 @@ export function Split({ mini }: { mini?: boolean }) {
           <div className="toy-row split-say">
             <output data-ok={answer ? undefined : false}>
               {answer
-                ? `calmest split that fits. it swings about ${(Math.sqrt(answer.risk) * 100).toFixed(1)}% a year.`
+                ? `Calmest split that fits. It swings about ${(Math.sqrt(answer.risk) * 100).toFixed(1)}% a year.`
                 : `these can't all be true: ${words.join(" + ")}.`}
             </output>
             {fix ? (

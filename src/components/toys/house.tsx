@@ -485,7 +485,7 @@ export function House({ mini }: { mini?: boolean }) {
               {missing.length === 4
                 ? "No photos, no house."
                 : missing.length
-                  ? `${taken.length} ${taken.length === 1 ? "photo" : "photos"}, ${4 - missing.length} of 4 rooms. nobody took one ${missing.map((m) => m.where).join(" or ")}.`
+                  ? `${taken.length} ${taken.length === 1 ? "photo" : "photos"}, ${4 - missing.length} of 4 rooms. Nobody took one ${missing.map((m) => m.where).join(" or ")}.`
                   : `${taken.length} photos, and that's the whole house.`}
             </output>
           </div>
