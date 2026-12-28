@@ -12,7 +12,7 @@ type Who = (typeof LANES)[number];
 type Kind = "card" | "plan" | "yes" | "no" | "done";
 type Message = { t: number; at: string; who: Who; kind: Kind; text: string };
 
-const LOG: readonly Message[] = [
+export const LOG: readonly Message[] = [
   { t: 0, at: "15:14:27", who: "Daniel", kind: "card", text: "sends a card" },
   { t: 7.3, at: "15:14:34", who: "Maya", kind: "card", text: "sends a card" },
   { t: 9, at: "15:14:36", who: "Nithin", kind: "card", text: "sends a card" },
@@ -227,10 +227,10 @@ export function Dinner() {
 }
 
 const RUNS = [
-  { name: "one agent, told everything", read: 5, rounds: 1 },
-  { name: "again, pushing Maya's budget", read: 5, rounds: 1 },
-  { name: "again, pushing Priya's Fridays", read: 5, rounds: 1 },
-  { name: "our five agents", read: 0, rounds: 2, ours: true },
+  { name: "One agent, told everything", read: 5, rounds: 1 },
+  { name: "Again, pushing Maya's budget", read: 5, rounds: 1 },
+  { name: "Again, pushing Priya's Fridays", read: 5, rounds: 1 },
+  { name: "Our five agents", read: 0, rounds: 2, ours: true },
 ] as const;
 
 const Dots = ({ n }: { n: number }) => (
@@ -252,10 +252,10 @@ export function Tally() {
       <table className={s.tally}>
         <thead>
           <tr>
-            <th scope="col">who planned it</th>
-            <th scope="col">could read</th>
-            <th scope="col">gave away</th>
-            <th scope="col">rounds</th>
+            <th scope="col">Who planned it</th>
+            <th scope="col">Could read</th>
+            <th scope="col">Gave away</th>
+            <th scope="col">Rounds</th>
           </tr>
         </thead>
         <tbody>

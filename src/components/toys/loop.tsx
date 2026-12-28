@@ -10,11 +10,11 @@ import { still, useFrame } from "./use-frame";
  */
 
 const PARTS = [
-  { name: "budget", what: "when to stop polishing" },
-  { name: "sampling", what: "how adventurous it gets" },
-  { name: "reading", what: "the notes it reads first" },
-  { name: "model", what: "the model itself" },
-  { name: "checking", what: "how it checks its own page" },
+  { name: "Budget", what: "when to stop polishing" },
+  { name: "Sampling", what: "how adventurous it gets" },
+  { name: "Reading", what: "the notes it reads first" },
+  { name: "Model", what: "the model itself" },
+  { name: "Checking", what: "how it checks its own page" },
 ] as const;
 
 // which part is broken each time round, and which one only looks like it
@@ -132,13 +132,13 @@ export function Loop({ mini }: { mini?: boolean }) {
   const happy = found || phase === "again";
   const say =
     phase === "fail"
-      ? "it broke"
+      ? "It broke"
       : phase === "again"
-        ? "go again"
+        ? "Go again"
         : phase === "rewrite"
-          ? "rewrite it"
+          ? "Rewrite it"
           : found
-            ? "found it"
+            ? "Found it"
             : "swap a part";
 
   return (
@@ -217,10 +217,10 @@ export function Loop({ mini }: { mini?: boolean }) {
           opacity={pair ? 1 : 0}
         >
           <text x="321" y="136" style={{ fontSize: 12 }}>
-            part swapped
+            Part swapped
           </text>
           <text x="321" y="282" style={{ fontSize: 12 }}>
-            nothing changed
+            Nothing changed
           </text>
         </g>
 
@@ -229,7 +229,7 @@ export function Loop({ mini }: { mini?: boolean }) {
             {say}
           </text>
           <text x="234" y="135" style={{ fontSize: 12 }} fill="#767676">
-            loop
+            Loop
           </text>
           <text x="234" y="168" style={{ fontSize: 34 }} fill={BLUE}>
             {loop}
@@ -268,19 +268,19 @@ export function Loop({ mini }: { mini?: boolean }) {
             <output data-ok={phase === "swap" ? found : undefined}>
               {phase === "swap" && on !== null
                 ? found
-                  ? `only the swapped one passed. it's ${PARTS[on].name}: ${PARTS[on].what}`
+                  ? `Only the swapped one passed. it's ${PARTS[on].name}: ${PARTS[on].what}`
                   : lucky
-                    ? "both passed. that's luck, so no credit"
-                    : `still broken. not ${PARTS[on].name}`
+                    ? "Both passed. that's luck, so no credit"
+                    : `Still broken. not ${PARTS[on].name}`
                 : phase === "fail"
-                  ? "a page came out broken. swap one part."
+                  ? "A page came out broken. swap one part."
                   : phase === "rewrite"
-                    ? `rewriting ${PARTS[weak].name}`
+                    ? `Rewriting ${PARTS[weak].name}`
                     : "same loop, slightly better agent"}
             </output>
             {phase === "swap" && found ? (
               <button type="button" className="toy-do" onClick={rewrite}>
-                rewrite it
+                Rewrite it
               </button>
             ) : null}
           </div>

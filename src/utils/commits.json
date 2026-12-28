@@ -3201,5 +3201,225 @@
       81
     ],
     [10, "Sun 15 Nov 17:24", "add public demo links to readme", 4]
+  ],
+  "model-picker": [
+    [0, "Thu 26 Nov 21:22", "add readme", 5],
+    [28, "Thu 26 Nov 21:50", "add model picker mod", 610],
+    [0, "Thu 26 Nov 21:51", "add picker button above the prompt", 43],
+    [3, "Thu 26 Nov 21:53", "open picker as a block above the prompt", 3],
+    [
+      8,
+      "Thu 26 Nov 22:02",
+      "replace the drag grid with a model menu and effort buttons",
+      565
+    ],
+    [
+      3,
+      "Thu 26 Nov 22:05",
+      "bring back the grid as a dark card with more models folded",
+      592
+    ],
+    [
+      40,
+      "Thu 26 Nov 22:45",
+      "uniform dots, ultracode column, full names, stricter clicks",
+      1345
+    ],
+    [
+      7,
+      "Thu 26 Nov 22:51",
+      "swap axes, add ascii ember, page older models",
+      1196
+    ],
+    [
+      1,
+      "Thu 26 Nov 22:53",
+      "add license, marketplace file and readme demo",
+      119
+    ],
+    [
+      16,
+      "Thu 26 Nov 23:08",
+      "free drag, effort-coloured ember, layout fits the pane",
+      937
+    ],
+    [4, "Thu 26 Nov 23:12", "swell the ember while dragging", 37],
+    [
+      5,
+      "Thu 26 Nov 23:17",
+      "stretch the ember along the drag, trim the halo, grey-yellow-orange-purple ramp",
+      40
+    ],
+    [
+      2,
+      "Thu 26 Nov 23:19",
+      "ember trails behind the dot instead of swelling",
+      27
+    ],
+    [
+      2,
+      "Thu 26 Nov 23:20",
+      "turn the ember's heading gradually on direction changes",
+      11
+    ],
+    [
+      4,
+      "Thu 26 Nov 23:25",
+      "lift the ember's outer marks toward pale yellow",
+      7
+    ],
+    [
+      5,
+      "Thu 26 Nov 23:30",
+      "add launch video and the script that renders it",
+      563
+    ],
+    [
+      10,
+      "Thu 26 Nov 23:41",
+      "rebuild launch video from the mod's own frames",
+      693
+    ],
+    [
+      585,
+      "Fri 27 Nov 09:26",
+      "refresh readme animation, link the launch video",
+      3
+    ],
+    [
+      41,
+      "Fri 27 Nov 10:07",
+      "clean ember trail, even drag and mac cursor in the launch video",
+      141
+    ],
+    [
+      43,
+      "Fri 27 Nov 10:50",
+      "ember slides between characters and streams behind the dot",
+      415
+    ],
+    [
+      3,
+      "Fri 27 Nov 10:53",
+      "launch video at 60fps; keyword only on the person's own prompts",
+      7
+    ],
+    [
+      17,
+      "Fri 27 Nov 11:09",
+      "15s launch video with a human cursor: sonnet, opus default, fable ultracode",
+      263
+    ],
+    [
+      6,
+      "Fri 27 Nov 11:15",
+      "glimmer at rest: colour drift and the odd mark stepping to its neighbour",
+      10
+    ],
+    [
+      10,
+      "Fri 27 Nov 11:26",
+      "let the ember run past the last column instead of cutting off",
+      11
+    ],
+    [
+      4,
+      "Fri 27 Nov 11:30",
+      "keep the round ember under the tail so it never thins and pops back",
+      7
+    ],
+    [
+      98,
+      "Fri 27 Nov 13:08",
+      "drop .DS_Store and qa script, add icon and repo info",
+      64
+    ],
+    [1, "Fri 27 Nov 13:10", "stop tracking the launch video", 5],
+    [2, "Fri 27 Nov 13:12", "ignore the local video thumbnail", 1]
+  ],
+  "animation-archive": [
+    [0, "Wed 16 Dec 19:05", "Initial commit from Create Next App", 4285],
+    [12, "Wed 16 Dec 19:18", "table, shader, hover card, rail", 1934],
+    [
+      10,
+      "Wed 16 Dec 19:28",
+      "real frames for 33 films, fix stripes and black flash",
+      2861
+    ],
+    [1, "Wed 16 Dec 19:29", "hide dev badge, readme fixes", 9],
+    [
+      6,
+      "Wed 16 Dec 19:36",
+      "rename to ark, new wall with no text, hover plays a clip",
+      2404
+    ],
+    [
+      8,
+      "Wed 16 Dec 19:45",
+      "liquid glass bar, floating hover card, more padding",
+      1081
+    ],
+    [
+      7,
+      "Wed 16 Dec 19:52",
+      "film pages: click a film to play it, maker on the hover card",
+      917
+    ],
+    [1, "Wed 16 Dec 19:53", "center the play triangle", 5],
+    [1, "Wed 16 Dec 19:54", "x turns into a back arrow while a film plays", 46],
+    [
+      2,
+      "Wed 16 Dec 19:57",
+      "hover only when you mean it, line up the filter tray",
+      106
+    ],
+    [
+      31,
+      "Wed 16 Dec 20:28",
+      "put the first 100 real films in, with my own player",
+      9749
+    ],
+    [
+      20,
+      "Wed 16 Dec 20:49",
+      "fade films out when you filter, no more black blink",
+      29
+    ],
+    [
+      3930,
+      "Sat 19 Dec 14:19",
+      "gather: pick a key and the wall hangs as blocks wired to the tray",
+      560
+    ],
+    [
+      12,
+      "Sat 19 Dec 14:32",
+      "hover card stays readable on the small gather tiles",
+      9
+    ],
+    [
+      14,
+      "Sat 19 Dec 14:46",
+      "point at a block too, the hint follows you, lines reel back on switch",
+      60
+    ],
+    [
+      219,
+      "Sat 19 Dec 18:26",
+      "sound: tiny clicks for keys, tray ticks that climb, tiles patter as they land",
+      178
+    ],
+    [
+      5,
+      "Sat 19 Dec 18:31",
+      "sound: split the sounds from playback so videos can render them offline",
+      188
+    ],
+    [
+      8,
+      "Sat 19 Dec 18:39",
+      "sound: crisper, single dry clicks, no thumps, lighter landing",
+      59
+    ]
   ]
 }

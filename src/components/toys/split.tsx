@@ -370,7 +370,7 @@ export function Split({ mini }: { mini?: boolean }) {
               aria-pressed={!!mine.three}
               onClick={() => flip("three")}
             >
-              only three names
+              Only three names
             </button>
             <button
               type="button"

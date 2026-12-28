@@ -25,17 +25,17 @@ const WHEN = [
     value: 29,
     more: "Best match: clarithromycin, 104 genes overlapping, p = 6.6e-59.",
   },
-  { name: "a day after", value: 0, more: "One gene moved. Nothing to match." },
+  { name: "A day after", value: 0, more: "One gene moved. Nothing to match." },
 ];
 
 const OFTEN = [
   {
-    name: "resveratrol",
+    name: "Resveratrol",
     value: 8,
     tone: "main" as const,
     more: "The one people already call an exercise mimetic. Matches at every single timepoint.",
   },
-  { name: "clarithromycin", value: 7, more: "An antibiotic." },
+  { name: "Clarithromycin", value: 7, more: "An antibiotic." },
   {
     name: "MG-132",
     value: 7,
@@ -43,25 +43,25 @@ const OFTEN = [
     more: "A proteasome inhibitor. Cells under this are in trouble.",
   },
   {
-    name: "carfilzomib",
+    name: "Carfilzomib",
     value: 7,
     tone: "bad" as const,
     more: "Also a proteasome inhibitor, this one a cancer drug.",
   },
   {
-    name: "doxorubicin",
+    name: "Doxorubicin",
     value: 7,
     tone: "bad" as const,
     more: "Chemotherapy. Famous for damaging the heart.",
   },
   {
-    name: "bortezomib",
+    name: "Bortezomib",
     value: 6,
     tone: "bad" as const,
     more: "A third proteasome inhibitor. It matches at one timepoint and does the exact opposite at another.",
   },
-  { name: "ethanol", value: 6, more: "Alcohol." },
-  { name: "mebendazole", value: 6, more: "A deworming drug." },
+  { name: "Ethanol", value: 6, more: "Alcohol." },
+  { name: "Mebendazole", value: 6, more: "A deworming drug." },
 ];
 
 export default function Story() {
@@ -102,7 +102,7 @@ export default function Story() {
         <p>The two ways don&rsquo;t agree, so I&rsquo;ll say whose is whose.</p>
       </Entry>
 
-      <Entry when="Sat 12:56" title="Two rows of arrows">
+      <Entry when="Sat 12:56" title="Two rows of bars">
         <p>
           Lily&rsquo;s first. Exercise turns a gene up or down. A molecule turns
           the same gene up or down. Line up the two rows and count how often
@@ -133,7 +133,7 @@ export default function Story() {
         </p>
         <Bars
           rows={WHEN}
-          label="molecules whose measured effect matches, blood, endurance"
+          label="Molecules whose measured effect matches, blood, endurance"
         >
           Twenty minutes in, 66 molecules match. Just after you stop, 539 do. A
           day later only one gene is still different, so there&rsquo;s nothing
@@ -146,10 +146,10 @@ export default function Story() {
         </p>
       </Entry>
 
-      <Entry when="same day" title="And then you read the list">
+      <Entry when="Same day" title="And then you read the list">
         <Bars
           rows={OFTEN}
-          label="how many of the 8 blood contrasts each compound matched"
+          label="How many of the 8 blood contrasts each compound matched"
           max={8}
         >
           Resveratrol is the one people actually study for this. The red ones
@@ -208,7 +208,7 @@ export default function Story() {
         </p>
       </Entry>
 
-      <Entry when="same day" title="Zero out of 26, then zero out of 167">
+      <Entry when="Same day" title="Zero out of 26, then zero out of 167">
         <Nulls />
         <p>
           Those are the 26 molecules I had real measurements for. Half of them
@@ -241,27 +241,27 @@ export default function Story() {
           shots={[
             {
               file: "prompt2pump-dash-sources.webp",
-              when: "sources",
+              when: "Sources",
               text: "Two datasets, 922 shared genes, 67 up and 36 down.",
             },
             {
               file: "prompt2pump-dash-responses.webp",
-              when: "responses",
+              when: "Responses",
               text: "What a molecule actually does to a cell.",
             },
             {
               file: "prompt2pump-dash-models.webp",
-              when: "models",
+              when: "Models",
               text: "Four pretrained models, scored against measurements.",
             },
             {
               file: "prompt2pump-dash-evidence.webp",
-              when: "evidence",
+              when: "Evidence",
               text: "0 of 26 pass both tests.",
             },
             {
               file: "prompt2pump-dash-pipeline.webp",
-              when: "pipeline",
+              when: "Pipeline",
               text: "Every step, with the files it wrote.",
             },
           ]}

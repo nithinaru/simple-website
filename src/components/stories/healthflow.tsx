@@ -89,7 +89,7 @@ export default function Story() {
             },
             {
               file: "healthflow-doctor-3.webp",
-              when: "finished",
+              when: "Finished",
               text: "After the doctor approves. Four go green and tPA stays red.",
             },
           ]}

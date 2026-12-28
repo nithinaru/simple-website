@@ -59,12 +59,12 @@ export default function Story() {
             shots={[
               {
                 file: "lost-house-light-1.webp",
-                when: "height",
+                when: "Height",
                 text: "Just height. The walls are in here, good luck.",
               },
               {
                 file: "lost-house-light-2.webp",
-                when: "one sun",
+                when: "One sun",
                 text: "A low sun from one side. Walls that point at the sun go faint.",
               },
               {
@@ -74,12 +74,12 @@ export default function Story() {
               },
               {
                 file: "lost-house-light-4.webp",
-                when: "sky",
+                when: "Sky",
                 text: "How much sky each spot can see. Holes go black.",
               },
               {
                 file: "lost-house-light-5.webp",
-                when: "mixed",
+                when: "Mixed",
                 text: "All of it blended, in old map ink.",
               },
             ]}
@@ -101,17 +101,17 @@ export default function Story() {
             shots={[
               {
                 file: "lost-house-look-survey.webp",
-                when: "survey map",
+                when: "Survey map",
                 text: "The one that stayed.",
               },
               {
                 file: "lost-house-look-cyanotype.webp",
-                when: "blueprint",
+                when: "Blueprint",
                 text: "Dropped.",
               },
               {
                 file: "lost-house-look-charcoal.webp",
-                when: "charcoal",
+                when: "Charcoal",
                 text: "Dropped too. Orange is what the script thinks it found.",
               },
             ]}
@@ -128,10 +128,10 @@ export default function Story() {
           ridges, boulders leave pits, and the script believed all of it.
         </p>
         <Bars
-          label="little villages found in the same nine square km"
+          label="Little villages found in the same nine square km"
           rows={[
-            { name: "first try", value: 74, tone: "bad" },
-            { name: "stricter", value: 3, tone: "main" },
+            { name: "First try", value: 74, tone: "bad" },
+            { name: "Stricter", value: 3, tone: "main" },
           ]}
         >
           Pits went from 466 to 68, and walls from 36.6 km to 13.2.

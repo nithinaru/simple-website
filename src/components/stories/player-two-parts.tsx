@@ -90,7 +90,7 @@ export function Depth() {
       >
         {/* what the camera sees */}
         <text x="20" y="24" className="tick-label">
-          what the camera sees
+          What the camera sees
         </text>
         <circle cx="60" cy="90" r="7" fill="#141414" />
         <line
@@ -112,12 +112,12 @@ export function Depth() {
           strokeWidth="2"
         />
         <text x="60" y="150" className="tick-label">
-          a whole forearm
+          A whole forearm
         </text>
 
         {/* from above */}
         <text x="330" y="24" className="tick-label">
-          so the hand must be here
+          So the hand must be here
         </text>
         <line
           x1="330"
@@ -128,7 +128,7 @@ export function Depth() {
           strokeDasharray="3 4"
         />
         <text x="336" y="206" className="tick-label">
-          the camera is this way
+          The camera is this way
         </text>
         <circle cx="400" cy="70" r="7" fill="#141414" />
         <line

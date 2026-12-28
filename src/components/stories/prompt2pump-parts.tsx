@@ -122,7 +122,7 @@ export function Nulls() {
           textAnchor="end"
           className="tick-label strong"
         >
-          saracatinib, the best of them
+          Saracatinib, the best of them
         </text>
         {[-0.2, -0.1, 0, 0.1, 0.2].map((t) => (
           <text
@@ -136,7 +136,7 @@ export function Nulls() {
           </text>
         ))}
         <text x="300" y="234" textAnchor="middle" className="tick-label">
-          exercise match score
+          Exercise match score
         </text>
       </svg>
       <figcaption>

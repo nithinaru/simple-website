@@ -92,7 +92,7 @@ export default function Story() {
             },
             {
               file: "weaver-bench.webp",
-              when: "benchmark",
+              when: "Benchmark",
               text: "29 files with problems, part of the way through. The 187 seconds includes waiting in the queue.",
             },
           ]}
@@ -132,7 +132,7 @@ export default function Story() {
           question: does the AI add anything?
         </p>
         <Bars
-          label="holes fixed, out of the 17 Semgrep found"
+          label="Holes fixed, out of the 17 Semgrep found"
           max={17}
           rows={[
             { name: "Semgrep alone", value: 1 },

@@ -44,27 +44,27 @@ export default function Story() {
           shots={[
             {
               file: "terran-v-sketch.webp",
-              when: "a speaker",
+              when: "A speaker",
               text: "August 2023. No robot at all yet.",
             },
             {
               file: "terran-v-reel.webp",
-              when: "hose reel",
+              when: "Hose reel",
               text: "The robot, cut open, pulling its water. Drawn from December 2023.",
             },
             {
               file: "terran-v-harvest.webp",
-              when: "harvest",
+              when: "Harvest",
               text: "Same robot, different cart. Crops ride up a belt into the tank.",
             },
             {
               file: "terran-v-plant.webp",
-              when: "planting",
+              when: "Planting",
               text: "Spring 2024. A plow at both ends, a drill in the middle, and the hitch up close.",
             },
             {
               file: "terran-v-paper.webp",
-              when: "published",
+              when: "Published",
               text: "The version in the paper. Every number is a named part.",
             },
           ]}
@@ -73,7 +73,7 @@ export default function Story() {
         </Versions>
       </Entry>
 
-      <Entry when="autumn 2023" title="One robot, three trailers">
+      <Entry when="Autumn 2023" title="One robot, three trailers">
         <p>
           The first robot was a long box with a claw at each end, and lasers and
           sprayers underneath. Every tool lived on the robot, all the time.
@@ -86,31 +86,31 @@ export default function Story() {
           and shears and a conveyor belt took over.
         </p>
         <Bars
-          label="parts in the published design"
+          label="Parts in the published design"
           rows={[
             {
-              name: "robot",
+              name: "Robot",
               value: 26,
               more: "Battery, motor, computer, cameras, lidar, tanks, mixer, laser, shears, belt.",
             },
             {
-              name: "soil cart",
+              name: "Soil cart",
               value: 7,
               more: "Plow, drill and its motor, seed container, a seed dispenser with a trapdoor.",
             },
             {
-              name: "hitch",
+              name: "Hitch",
               value: 5,
               tone: "main",
               more: "Lock, hook, hook motor, sideways motor, and the ring it grabs.",
             },
             {
-              name: "water cart",
+              name: "Water cart",
               value: 4,
               more: "A frame, a hose, wheels, and a reel that keeps the hose off the soil.",
             },
             {
-              name: "harvest cart",
+              name: "Harvest cart",
               value: 3,
               more: "A frame, wheels and a storage tank.",
             },
@@ -242,11 +242,11 @@ export default function Story() {
           the data. For the people who couldn&rsquo;t afford the other machines.
         </p>
         <Bars
-          label="what we'd charge for the hardware, $"
+          label="What we'd charge for the hardware, $"
           rows={[
-            { name: "early pitch", value: 50000 },
-            { name: "sensors, later", value: 1500, tone: "main" },
-            { name: "frame, later", value: 500, tone: "main" },
+            { name: "Early pitch", value: 50000 },
+            { name: "Sensors, later", value: 1500, tone: "main" },
+            { name: "Frame, later", value: 500, tone: "main" },
           ]}
         >
           Prices we planned, from our own pitches. Feed and data were extra both

@@ -73,12 +73,12 @@ export default function Story() {
           shots={[
             {
               file: "wish-you-were-here-splat.webp",
-              when: "the scan",
+              when: "The scan",
               text: "The scene as it comes. Look at the smearing down the left.",
             },
             {
               file: "wish-you-were-here-memory.webp",
-              when: "the memory",
+              when: "The memory",
               text: "The same scene, same camera, through the app's own viewer.",
             },
           ]}
@@ -101,32 +101,32 @@ export default function Story() {
           shots={[
             {
               file: "wish-you-were-here-darkroom.webp",
-              when: "darkroom",
+              when: "Darkroom",
               text: "Black, quiet, a dollhouse at night.",
             },
             {
               file: "wish-you-were-here-archive.webp",
-              when: "archive",
+              when: "Archive",
               text: "Like evidence, with red pen on it.",
             },
             {
               file: "wish-you-were-here-pixels.webp",
-              when: "pixels",
+              when: "Pixels",
               text: "The same house as a pixel painting.",
             },
             {
               file: "wish-you-were-here-blueprint.webp",
-              when: "blueprint",
+              when: "Blueprint",
               text: "A real address, drawn as a plan.",
             },
             {
               file: "wish-you-were-here-inside.webp",
-              when: "inside",
+              when: "Inside",
               text: "No outside walls, because nobody photographs those.",
             },
             {
               file: "wish-you-were-here-sky.webp",
-              when: "sky",
+              when: "Sky",
               text: "The one we built. Friends are cardboard cutouts, stood where they were.",
             },
           ]}
@@ -208,15 +208,15 @@ export default function Story() {
           Looking at it now, the ratio is funny.
         </p>
         <Lines
-          x="time"
-          y="commits so far"
+          x="Time"
+          y="Commits so far"
           from={0}
           xText={(n) =>
             `${Math.floor(n)}:${String(Math.round((n % 1) * 60)).padStart(2, "0")}`
           }
           series={[
             {
-              name: "me",
+              name: "Me",
               points: [
                 [11.5, 0],
                 [12, 8],

@@ -148,7 +148,7 @@ export default function Story() {
         </p>
       </Entry>
 
-      <Entry when="same day" title="63 fonts and a print">
+      <Entry when="Same day" title="63 fonts and a print">
         <p>
           The type got its own round. A script cut Google&rsquo;s 1,961 font
           families down to 631, and 63 of those got laid out side by side. I

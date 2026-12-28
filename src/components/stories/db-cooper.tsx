@@ -43,7 +43,7 @@ export default function Story() {
         </p>
       </Entry>
 
-      <Entry when="about 12:45" title="Build it on fake numbers">
+      <Entry when="About 12:45" title="Build it on fake numbers">
         <p>
           The physics, the map and the website all got built on made-up inputs
           first. So the look was mostly settled before a real answer existed.
@@ -56,19 +56,19 @@ export default function Story() {
           shots={[
             {
               file: "db-cooper-first.webp",
-              when: "first try",
+              when: "First try",
               text: "Each parachute is roughly the size of a neighbourhood.",
             },
             {
               file: "db-cooper-scaled.webp",
-              when: "calmed down",
+              when: "Calmed down",
               text: "The same moment with smaller parachutes and darker ground.",
             },
           ]}
         />
       </Entry>
 
-      <Entry when="before 1 pm" title="What was the wind doing?">
+      <Entry when="Before 1 pm" title="What was the wind doing?">
         <p>
           The winds come from ERA5, which is a weather model re-run over old
           measurements to fill in the gaps. It gives you a speed and a direction
@@ -100,7 +100,7 @@ export default function Story() {
         </p>
       </Entry>
 
-      <Entry when="by 13:20" title="Three agents tried to break it">
+      <Entry when="By 13:20" title="Three agents tried to break it">
         <p>Their only job was to find what was wrong. One of them did.</p>
         <p>
           Nobody knows exactly where the plane was at each minute, so every jump
@@ -119,7 +119,7 @@ export default function Story() {
         </p>
       </Entry>
 
-      <Entry when="same afternoon" title="I failed my own test">
+      <Entry when="Same afternoon" title="I failed my own test">
         <PassMark />
         <p>
           24.65%. If I&rsquo;d picked three and a half miles, it would have
@@ -143,7 +143,7 @@ export default function Story() {
         </p>
       </Entry>
 
-      <Entry when="about 15:15" title="The money doesn't fit">
+      <Entry when="About 15:15" title="The money doesn't fit">
         <p>
           In 1980 a boy found about $5,800 of the ransom on a river bank called
           Tena Bar. So for every landing, the code follows the water downhill

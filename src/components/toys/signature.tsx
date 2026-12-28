@@ -1,11 +1,12 @@
 import { useRef, useState } from "react";
+import molecules from "@/utils/molecules.json";
+import css from "./openers.module.css";
 import { still, useFrame } from "./use-frame";
 
 /*
- * prompt2pump: the whole idea in two rows. the top row is what 24 hours after
- * exercise does to sixteen real genes in muscle. the bottom row is what one
- * real molecule measurably did to the same genes in cells. blue means it
- * pushed the same way. all of it is from the project's own saved tables.
+ * prompt2pump: a run on the left, a real molecule on the right, and under them
+ * what each one did to the same sixteen genes. blue means the molecule pushed
+ * the same way. all of it is from the project's own saved tables.
  */
 
 // the sixteen the exercise target moves hardest, with their log fold change
@@ -97,78 +98,142 @@ const DRUGS: readonly Drug[] = [
 ];
 
 const BLUE = "#1f4fff";
-const STEP = 40;
-const X = (i: number) => 20 + i * STEP;
+const X = (i: number) => 22 + i * 40;
+const MID = 74;
+// both rows on their own scale, squashed so the small moves still show
+const tall = (v: number, most: number) =>
+  Math.sign(v) * Math.sqrt(Math.abs(v) / most) * 62;
 
-const arrow = (x: number, y: number, up: boolean, ink: string, w = 2.4) => (
-  <path
-    d={
-      up
-        ? `M${x} ${y + 15}V${y - 15}M${x - 7} ${y - 7}L${x} ${y - 15}L${x + 7} ${y - 7}`
-        : `M${x} ${y - 15}V${y + 15}M${x - 7} ${y + 7}L${x} ${y + 15}L${x + 7} ${y + 7}`
-    }
-    fill="none"
-    stroke={ink}
-    strokeWidth={w}
-    strokeLinecap="round"
-    strokeLinejoin="round"
-  />
-);
+/** a stick runner. p is where they are in the stride */
+function Runner({ p }: { p: number }) {
+  const from = (x: number, y: number, a: number, len: number) => ({
+    x: x + Math.sin(a) * len,
+    y: y + Math.cos(a) * len,
+  });
+  const leg = (q: number) => {
+    const thigh = 0.2 + 0.8 * Math.sin(q);
+    const knee = from(0, 0, thigh, 25);
+    const bend = 0.2 + 1.35 * Math.max(0, Math.cos(q));
+    const foot = from(knee.x, knee.y, thigh - bend, 26);
+    return `M0 0L${knee.x.toFixed(1)} ${knee.y.toFixed(1)}L${foot.x.toFixed(1)} ${foot.y.toFixed(1)}l6 1`;
+  };
+  const arm = (q: number) => {
+    const upper = -0.75 * Math.sin(q);
+    const elbow = from(8, -34, upper, 17);
+    const hand = from(elbow.x, elbow.y, upper + 1.6, 15);
+    return `M8 -34L${elbow.x.toFixed(1)} ${elbow.y.toFixed(1)}L${hand.x.toFixed(1)} ${hand.y.toFixed(1)}`;
+  };
+  return (
+    <g transform={`translate(0 ${(8 - Math.abs(Math.cos(p)) * 5).toFixed(1)})`}>
+      <path d={leg(p + Math.PI) + arm(p)} opacity="0.4" />
+      <path d={`M0 0L9 -38${leg(p)}${arm(p + Math.PI)}`} />
+      <circle cx="13" cy="-52" r="9.5" />
+    </g>
+  );
+}
+
+const SLOW = 0.9;
 
 export function Signature({ mini }: { mini?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const [at, setAt] = useState(0);
+  const [p, setP] = useState(SLOW);
   const clock = useRef(0);
 
   useFrame(ref, (dt) => {
-    if (!mini || !dt || still()) return;
+    if (!dt || still()) return;
+    setP((v) => (v + dt * 9) % (Math.PI * 2));
+    if (!mini) return;
     clock.current += dt;
     const to = Math.floor(clock.current / 2.2) % DRUGS.length;
     if (to !== at) setAt(to);
   });
 
   const drug = DRUGS[at];
+  const shape = molecules[drug.name as keyof typeof molecules];
   const same = drug.moves.filter((m, i) => m * GENES[i][1] > 0).length;
+  const most = Math.max(...drug.moves.map(Math.abs));
 
   return (
-    <div ref={ref}>
+    <div ref={ref} data-shrink={mini ? "" : undefined}>
+      <div className={css.versus}>
+        <figure>
+          <svg viewBox="-110 -66 220 132" aria-hidden="true">
+            <g
+              fill="none"
+              stroke="#141414"
+              strokeWidth="5"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            >
+              <Runner p={p} />
+            </g>
+          </svg>
+          <figcaption>Exercise</figcaption>
+        </figure>
+        <figure>
+          <svg viewBox="-110 -66 220 132" aria-hidden="true">
+            <path
+              d={shape.bonds}
+              fill="none"
+              stroke={BLUE}
+              strokeWidth="1.8"
+              strokeLinecap="round"
+            />
+            {shape.atoms.map(([el, x, y]) => (
+              <text
+                key={`${x} ${y}`}
+                x={x}
+                y={Number(y) + 4}
+                textAnchor="middle"
+                className={css.atom}
+              >
+                {el}
+              </text>
+            ))}
+          </svg>
+          <figcaption>
+            {drug.name[0].toUpperCase() + drug.name.slice(1)}
+          </figcaption>
+        </figure>
+      </div>
       <svg
         className="toy-svg"
-        viewBox={mini ? "0 0 640 190" : "0 0 640 234"}
+        viewBox={mini ? "0 0 640 150" : "0 0 640 214"}
         role="img"
-        aria-label={`Sixteen genes exercise moves, and how ${drug.name} moved the same genes: ${same} of 16 the same way`}
+        aria-label={`Sixteen genes, how far exercise moved each one and how far ${drug.name} did: ${same} of 16 went the same way`}
       >
-        <g className="toy-tag" style={{ fontSize: mini ? 24 : 14 }}>
-          <text x="0" y={mini ? 20 : 14}>
-            {mini ? "exercise" : "exercise moves these sixteen genes"}
-          </text>
-          <text x="0" y={mini ? 124 : 228}>
-            {mini ? drug.name : `${drug.name} moved them`}
-          </text>
-        </g>
+        <line x1="0" x2="640" y1={MID} y2={MID} stroke="#cfcfcf" />
         {GENES.map(([gene, lfc], i) => {
-          const agrees = drug.moves[i] * lfc > 0;
+          const run = tall(lfc, 0.88);
+          const pill = tall(drug.moves[i], most);
           return (
-            <g key={gene}>
-              {arrow(X(i), mini ? 54 : 44, lfc > 0, "#141414")}
+            <g key={gene} strokeWidth="11">
+              <line
+                x1={X(i) - 7}
+                x2={X(i) - 7}
+                y1={MID}
+                y2={MID - run}
+                stroke="#141414"
+              />
+              <line
+                className={css.bar}
+                x1={X(i) + 6}
+                x2={X(i) + 6}
+                y1={MID}
+                y2={MID - pill}
+                stroke={drug.moves[i] * lfc > 0 ? BLUE : "#c4c4c4"}
+              />
               {mini ? null : (
                 <text
-                  x={X(i)}
-                  y="152"
-                  textAnchor="start"
-                  transform={`rotate(-90 ${X(i)} 152)`}
+                  x={X(i) + 4}
+                  y="212"
+                  transform={`rotate(-90 ${X(i) + 4} 212)`}
                   className="tick-label"
-                  style={{ fontSize: 10 }}
+                  style={{ fontSize: 12 }}
                 >
                   {gene}
                 </text>
-              )}
-              {arrow(
-                X(i),
-                mini ? 158 : 192,
-                drug.moves[i] > 0,
-                agrees ? BLUE : "#bdbdbd",
-                agrees ? 2.8 : 2,
               )}
             </g>
           );
@@ -184,14 +249,15 @@ export function Signature({ mini }: { mini?: boolean }) {
                 aria-pressed={at === i}
                 onClick={() => setAt(i)}
               >
-                {d.name}
+                {d.name[0].toUpperCase() + d.name.slice(1)}
               </button>
             ))}
           </div>
-          <p className="toy-say">
-            {same} of 16 pushed the same way, and {drug.all}% of all 103 genes
-            in the target. {drug.name} is {drug.what}. Measured in {drug.cell}{" "}
-            at 10 &micro;M, 24 hours.
+          <p className={`toy-say ${css.hold}`}>
+            <b>{drug.all}% the same way</b> across the 103 genes we checked, and{" "}
+            {same} of these 16.{" "}
+            {drug.name[0].toUpperCase() + drug.name.slice(1)} is {drug.what}.
+            Measured in {drug.cell}, 24 hours at 10 &micro;M.
           </p>
         </>
       )}

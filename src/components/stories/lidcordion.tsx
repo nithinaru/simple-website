@@ -62,7 +62,7 @@ export default function Story() {
         </p>
       </Entry>
 
-      <Entry when="same day" title="Then teach it to breathe">
+      <Entry when="Same day" title="Then teach it to breathe">
         <p>
           Loudness can&rsquo;t just be speed. A real accordion holds a bit of
           air, so it swells up and it dies away. This one works like a leaky
@@ -70,14 +70,14 @@ export default function Story() {
           about a quarter of a second.
         </p>
         <Lines
-          x="s"
-          y="air going to the reeds, %"
+          x="S"
+          y="Air going to the reeds, %"
           from={0}
           marks={[
             { at: 1, text: "lid turns round", left: true },
             { at: 1.9, text: "lid stops" },
           ]}
-          series={[{ name: "air", points: AIR }]}
+          series={[{ name: "Air", points: AIR }]}
         >
           One pump out, one pump in, then stop. This is the app&rsquo;s own
           maths, run on a made-up pump.
@@ -89,11 +89,11 @@ export default function Story() {
           it feel like an instrument.
         </p>
         <Lines
-          x="degrees a second"
-          y="how loud, %"
+          x="Degrees a second"
+          y="How loud, %"
           from={0}
           dots
-          series={[{ name: "loudness", points: LOUD }]}
+          series={[{ name: "Loudness", points: LOUD }]}
         >
           Pump harder and it gets louder, then it stops getting louder, like
           lungs do. It gets brighter too: the filter opens from 2,000 to 17,000
@@ -101,7 +101,7 @@ export default function Story() {
         </Lines>
       </Entry>
 
-      <Entry when="same day" title="The synth had to go">
+      <Entry when="Same day" title="The synth had to go">
         <p>
           Version one made its notes with three slightly out of tune
           oscillators. It worked, and it sounded like a computer doing an
@@ -124,7 +124,7 @@ export default function Story() {
         />
       </Entry>
 
-      <Entry when="same day" title="Three accordions, pick one">
+      <Entry when="Same day" title="Three accordions, pick one">
         <p>
           The first screen was a grey placeholder. So we drew three completely
           different instruments.
@@ -150,7 +150,7 @@ export default function Story() {
             },
             {
               file: "lidcordion-final.webp",
-              when: "shipped",
+              when: "Shipped",
               text: "Pocket won. Red bellows, no start screen, everything on one page.",
             },
           ]}
@@ -186,12 +186,12 @@ export default function Story() {
           shots={[
             {
               file: "flappy-boxes.webp",
-              when: "dot and boxes",
+              when: "Dot and boxes",
               text: "The prototype. The boxes are the pipes.",
             },
             {
               file: "flappy-final.webp",
-              when: "a real game",
+              when: "A real game",
               text: "A pixel bird. Its wing is a tiny laptop that opens as far as yours.",
             },
           ]}

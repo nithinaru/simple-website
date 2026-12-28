@@ -250,10 +250,10 @@ export function Tape({ mini }: { mini?: boolean }) {
               else if (next === undefined) goal.current = STRIPS.map(() => 0);
             }}
           >
-            {next === undefined ? "tape it again" : "pull a strip"}
+            {next === undefined ? "Tape it again" : "Pull a strip"}
           </button>
           <output>
-            {left ? `${left} of ${STRIPS.length} strips on` : "clean"}
+            {left ? `${left} of ${STRIPS.length} strips on` : "Clean"}
           </output>
         </div>
       )}

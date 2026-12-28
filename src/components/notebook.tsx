@@ -35,7 +35,7 @@ export function Facts({ rows }: { rows: readonly [string, string][] }) {
     <dl className="facts">
       {rows.map(([k, v]) => (
         <div key={k}>
-          <dt>{k}</dt>
+          <dt>{k[0].toUpperCase() + k.slice(1)}</dt>
           <dd>{v}</dd>
         </div>
       ))}
@@ -173,7 +173,7 @@ function Numbers({
 }) {
   return (
     <details className="numbers">
-      <summary>the numbers</summary>
+      <summary>The numbers</summary>
       <table>
         <thead>
           <tr>

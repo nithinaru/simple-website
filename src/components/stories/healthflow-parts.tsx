@@ -28,7 +28,7 @@ export function Word() {
               onClick={() => setOn(!on)}
             >
               <span>Warfarin</span>
-              <small>{on ? "take it off" : "put it back"}</small>
+              <small>{on ? "Take it off" : "Put it back"}</small>
             </button>
           </li>
           <li>Lisinopril</li>
@@ -41,13 +41,13 @@ export function Word() {
           {PLAN.map((o, i) => (
             <li key={o} data-bad={on && i === 0 ? "" : undefined}>
               <span>{o}</span>
-              <small>{on && i === 0 ? "blocked" : "drafted"}</small>
+              <small>{on && i === 0 ? "Blocked" : "Drafted"}</small>
             </li>
           ))}
           {on ? (
             <li data-new="">
               <span>thrombectomy, taking the clot out by hand</span>
-              <small>added</small>
+              <small>Added</small>
             </li>
           ) : null}
         </ul>
@@ -131,7 +131,7 @@ export function Filling() {
           </text>
         ))}
         <text x="411" y="213" textAnchor="end" fill="#767676">
-          stops for a doctor
+          Stops for a doctor
         </text>
       </svg>
       <figcaption>

@@ -146,15 +146,15 @@ export default function Story() {
           AI judge, and anything under 8.5 was out.
         </p>
         <Bars
-          label="how close the rebuild is to the 1915 picture, out of 10"
+          label="How close the rebuild is to the 1915 picture, out of 10"
           max={10}
           rows={[
-            { name: "tower, day", value: 5.5, tone: "bad" },
-            { name: "tower, night", value: 3.5, tone: "bad" },
+            { name: "Tower, day", value: 5.5, tone: "bad" },
+            { name: "Tower, night", value: 3.5, tone: "bad" },
             { name: "Fine Arts", value: 3.5, tone: "bad" },
             { name: "Horticulture", value: 2.5, tone: "bad" },
-            { name: "big court", value: 2, tone: "bad" },
-            { name: "fountain", value: 1.5, tone: "bad" },
+            { name: "Big court", value: 2, tone: "bad" },
+            { name: "Fountain", value: 1.5, tone: "bad" },
           ]}
         >
           All six were out.

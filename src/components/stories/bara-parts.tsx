@@ -26,7 +26,7 @@ const TIMES = [
 
 const ROWS: readonly { name: string; cells: readonly Cell[] }[] = [
   {
-    name: "controller",
+    name: "Controller",
     cells: [
       [false, "a knob's corners cut through the case"],
       [true, "every check, in 281 seconds"],
@@ -44,7 +44,7 @@ const ROWS: readonly { name: string; cells: readonly Cell[] }[] = [
     ],
   },
   {
-    name: "monitor",
+    name: "Monitor",
     cells: [
       [true, "every check"],
       [false, "it couldn't find speakers"],
@@ -62,7 +62,7 @@ const ROWS: readonly { name: string; cells: readonly Cell[] }[] = [
     ],
   },
   {
-    name: "mouse",
+    name: "Mouse",
     cells: [
       [false, "two sensors, both hanging into a solid floor"],
       [false, "no sensor and no lens"],

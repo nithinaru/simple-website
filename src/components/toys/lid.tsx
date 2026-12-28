@@ -341,7 +341,7 @@ export function Lid({ mini }: { mini?: boolean }) {
           song.current = { start: 0, note: -1 };
         }}
       >
-        {playing ? "playing" : "play ode to joy"}
+        {playing ? "Playing" : "Play Ode to Joy"}
       </button>
     </div>
   );

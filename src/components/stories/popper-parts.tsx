@@ -21,11 +21,11 @@ export const Checks = () => (
     <table className={css.checks}>
       <thead>
         <tr>
-          <th>the fix</th>
-          <th>tested with</th>
-          <th>old</th>
-          <th>new</th>
-          <th>so</th>
+          <th>The fix</th>
+          <th>Tested with</th>
+          <th>Old</th>
+          <th>New</th>
+          <th>So</th>
         </tr>
       </thead>
       <tbody>

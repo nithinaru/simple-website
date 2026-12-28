@@ -159,7 +159,7 @@ export function Apart({ mini }: { mini?: boolean }) {
       </svg>
       {mini ? null : (
         <label className="toy-range">
-          <span>built</span>
+          <span>Built</span>
           <input
             type="range"
             min={0}
@@ -169,7 +169,7 @@ export function Apart({ mini }: { mini?: boolean }) {
             aria-label="Pull the keypad apart"
             onChange={(e) => setOpen(Number(e.target.value))}
           />
-          <span>in pieces</span>
+          <span>In pieces</span>
         </label>
       )}
     </div>

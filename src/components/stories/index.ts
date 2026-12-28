@@ -1,4 +1,5 @@
 import type { ComponentType } from "react";
+import AnimationArchive from "./animation-archive";
 import Bara from "./bara";
 import Celestial from "./celestial";
 import DbCooper from "./db-cooper";
@@ -11,6 +12,7 @@ import JewelCity from "./jewel-city";
 import Lidcordion from "./lidcordion";
 import LostHouse from "./lost-house";
 import Lumen from "./lumen";
+import ModelPicker from "./model-picker";
 import OrdinaryDays from "./ordinary-days";
 import PlayerTwo from "./player-two";
 import Popper from "./popper";
@@ -48,4 +50,6 @@ export const STORIES: Record<string, ComponentType> = {
   etch: Etch,
   celestial: Celestial,
   "ordinary-days": OrdinaryDays,
+  "model-picker": ModelPicker,
+  "animation-archive": AnimationArchive,
 };

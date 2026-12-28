@@ -1,9 +1,12 @@
 import { useRef, useState } from "react";
+import { HOLES } from "@/components/stories/weaver-parts";
+import css from "./openers.module.css";
 import { inSvg, still, useFrame } from "./use-frame";
 
 /*
- * weaver: every thread is a file. tear one and the spider walks over, mends
- * it, and plucks it to check it holds.
+ * weaver: every thread is a file. tear one and it's a real hole from the
+ * recorded run. the spider walks over, and the real patch goes through the
+ * real checks before the thread is mended.
  */
 
 const SPOKES = 10;
@@ -47,6 +50,8 @@ export function Web({ mini }: { mini?: boolean }) {
   const [mended, setMended] = useState(0);
   const [spider, setSpider] = useState({ ...MID, turn: 0, walk: 0 });
   const [pluck, setPluck] = useState({ i: -1, for: 0 });
+  // how far through the checks the spider is. 0 is still walking
+  const [stage, setStage] = useState(0);
   const busy = useRef(0);
   const idle = useRef(0);
 
@@ -55,7 +60,7 @@ export function Web({ mini }: { mini?: boolean }) {
     (dt) => {
       if (mini && !still()) {
         idle.current += dt;
-        if (idle.current > 0.5 && !torn.length) {
+        if (idle.current > 1.6 && !torn.length) {
           idle.current = 0;
           setTorn([(mended * 17 + 23) % THREADS.length]);
         }
@@ -78,8 +83,11 @@ export function Web({ mini }: { mini?: boolean }) {
       }
       if (job === undefined) return;
       busy.current += dt;
-      if (busy.current < 0.55 && !still()) return;
+      const step = Math.min(4, 1 + Math.floor(busy.current / 0.7));
+      if (step !== stage) setStage(step);
+      if (busy.current < 3.3 && !still()) return;
       busy.current = 0;
+      setStage(0);
       setTorn((t) => t.slice(1));
       setMended((m) => m + 1);
       setPluck({ i: job, for: 0.7 });
@@ -90,8 +98,15 @@ export function Web({ mini }: { mini?: boolean }) {
   const tear = (i: number) =>
     setTorn((t) => (t.includes(i) || t.length > 7 ? t : [...t, i]));
 
+  // the hole being fixed, or the last one that was
+  const open = torn.length > 0;
+  const job = HOLES[(open ? mended : mended + HOLES.length - 1) % HOLES.length];
+  const fix = job.tries[job.tries.length - 1];
+  const seen = open ? stage : 4;
+  const tag = open ? THREADS[torn[0]].mid : null;
+
   return (
-    <div>
+    <div data-shrink={mini ? "" : undefined}>
       <svg
         ref={svgRef}
         className="toy-svg toy-web"
@@ -117,14 +132,14 @@ export function Web({ mini }: { mini?: boolean }) {
             />
           ))}
           {THREADS.map((t, i) => {
-            const open = torn.includes(i);
+            const gone = torn.includes(i);
             const wave =
               pluck.i === i && pluck.for > 0
                 ? Math.sin(pluck.for * 60) * pluck.for * 12
                 : 0;
             const m = { x: t.mid.x, y: t.mid.y + wave };
             const key = at(t.mid);
-            if (!open)
+            if (!gone)
               return (
                 <path
                   key={key}
@@ -171,7 +186,35 @@ export function Web({ mini }: { mini?: boolean }) {
           <circle cx="-2" cy="-8" r="1.1" fill="#fff" />
           <circle cx="2" cy="-8" r="1.1" fill="#fff" />
         </g>
+        {tag ? (
+          <text
+            x={Math.max(60, Math.min(340, tag.x))}
+            y={tag.y > 150 ? tag.y + 34 : tag.y - 26}
+            textAnchor="middle"
+            className={css.leak}
+          >
+            {job.file}
+          </text>
+        ) : null}
       </svg>
+      <div className={css.fix} data-mini={mini ? "" : undefined}>
+        <p>
+          <b>{job.file}</b> {job.hole}
+        </p>
+        <div className={css.code}>
+          <code data-is="-">- {fix.diff[0].slice(1)}</code>
+          <code data-is="+" data-off={seen < 1 ? "" : undefined}>
+            + {fix.diff[fix.diff.length - 1].slice(1).trim()}
+          </code>
+        </div>
+        <ul>
+          {fix.checks.map(([text], i) => (
+            <li key={text} data-on={seen > i + 1 ? "" : undefined}>
+              {text[0].toUpperCase() + text.slice(1)}
+            </li>
+          ))}
+        </ul>
+      </div>
       {mini ? null : (
         <div className="toy-row">
           <button
@@ -179,10 +222,10 @@ export function Web({ mini }: { mini?: boolean }) {
             className="toy-do"
             onClick={() => tear((mended * 17 + torn.length * 7 + 23) % 50)}
           >
-            tear one
+            Tear one
           </button>
           <output>
-            {torn.length ? `${torn.length} torn` : `${mended} mended`}
+            {torn.length ? `${torn.length} torn` : `${mended} fixed`}
           </output>
         </div>
       )}

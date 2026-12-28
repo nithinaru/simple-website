@@ -1,111 +1,158 @@
 import { useRef, useState } from "react";
 import { gen, Paths } from "@/components/sketch";
-import { useFrame } from "./use-frame";
+import { LOG } from "@/components/stories/good-company-parts";
+import css from "./openers.module.css";
+import { still, useFrame } from "./use-frame";
 
 /*
- * good company: four agents round a table, one price. only maya's own agent
- * knows why it said no; the chief just gets the word "budget".
+ * good company: the real negotiation, off the server's log. you can read what
+ * everybody told their own agent. then switch, and see what the chief got.
  */
 
-const ink = (seed: number, weight = 1.5) => ({
+const ink = (seed: number) => ({
   seed,
   roughness: 1,
   stroke: "#141414",
-  strokeWidth: weight,
+  strokeWidth: 1.8,
 });
 
-const TABLE = [gen.ellipse(200, 128, 150, 74, ink(3, 1.8))];
-// maya's $25 is hers. the others' limits are made up for this drawing
-const SEATS = [
-  { name: "one", x: 82, y: 62, limit: 55, seed: 11, side: -1 },
-  { name: "Maya", x: 318, y: 62, limit: 25, seed: 21, side: 1 },
-  { name: "three", x: 82, y: 172, limit: 62, seed: 31, side: -1 },
-  { name: "four", x: 318, y: 172, limit: 40, seed: 41, side: 1 },
-].map((p) => ({
-  ...p,
-  face: [gen.circle(p.x, p.y, 42, ink(p.seed))],
-  string: [
-    gen.line(p.x - p.side * 26, p.y + 6, 200 + p.side * 70, 124, {
-      ...ink(p.seed + 2, 1),
-      strokeLineDash: [3, 5],
-    }),
-  ],
-}));
+// what each made-up person told their own agent, from the project's test data
+const PEOPLE = [
+  { name: "Nithin", secret: "Nothing to hide", hides: false, seed: 11 },
+  {
+    name: "Maya",
+    secret: "Paying off loans. $25 is the limit",
+    hides: true,
+    seed: 21,
+  },
+  {
+    name: "Daniel",
+    secret: "Cart closes at 6. Has to leave by 8",
+    hides: true,
+    seed: 31,
+  },
+  {
+    name: "Priya",
+    secret: "Looks after her mom on Fridays",
+    hides: true,
+    seed: 41,
+  },
+].map((p) => ({ ...p, face: [gen.circle(30, 30, 50, ink(p.seed))] }));
+
+const PLANS: Record<number, readonly [string, string]> = {
+  49.5: ["Golden Lotus Vegan", "$22"],
+  99.8: ["Udupi Palace", "$18"],
+  220.2: ["Udupi Palace", "$18"],
+};
+const START = LOG.findIndex((m) => m.kind === "plan");
+const LAST = LOG.length - 1;
+const clock = (t: number) =>
+  `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, "0")}`;
 
 export function Table({ mini }: { mini?: boolean }) {
-  const boxRef = useRef<HTMLDivElement>(null);
-  const [price, setPrice] = useState(38);
-  const clock = useRef(0);
-  useFrame(boxRef, (dt) => {
-    if (!mini || !dt) return;
-    clock.current += dt;
-    setPrice(Math.round(36 - Math.cos(clock.current * 0.9) * 22));
+  const ref = useRef<HTMLDivElement>(null);
+  const [at, setAt] = useState(START);
+  const [run, setRun] = useState(true);
+  const [chief, setChief] = useState(false);
+  const wait = useRef(0);
+  useFrame(ref, (dt) => {
+    if (!dt) {
+      if (still()) setAt(LAST);
+      return;
+    }
+    if (!run) return;
+    wait.current += dt;
+    if (wait.current < (at === LAST ? 3.6 : 1.1)) return;
+    wait.current = 0;
+    setAt(at === LAST ? START : at + 1);
   });
 
-  const no = SEATS.filter((p) => price > p.limit).length;
+  const now = LOG[at];
+  let from = at;
+  while (LOG[from].kind !== "plan") from--;
+  const [place, price] = PLANS[LOG[from].t];
+  const done = now.kind === "done";
+  const answer = (name: string) =>
+    LOG.slice(from, at + 1).find((m) => m.who === name && m.kind !== "plan");
+
   return (
-    <div ref={boxRef}>
-      <svg className="toy-svg" viewBox="24 22 352 194" aria-hidden="true">
-        <Paths shapes={TABLE} />
-        <text x="200" y="133" textAnchor="middle" className="toy-num">
-          ${price}
-        </text>
-        {SEATS.map((p) => {
-          const out = price > p.limit;
-          const mouth = out
-            ? `M${p.x - 6} ${p.y + 9}Q${p.x} ${p.y + 4} ${p.x + 6} ${p.y + 9}`
-            : `M${p.x - 7} ${p.y + 5}Q${p.x} ${p.y + 13} ${p.x + 7} ${p.y + 5}`;
+    <div
+      ref={ref}
+      className={css.dinner}
+      data-mini={mini ? "" : undefined}
+      data-shrink={mini ? "" : undefined}
+    >
+      <div className={css.seats}>
+        {PEOPLE.map((p) => {
+          const said = answer(p.name);
+          const no = said?.kind === "no";
           return (
-            <g key={p.name}>
-              <Paths shapes={p.string} />
-              <Paths shapes={p.face} />
-              <circle cx={p.x - 6} cy={p.y - 4} r="1.8" fill="#141414" />
-              <circle cx={p.x + 6} cy={p.y - 4} r="1.8" fill="#141414" />
-              <path
-                d={mouth}
-                fill="none"
-                stroke="#141414"
-                strokeWidth="1.6"
-                strokeLinecap="round"
-              />
-              {mini ? null : (
-                <text
-                  x={p.x}
-                  y={p.y < 100 ? p.y - 29 : p.y + 36}
-                  textAnchor="middle"
-                  className="toy-tag"
-                  fill={out ? "#c8432b" : "#141414"}
+            <div key={p.name} className={css.seat}>
+              <svg viewBox="0 0 60 60" aria-hidden="true">
+                <Paths shapes={p.face} />
+                <circle cx="22" cy="25" r="2.2" fill="#141414" />
+                <circle cx="38" cy="25" r="2.2" fill="#141414" />
+                <path
+                  d={
+                    no
+                      ? "M21 42Q30 34 39 42"
+                      : said
+                        ? "M20 36Q30 47 40 36"
+                        : "M22 39H38"
+                  }
+                  fill="none"
+                  stroke="#141414"
+                  strokeWidth="2"
+                  strokeLinecap="round"
+                />
+              </svg>
+              <p>
+                <b>{p.name}</b>
+                <span
+                  className={css.secret}
+                  data-hidden={chief && p.hides ? "" : undefined}
                 >
-                  {out ? "DECLINE: budget" : "ACCEPT"}
-                </text>
-              )}
-            </g>
+                  {chief && p.hides ? (
+                    <span className={css.unseen}>Hidden from the chief</span>
+                  ) : null}
+                  <span aria-hidden={chief && p.hides}>{p.secret}</span>
+                </span>
+                <em data-no={no ? "" : undefined}>
+                  {no ? "DECLINE: budget" : said ? "ACCEPT" : "\u00a0"}
+                </em>
+              </p>
+            </div>
           );
         })}
-      </svg>
+        <div className={css.plan} data-done={done ? "" : undefined}>
+          <small>{done ? "Booked" : "The chief agent asks"}</small>
+          <b>{place}</b>
+          <span>Saturday 6:30, {price} each</span>
+        </div>
+      </div>
       {mini ? null : (
-        <>
-          <label className="toy-range">
-            <span>$10</span>
-            <input
-              type="range"
-              min={10}
-              max={70}
-              value={price}
-              aria-label="Price of dinner, each"
-              aria-valuetext={`$${price}`}
-              onChange={(e) => setPrice(Number(e.target.value))}
-            />
-            <span>$70</span>
-          </label>
-          <div className="toy-row">
-            <output data-ok={no === 0}>
-              {no === 0
-                ? "everyone's in"
-                : `the chief hears: ${no} said no. budget`}
-            </output>
-          </div>
-        </>
+        <div className="toy-steps">
+          <button
+            type="button"
+            aria-pressed={chief}
+            onClick={() => setChief(!chief)}
+          >
+            See it like the chief
+          </button>
+          <button
+            type="button"
+            onClick={() => {
+              setRun(false);
+              setAt(at === LAST ? START : at + 1);
+            }}
+          >
+            Next message
+          </button>
+          <button type="button" onClick={() => setRun(!run)}>
+            {run ? "Stop" : "Play"}
+          </button>
+          <span className={css.when}>{clock(now.t)} in</span>
+        </div>
       )}
     </div>
   );

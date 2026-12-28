@@ -56,13 +56,13 @@ export default function Story() {
           of them can have.
         </p>
         <Lines
-          x="most in any one name"
-          y="how much it swings in a year, %"
+          x="Most in any one name"
+          y="How much it swings in a year, %"
           xText={(n) => `${Math.round(n)}%`}
           yText={(n) => n.toFixed(1)}
           series={[
             {
-              name: "swing",
+              name: "Swing",
               points: [
                 [20, 19.659],
                 [22, 18.358],
@@ -176,7 +176,7 @@ export default function Story() {
           applies one for you.
         </p>
         <Bars
-          label="tests in the repo"
+          label="Tests in the repo"
           rows={[
             {
               name: "10 Jun",

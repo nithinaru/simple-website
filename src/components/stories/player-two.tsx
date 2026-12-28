@@ -7,6 +7,7 @@ import {
   Versions,
 } from "@/components/notebook";
 import { Clip, Out, Pic, Thanks } from "@/components/story-bits";
+import { Replay } from "@/components/toys/replay";
 import { Depth, Funnel } from "./player-two-parts";
 
 // the 19 shoulder press clips, sorted by how far the robot trailed before the second pass
@@ -34,43 +35,43 @@ const LAG = [
 const lagLine = (which: 0 | 1) => LAG.map((p, i) => [i + 1, p[which]] as const);
 
 const STEPS = [
-  { name: "plan", value: 4.7 },
-  { name: "search", value: 192.8 },
-  { name: "download and track", value: 775.2 },
-  { name: "judge", value: 1.2, tone: "main" as const },
-  { name: "retarget", value: 32.4 },
-  { name: "write the dataset", value: 0.002 },
+  { name: "Plan", value: 4.7 },
+  { name: "Search", value: 192.8 },
+  { name: "Download and track", value: 775.2 },
+  { name: "Judge", value: 1.2, tone: "main" as const },
+  { name: "Retarget", value: 32.4 },
+  { name: "Write the dataset", value: 0.002 },
 ];
 
 const TURNED = [
   {
-    name: "the clip at the top",
+    name: "The clip you can drag",
     value: 33.3,
     tone: "main" as const,
   },
-  { name: "skull crushers", value: 35.8, tone: "bad" as const },
+  { name: "Skull crushers", value: 35.8, tone: "bad" as const },
   {
-    name: "alternating press",
+    name: "Alternating press",
     value: 41,
     tone: "bad" as const,
   },
   {
-    name: "pronated press",
+    name: "Pronated press",
     value: 44.4,
     tone: "bad" as const,
   },
-  { name: "seated press", value: 55.8, tone: "bad" as const },
+  { name: "Seated press", value: 55.8, tone: "bad" as const },
   {
-    name: "internal rotation",
+    name: "Internal rotation",
     value: 68.3,
     tone: "bad" as const,
   },
   {
-    name: "supine bridge",
+    name: "Supine bridge",
     value: 86.9,
     tone: "bad" as const,
   },
-  { name: "kneeling band row", value: 88.3, tone: "bad" as const },
+  { name: "Kneeling band row", value: 88.3, tone: "bad" as const },
 ];
 
 export default function Story() {
@@ -137,11 +138,14 @@ export default function Story() {
           maxed out its shoulders, so the stiffness went from 500 down to 120.
         </p>
         <p>
-          Using a real robot means it&rsquo;s allowed to fail. Drag the clip at
-          the top to the middle of the press. Four of its eight arm joints are
-          at their limit. The person&rsquo;s hands go overhead, and the
-          robot&rsquo;s stop out to the sides.
+          Using a real robot means it&rsquo;s allowed to fail. Drag this one to
+          the middle of the press. Four of its eight arm joints are at their
+          limit. The person&rsquo;s hands go overhead, and the robot&rsquo;s
+          stop out to the sides.
         </p>
+        <figure>
+          <Replay />
+        </figure>
       </Entry>
 
       <Entry when="Fri 23:18" title="One camera, and the depth is a lie">
@@ -168,24 +172,14 @@ export default function Story() {
           the same. Then it shrinks that to fit 85% of what the robot can reach.
           Across the 21 clips it kept, the arm was off by 0.14 to 0.85 cm.
         </p>
-        <div className="pair">
-          <Clip
-            file="player-two-g1.mp4"
-            w={720}
-            h={405}
-            alt="A person's movement copied onto a simulated humanoid robot"
-          >
-            Onto the G1.
-          </Clip>
-          <Clip
-            file="player-two-so101.mp4"
-            w={720}
-            h={405}
-            alt="A person's movement copied onto a simulated robot arm"
-          >
-            Onto the SO-101.
-          </Clip>
-        </div>
+        <Clip
+          file="player-two-so101.mp4"
+          w={720}
+          h={405}
+          alt="A person's movement copied onto a simulated robot arm"
+        >
+          Onto the SO-101.
+        </Clip>
       </Entry>
 
       <Entry when="Sat 01:57" title="One sentence in, a dataset out">
@@ -220,7 +214,7 @@ export default function Story() {
           the robot does a lunge in the middle of a shoulder press. So now it
           checks how far the knees have dropped, and if you&rsquo;re sitting for
           more than 60% of the clip, it leaves the legs alone. That&rsquo;s why
-          the robot at the top is standing.
+          the robot in that drawing is standing.
         </p>
         <p>
           Crossed legs were worse. With one camera you can&rsquo;t tell which
@@ -248,7 +242,7 @@ export default function Story() {
         <Bars
           rows={TURNED}
           unit="&deg;"
-          label="how far the shoulders were turned away from the camera, by clip"
+          label="How far the shoulders were turned away from the camera, by clip"
           max={95}
         >
           The limit is 35 degrees, and nine clips died on it. The clip at the
@@ -257,7 +251,7 @@ export default function Story() {
         <Bars
           rows={STEPS}
           unit=" s"
-          label="where the 16 minutes 46 seconds went"
+          label="Where the 16 minutes 46 seconds went"
         >
           Judging all 36 videos took 1.2 seconds. Downloading and tracking them
           took 13 minutes. YouTube said no to 24 of the 51 downloads.
@@ -276,12 +270,12 @@ export default function Story() {
           earlier.
         </p>
         <Lines
-          x="clip"
-          y="how far the robot trailed, ms"
+          x="Clip"
+          y="How far the robot trailed, ms"
           from={0}
           series={[
-            { name: "first pass", points: lagLine(0), tone: "quiet" },
-            { name: "second pass", points: lagLine(1) },
+            { name: "First pass", points: lagLine(0), tone: "quiet" },
+            { name: "Second pass", points: lagLine(1) },
           ]}
         >
           The 19 shoulder press clips. Eight of them come out exactly in time,
@@ -300,22 +294,22 @@ export default function Story() {
           shots={[
             {
               file: "player-two-compose.webp",
-              when: "ask",
+              when: "Ask",
               text: "Fill in the blanks: a robot, and a thing for it to do.",
             },
             {
               file: "player-two-run.webp",
-              when: "watch",
+              when: "Watch",
               text: "The six steps as they happen, each writing to the run trace.",
             },
             {
               file: "player-two-results.webp",
-              when: "results",
+              when: "Results",
               text: "What survived, person on the left, robot on the right.",
             },
             {
               file: "player-two-viewer.webp",
-              when: "check",
+              when: "Check",
               text: "Any clip, with its source, author, licence and measured numbers.",
             },
           ]}
@@ -338,7 +332,7 @@ export default function Story() {
       <Thanks>
         Uses MediaPipe Pose, MuJoCo and the LeRobot format, and the Unitree G1
         and SO-101 models from MuJoCo Menagerie. Every clip is Creative Commons
-        and credited in the data. The six seconds at the top are tracked from{" "}
+        and credited in the data. The six seconds you can drag are tracked from{" "}
         <Out to="https://www.youtube.com/watch?v=2HdeGWc0UF4">a video</Out> by
         Physique Development (CC BY).
       </Thanks>

@@ -76,7 +76,7 @@ export function Stops() {
                   className="tick-label strong"
                   style={{ fontSize: 12 }}
                 >
-                  went somewhere else
+                  Went somewhere else
                 </text>
               </>
             ) : null}

@@ -211,7 +211,7 @@ export function Slope() {
           100
         </text>
         <text x="150" y="258" textAnchor="middle" fill="#767676">
-          as it is
+          As it is
         </text>
         <text x="340" y="258" textAnchor="middle" fill="#767676">
           in Lumen

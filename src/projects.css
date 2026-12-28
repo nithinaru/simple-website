@@ -1298,3 +1298,25 @@
   max-height: min(420px, 60vh);
   margin: 0 auto;
 }
+
+/* tables and labels start with a capital, unless it's code */
+.v2 :is(.story, .story-toy)
+  :is(td, th, dt, dd, output, .toy-say):not(:has(code))::first-letter {
+  text-transform: uppercase;
+}
+
+.v2 .commits-now q::first-letter {
+  text-transform: uppercase;
+}
+
+/* the ones with words in them, shrunk whole for the link at the bottom */
+.next-toy [data-shrink] {
+  width: 360px;
+  zoom: 0.4;
+}
+
+@media (max-width: 820px) {
+  .next-toy [data-shrink] {
+    zoom: 0.25;
+  }
+}

@@ -1,7 +1,9 @@
 import { Apart } from "./apart";
+import { Ark } from "./ark";
 import { Call } from "./call";
 import { Chart } from "./chart";
 import { Cooper } from "./cooper";
+import { Copycat } from "./copycat";
 import { Film } from "./film";
 import { Globe } from "./globe";
 import { House } from "./house";
@@ -10,9 +12,9 @@ import { Lid } from "./lid";
 import { Loop } from "./loop";
 import { Opening } from "./opening";
 import { Page } from "./page";
+import { Picker } from "./picker";
 import { Prove } from "./prove";
 import { Reel } from "./reel";
-import { Replay } from "./replay";
 import { Rig } from "./rig";
 import { Ring } from "./ring";
 import { Shops } from "./shops";
@@ -27,17 +29,17 @@ const FOREST: readonly [Layer, Layer, Layer] = [
   {
     src: "/images/projects/lidar-1.webp",
     alt: "The forest from the air: nothing but trees",
-    label: "the forest",
+    label: "The forest",
   },
   {
     src: "/images/projects/lidar-2.webp",
     alt: "The same spot in the laser scan, crossed by thin lines of stone wall",
-    label: "no trees",
+    label: "No trees",
   },
   {
     src: "/images/projects/lidar-3.webp",
     alt: "Closer in: a small dark square pit between the walls",
-    label: "closer",
+    label: "Closer",
   },
 ];
 
@@ -51,6 +53,10 @@ export function Toy({ slug, mini }: { slug: string; mini?: boolean }) {
       return <Split mini={mini} />;
     case "popper":
       return <Prove mini={mini} />;
+    case "animation-archive":
+      return <Ark mini={mini} />;
+    case "model-picker":
+      return <Picker mini={mini} />;
     case "prelude":
       return <Chart mini={mini} />;
     case "wish-you-were-here":
@@ -88,7 +94,7 @@ export function Toy({ slug, mini }: { slug: string; mini?: boolean }) {
     case "weaver":
       return <Web mini={mini} />;
     case "player-two":
-      return <Replay mini={mini} />;
+      return <Copycat mini={mini} />;
     case "prompt2pump":
       return <Signature mini={mini} />;
     case "scrutineer":

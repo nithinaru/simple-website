@@ -7,19 +7,19 @@ import { useFrame } from "./use-frame";
 
 const STAGES = [
   {
-    name: "frame",
+    name: "Frame",
     say: "Aluminium, three tiers high, with a small computer beside it.",
   },
   {
-    name: "feed",
+    name: "Feed",
     say: "Sensors on the frame. The green line carries biofertiliser.",
   },
-  { name: "water", say: "The purple line is water, on its own tank." },
+  { name: "Water", say: "The purple line is water, on its own tank." },
   {
-    name: "trays",
+    name: "Trays",
     say: "Flood trays, so the roots sit in water and not soil.",
   },
-  { name: "plants", say: "Holders on top, and it's ready to plant." },
+  { name: "Plants", say: "Holders on top, and it's ready to plant." },
 ] as const;
 
 export function Rig({ mini }: { mini?: boolean }) {

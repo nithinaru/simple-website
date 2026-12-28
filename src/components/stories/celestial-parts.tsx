@@ -275,7 +275,7 @@ export function Read() {
         }}
       />
       <label className="toy-range">
-        <span>closer</span>
+        <span>Closer</span>
         <input
           type="range"
           min={1}

@@ -170,7 +170,7 @@ export function Rewind() {
             strokeDasharray="3 4"
           />
           <text x={px(446)} y={py(478)} textAnchor="end" className="tick-label">
-            a normal film
+            A normal film
           </text>
           <path d={PATH} fill="none" stroke={BLUE} strokeWidth="2" />
           <text x={px(414)} y={py(190)} className="tick-label strong">
@@ -182,7 +182,7 @@ export function Rewind() {
             textAnchor="middle"
             className="tick-label strong"
           >
-            a galaxy shrinks to a dot
+            A galaxy shrinks to a dot
           </text>
           <line
             x1={px(n)}
@@ -229,7 +229,7 @@ export function Rewind() {
             else v.play().catch(() => {});
           }}
         >
-          {playing ? "stop" : "play"}
+          {playing ? "Stop" : "Play"}
         </button>
         <span>
           ask for {n}, get {Math.round(shown(n))}

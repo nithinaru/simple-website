@@ -74,12 +74,12 @@ export default function Story() {
           shots={[
             {
               file: "in-gods-country-uganda-old.webp",
-              when: "first go",
+              when: "First go",
               text: "One of the first three fonts. Perfectly fine, which was the problem.",
             },
             {
               file: "in-gods-country-uganda.webp",
-              when: "in the film",
+              when: "In the film",
               text: "Helvetica, condensed and very heavy, in its own colour, out of the way of the helicopter.",
             },
           ]}
@@ -114,12 +114,12 @@ export default function Story() {
             },
             {
               file: "in-gods-country-sky.webp",
-              when: "the room",
+              when: "The room",
               text: "Final film. The circle turned into a room with a hole in the ceiling.",
             },
             {
               file: "in-gods-country-title.webp",
-              when: "the title",
+              when: "The title",
               text: "Final film. The Paper lettering, lit from behind like glass.",
             },
           ]}

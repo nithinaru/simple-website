@@ -187,12 +187,12 @@ const minutes = (list: readonly (number | null)[]) =>
 export function Loudness({ children }: { children: React.ReactNode }) {
   return (
     <Lines
-      x="minutes in"
-      y="how loud each minute is, in LUFS (higher is louder)"
+      x="Minutes in"
+      y="How loud each minute is, in LUFS (higher is louder)"
       from={-52}
       series={[
-        { name: "before", points: minutes(THEIRS), tone: "quiet" },
-        { name: "after", points: minutes(MINE) },
+        { name: "Before", points: minutes(THEIRS), tone: "quiet" },
+        { name: "After", points: minutes(MINE) },
       ]}
     >
       {children}
@@ -340,8 +340,8 @@ const EVEN = Array.from({ length: FRAMES }, (_, i) => i * 1.25);
 const px = (t: number) => 14 + t * 23.6;
 
 const ROWS = [
-  { name: "as it was", at: DROPPED, y: 42 },
-  { name: "evened out", at: EVEN, y: 112 },
+  { name: "As it was", at: DROPPED, y: 42 },
+  { name: "Evened out", at: EVEN, y: 112 },
 ] as const;
 
 /** the same second of movement twice, slowed right down */

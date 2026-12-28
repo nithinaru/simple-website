@@ -119,10 +119,10 @@ export function Heard() {
           className="tick-label"
           style={{ fill: BLUE }}
         >
-          kick
+          Kick
         </text>
         <text x="38" y="222" textAnchor="end" className="tick-label">
-          snare
+          Snare
         </text>
         {[0, 4, 8, 12, 16].map((s) => (
           <text

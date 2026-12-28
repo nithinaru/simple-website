@@ -115,7 +115,7 @@ export function Page({ mini }: { mini?: boolean }) {
       </svg>
       {mini ? null : (
         <label className="toy-range">
-          <span>as built</span>
+          <span>As built</span>
           <input
             type="range"
             min={0}
@@ -125,7 +125,7 @@ export function Page({ mini }: { mini?: boolean }) {
             aria-label="Calm the page down"
             onChange={(e) => setCalm(Number(e.target.value))}
           />
-          <span>as read</span>
+          <span>As read</span>
         </label>
       )}
     </div>

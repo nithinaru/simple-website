@@ -1,201 +1,206 @@
 import { useRef, useState } from "react";
-import { gen, Paths } from "@/components/sketch";
-import css from "@/components/stories/popper.module.css";
-import { useFrame } from "./use-frame";
+import css from "./openers.module.css";
+import { still, useFrame } from "./use-frame";
 
 /*
- * popper: one test, run on the code before and after a change. only one of
- * the four results is worth anything, and it isn't two ticks.
+ * popper: two of its practice pull requests, really run, in your browser. each
+ * test goes through the code before the change and the code after it.
  */
 
-const pen = (seed: number, strokeWidth = 5) => ({
-  seed,
-  strokeWidth,
-  roughness: 1.3,
-  stroke: "#141414",
-  disableMultiStroke: true,
+type Item = { price: number; qty: number };
+// typed the way the callers get it wrong
+const total = (items: readonly Item[]) =>
+  items.reduce((sum, item) => sum + item.price * item.qty, 0);
+
+type Test = {
+  name: string;
+  want: string;
+  old: () => unknown;
+  now: () => unknown;
+};
+type Pull = {
+  tab: string;
+  claim: string;
+  diff: readonly string[];
+  tests: readonly Test[];
+};
+
+const NONE = null as unknown as readonly Item[];
+const TWO: readonly Item[] = [{ price: 4, qty: 2 }];
+const cart = (name: string, items: readonly Item[], want: string): Test => ({
+  name,
+  want,
+  old: () => total(items),
+  now: () => (items.length === 0 ? 0 : total(items)),
 });
-const TICK = [
-  gen.linearPath(
-    [
-      [20, 54],
-      [42, 76],
-      [82, 24],
+const ABCD = ["a", "b", "c", "d"];
+const page = (name: string, n: number, size: number, want: string): Test => ({
+  name,
+  want,
+  old: () => ABCD.slice(n * size, n * size + size - 1).join(" "),
+  now: () =>
+    size <= 0
+      ? ""
+      : ABCD.slice(Math.max(0, n) * size, Math.max(0, n) * size + size).join(
+          " ",
+        ),
+});
+
+const PULLS: readonly Pull[] = [
+  {
+    tab: "The cart fix",
+    claim: "Fix: prevent checkout crash on empty cart",
+    diff: [
+      "  function cartTotal(items) {",
+      "+   if (items.length === 0) return 0;",
+      "    return items.reduce(…, 0);",
+      "  }",
     ],
-    pen(4),
-  ),
-];
-const CROSS = [
-  gen.line(24, 24, 78, 76, pen(8)),
-  gen.line(77, 22, 23, 78, pen(9)),
-];
-const ARROW = [
-  gen.line(2, 12, 36, 12, pen(3, 1.5)),
-  gen.linearPath(
-    [
-      [28, 5],
-      [37, 12],
-      [28, 19],
+    tests: [
+      cart("An empty cart", [], "0"),
+      cart("Two $4 coffees", TWO, "8"),
+      cart("No cart yet", NONE, "0"),
     ],
-    pen(5, 1.5),
-  ),
+  },
+  {
+    tab: "The page fix",
+    claim: "Fix: last item on each page goes missing",
+    diff: [
+      "  function paginate(items, page, size) {",
+      "-   return items.slice(start, start + size - 1);",
+      "+   return items.slice(start, start + size);",
+      "  }",
+    ],
+    tests: [
+      page("All four on a page", 0, 4, "a b c d"),
+      page("Page 2, two a page", 1, 2, "c d"),
+      page("A page past the end", 9, 2, ""),
+    ],
+  },
 ];
 
-// [old, new], same order as the table. the app calls both bottom ones broken
-const ROWS = [
-  {
-    was: false,
-    now: true,
-    tone: "proof",
-    say: "That proves it.",
-    why: "The bug was there. Now it isn't.",
-    row: "the fix works",
-  },
-  {
-    was: true,
-    now: true,
-    tone: "none",
-    say: "That proves nothing.",
-    why: "It already worked before anyone touched it.",
-    row: "never touched the bug",
-  },
-  {
-    was: false,
-    now: false,
-    tone: "false",
-    say: "The claim's false.",
-    why: "It was broken before. It still is.",
-    row: "still broken",
-  },
-  {
-    was: true,
-    now: false,
-    tone: "false",
-    say: "The claim's false, and it's worse.",
-    why: "This bit used to work.",
-    row: "newly broken",
-  },
-] as const;
-
-const REAL = [
-  { name: "an empty cart", was: true, now: true },
-  { name: "no cart at all", was: false, now: false },
-  { name: "a cart with things in", was: true, now: true },
-] as const;
-
-const Mark = ({ ok }: { ok: boolean }) => (
-  <svg viewBox="0 0 100 100" aria-hidden="true">
-    <Paths shapes={ok ? TICK : CROSS} />
-  </svg>
-);
-
-const Arrow = () => (
-  <svg viewBox="0 0 40 24" aria-hidden="true">
-    <Paths shapes={ARROW} />
-  </svg>
-);
+const run = (f: () => unknown, want: string) => {
+  try {
+    const got = String(f());
+    return { ok: got === want, got: got || "Nothing" };
+  } catch {
+    return { ok: false, got: "Crashes" };
+  }
+};
 
 export function Prove({ mini }: { mini?: boolean }) {
-  const boxRef = useRef<HTMLDivElement>(null);
-  const clock = useRef(0);
-  const [[was, now], setPair] = useState<readonly [boolean, boolean]>(
-    mini ? [false, true] : [true, true],
-  );
-  const [real, setReal] = useState<string | null>(mini ? null : REAL[0].name);
-  useFrame(boxRef, (dt) => {
-    if (!mini || !dt) return;
-    clock.current += dt;
-    const next = ROWS[Math.floor(clock.current / 1.8) % 3];
-    if (next.was !== was || next.now !== now) setPair([next.was, next.now]);
+  const ref = useRef<HTMLDivElement>(null);
+  const [at, setAt] = useState(0);
+  // each test is two steps: the old code, then the new code
+  const [step, setStep] = useState(0);
+  const wait = useRef(0);
+
+  const pull = PULLS[at];
+  const end = pull.tests.length * 2;
+  useFrame(ref, (dt) => {
+    if (!dt) {
+      if (still()) setStep(end);
+      return;
+    }
+    if (step > end) {
+      if (!mini) return;
+      wait.current += dt;
+      if (wait.current < 3) return;
+      wait.current = 0;
+      setAt((at + 1) % PULLS.length);
+      setStep(0);
+      return;
+    }
+    wait.current += dt;
+    if (wait.current < 0.5) return;
+    wait.current = 0;
+    setStep(step + 1);
   });
 
-  const at = ROWS.find((r) => r.was === was && r.now === now) ?? ROWS[0];
-  const verdict = (
-    <p
-      className={css.verdict}
-      data-tone={at.tone}
-      aria-live={mini ? undefined : "polite"}
-    >
-      <b>{at.say}</b>
-      <span>{at.why}</span>
-    </p>
-  );
-
-  if (mini)
-    return (
-      <div ref={boxRef}>
-        <div className={css.pair}>
-          <span className={css.side}>
-            <small>old code</small>
-            <Mark ok={was} />
-          </span>
-          <Arrow />
-          <span className={css.side}>
-            <small>new code</small>
-            <Mark ok={now} />
-          </span>
-        </div>
-        {verdict}
-      </div>
-    );
-
-  const flip = (a: boolean, b: boolean) => {
-    setReal(null);
-    setPair([a, b]);
+  const results = pull.tests.map((t) => ({
+    ...t,
+    was: run(t.old, t.want),
+    is: run(t.now, t.want),
+  }));
+  const broken = results.some((r) => !r.is.ok);
+  const proved = results.some((r) => !r.was.ok && r.is.ok);
+  const over = step >= end;
+  const go = (i: number) => {
+    wait.current = 0;
+    setAt(i);
+    setStep(still() ? PULLS[i].tests.length * 2 : 0);
   };
+
   return (
-    <div ref={boxRef}>
-      <p className={css.claim}>
-        <small>the claim</small>
-        &ldquo;An empty cart now totals zero. It doesn&rsquo;t crash.&rdquo;
+    <div
+      ref={ref}
+      className={css.pull}
+      data-mini={mini ? "" : undefined}
+      data-shrink={mini ? "" : undefined}
+    >
+      <p className={css.claim}>{pull.claim}</p>
+      <div className={css.code}>
+        {pull.diff.map((line) => (
+          <code key={line} data-is={line[0]}>
+            {line}
+          </code>
+        ))}
+      </div>
+      <table className={css.tests}>
+        <thead>
+          <tr>
+            <th>Test</th>
+            <th>Old code</th>
+            <th>New code</th>
+          </tr>
+        </thead>
+        <tbody>
+          {results.map((r, i) => (
+            <tr key={r.name}>
+              <td>{r.name}</td>
+              <td data-ok={r.was.ok} data-off={step <= i * 2 ? "" : undefined}>
+                {r.was.got}
+              </td>
+              <td
+                data-ok={r.is.ok}
+                data-off={step <= i * 2 + 1 ? "" : undefined}
+              >
+                {r.is.got}
+              </td>
+            </tr>
+          ))}
+        </tbody>
+      </table>
+      <p
+        className={css.stamp}
+        data-off={over ? undefined : ""}
+        data-bad={broken || !proved ? "" : undefined}
+        aria-live={mini ? undefined : "polite"}
+      >
+        <b>{broken || !proved ? "Block" : "Merge"}</b>
+        <span>
+          {broken
+            ? "It still crashes. The fix isn\u2019t a fix."
+            : "Broken before, works now. That\u2019s proof."}
+        </span>
       </p>
-      <div className={css.pair}>
-        <button
-          type="button"
-          className={css.side}
-          onClick={() => flip(!was, now)}
-        >
-          <small>test on old code</small>
-          <Mark ok={was} />
-          <b>{was ? "passes" : "fails"}</b>
-        </button>
-        <Arrow />
-        <button
-          type="button"
-          className={css.side}
-          onClick={() => flip(was, !now)}
-        >
-          <small>test on new code</small>
-          <Mark ok={now} />
-          <b>{now ? "passes" : "fails"}</b>
-        </button>
-      </div>
-      {verdict}
-      <ul className={css.grid}>
-        {ROWS.map((r) => (
-          <li key={r.row} data-on={r === at ? "" : undefined}>
-            <span>{r.was ? "passes" : "fails"}</span>
-            <span>{r.now ? "passes" : "fails"}</span>
-            <span>{r.row}</span>
-          </li>
-        ))}
-      </ul>
-      <div className="toy-steps">
-        <span>Really run it on</span>
-        {REAL.map((r) => (
-          <button
-            key={r.name}
-            type="button"
-            aria-pressed={real === r.name}
-            onClick={() => {
-              setReal(r.name);
-              setPair([r.was, r.now]);
-            }}
-          >
-            {r.name}
+      {mini ? null : (
+        <div className="toy-steps">
+          {PULLS.map((p, i) => (
+            <button
+              key={p.tab}
+              type="button"
+              aria-pressed={i === at}
+              onClick={() => go(i)}
+            >
+              {p.tab}
+            </button>
+          ))}
+          <button type="button" onClick={() => go(at)}>
+            Run it again
           </button>
-        ))}
-      </div>
+        </div>
+      )}
     </div>
   );
 }

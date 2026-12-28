@@ -114,10 +114,10 @@ export function Wind() {
           </text>
         ))}
         <text x="430" y="325" textAnchor="end" className="tick-label">
-          knots
+          Knots
         </text>
         <text x="58" y="10" className="tick-label">
-          feet
+          Feet
         </text>
         <line
           x1="58"
@@ -128,7 +128,7 @@ export function Wind() {
           strokeDasharray="3 4"
         />
         <text x="64" y={py(10000) - 6} className="tick-label strong">
-          he jumps here
+          He jumps here
         </text>
         <path
           d={line(BALLOON.map(([ft, kt]) => [px(kt), py(ft)]))}
@@ -180,7 +180,7 @@ export function Wind() {
           );
         })}
         <text x="530" y="306" textAnchor="middle" className="tick-label">
-          north is up
+          North is up
         </text>
       </svg>
       <figcaption>
@@ -262,7 +262,7 @@ export function Bend() {
           textAnchor="end"
           className="tick-label strong"
         >
-          the clock says here
+          The clock says here
         </text>
         <text
           x={wrong[0] + 11}
@@ -334,7 +334,7 @@ export function PassMark() {
           </text>
         ))}
         <text x="588" y="259" textAnchor="end" className="tick-label">
-          radius, miles
+          Radius, miles
         </text>
         <line
           x1="48"

@@ -76,7 +76,7 @@ export default function Story() {
             },
             {
               file: "scrutineer-cockpit.webp",
-              when: "cockpit",
+              when: "Cockpit",
               text: "One of the race cameras.",
             },
           ]}
@@ -135,14 +135,14 @@ export default function Story() {
         </p>
         <Lines
           x=" "
-          y="score on pages it hadn't seen, seconds"
+          y="Score on pages it hadn't seen, seconds"
           dots
           xText={(n) =>
             n === 4 ? "saved" : Number.isInteger(n) ? `run ${n}` : ""
           }
           series={[
             {
-              name: "score",
+              name: "Score",
               points: [
                 [1, 85.13],
                 [2, 74.32],

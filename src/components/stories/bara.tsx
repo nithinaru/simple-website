@@ -48,43 +48,43 @@ export default function Story() {
           unit=" s"
           rows={[
             {
-              name: "understand",
+              name: "Understand",
               value: 90,
               more: "Turns your sentence into blocks: buttons, radio, battery, screen. If it's too vague, it asks.",
             },
             {
-              name: "look around",
+              name: "Look around",
               value: 15,
               more: "Has someone already designed this and shared it?",
             },
             {
-              name: "pick parts",
+              name: "Pick parts",
               value: 120,
               more: "Finds real parts that fit together.",
             },
             {
-              name: "place",
+              name: "Place",
               value: 10,
               more: "Packs them inside the outline, 1.2 mm apart.",
             },
             {
-              name: "case",
+              name: "Case",
               value: 60,
               more: "Wraps a two-piece shell with 1.2 mm walls around everything.",
             },
             {
-              name: "board",
+              name: "Board",
               value: 240,
               tone: "main",
               more: "Draws every copper wire, then has KiCad check it. Up to 100 passes.",
             },
             {
-              name: "firmware",
+              name: "Firmware",
               value: 30,
               more: "Writes the code: ZMK or QMK for keyboards, ESPHome or Arduino for the rest.",
             },
             {
-              name: "final look",
+              name: "Final look",
               value: 45,
               more: "Renders it and asks a vision model: does this look like the thing?",
             },
@@ -120,7 +120,7 @@ export default function Story() {
           shots={[
             {
               file: "bara-keys-before.webp",
-              when: "before",
+              when: "Before",
               text: "Keycaps, allegedly.",
             },
             {
@@ -265,11 +265,11 @@ export default function Story() {
           label="20 archived builds, Saturday afternoon"
           max={20}
           rows={[
-            { name: "picked parts", value: 20 },
-            { name: "board checked", value: 19 },
-            { name: "no rule errors", value: 19 },
-            { name: "fully connected", value: 13 },
-            { name: "finished", value: 1, tone: "main" },
+            { name: "Picked parts", value: 20 },
+            { name: "Board checked", value: 19 },
+            { name: "No rule errors", value: 19 },
+            { name: "Fully connected", value: 13 },
+            { name: "Finished", value: 1, tone: "main" },
           ]}
         >
           Counted from the saved build logs. A sample of removed builds, not a

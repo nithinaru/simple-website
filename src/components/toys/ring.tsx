@@ -21,9 +21,9 @@ const INKS = [
 ];
 const RINGS = 7;
 const STEPS = [
-  { at: 0, name: "the sound" },
-  { at: 0.5, name: "a ring" },
-  { at: 1, name: "seven rings" },
+  { at: 0, name: "The sound" },
+  { at: 0.5, name: "A ring" },
+  { at: 1, name: "Seven rings" },
 ] as const;
 
 const ease = (a: number, b: number, v: number) => {

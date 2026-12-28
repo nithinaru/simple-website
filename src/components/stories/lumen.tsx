@@ -36,12 +36,12 @@ export default function Story() {
           label="Wikipedia's page on screen readers, bytes in and characters out"
           rows={[
             {
-              name: "comes in",
+              name: "Comes in",
               value: 183706,
               more: "The page as the browser gets it, code and all.",
             },
             {
-              name: "goes to the AI",
+              name: "Goes to the AI",
               value: 11000,
               tone: "main",
               more: "The words, cut off at a fixed limit. Long articles lose their end.",
@@ -67,12 +67,12 @@ export default function Story() {
           shots={[
             {
               file: "lumen-wiki-before.webp",
-              when: "before",
+              when: "Before",
               text: "Wikipedia. Three menus and a notice around one article.",
             },
             {
               file: "lumen-wiki-after.webp",
-              when: "after",
+              when: "After",
               text: "Lumen. The article, a map of it, and the useful buttons.",
             },
           ]}
@@ -164,7 +164,7 @@ export default function Story() {
               more: "Their introduction to accessibility.",
             },
             {
-              name: "any, in Lumen",
+              name: "Any, in Lumen",
               value: 18,
               tone: "main",
               more: "Always 18, because it's always the same page underneath.",

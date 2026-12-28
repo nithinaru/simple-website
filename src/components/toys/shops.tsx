@@ -566,7 +566,7 @@ function Full() {
       <div className={s.pair}>
         <figure>
           <Shop name={name} />
-          <figcaption>yours</figcaption>
+          <figcaption>Yours</figcaption>
         </figure>
         <figure>
           <Shop name={realName} slug={realSlug} />
@@ -584,9 +584,9 @@ function Full() {
       <table className={s.deal}>
         <thead>
           <tr>
-            <th>deck</th>
-            <th className={s.sum}>the sum</th>
-            <th>yours</th>
+            <th>Deck</th>
+            <th className={s.sum}>The sum</th>
+            <th>Yours</th>
             <th>{realName}</th>
           </tr>
         </thead>

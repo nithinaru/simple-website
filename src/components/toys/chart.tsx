@@ -28,27 +28,27 @@ const SAID = [
 
 const CHART = [
   {
-    name: "here for",
+    name: "Here for",
     value: "Annual physical",
     why: "Short and clear, so it goes at the top.",
   },
   {
-    name: "symptoms",
+    name: "Symptoms",
     value: "Sneezing and itchy eyes for three weeks",
     why: "Two answers, put together into one line.",
   },
   {
-    name: "medication",
+    name: "Medication",
     value: "Cetirizine 10mg as needed, about twice a week",
     why: "She said Zyrtec. The chart uses the drug's real name, and the dose was already on her record.",
   },
   {
-    name: "family",
+    name: "Family",
     value: "Mother with type 2 diabetes",
     why: "Flagged for the doctor to think about. It isn't a diagnosis of anything.",
   },
   {
-    name: "ask the doctor",
+    name: "Ask the doctor",
     value: "When was the last Tdap?",
     why: "She wasn't sure, so the chart doesn't pretend to be. It stays a question.",
   },

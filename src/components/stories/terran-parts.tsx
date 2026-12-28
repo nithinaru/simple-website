@@ -383,7 +383,7 @@ export function Loops() {
             textAnchor="middle"
             className="tick-label strong"
           >
-            water
+            Water
           </text>
         </g>
         <g className={css.feed}>
@@ -398,11 +398,11 @@ export function Loops() {
             textAnchor="middle"
             className="tick-label strong"
           >
-            feed
+            Feed
           </text>
         </g>
         <text x="310" y="254" textAnchor="middle" className="tick-label">
-          three tiers of flood trays
+          Three tiers of flood trays
         </text>
       </svg>
       <div className={css.loopPick}>
@@ -413,7 +413,7 @@ export function Loops() {
             aria-pressed={on === k}
             onClick={() => setOn(k)}
           >
-            {k === "both" ? "both loops" : k}
+            {k === "both" ? "Both loops" : k[0].toUpperCase() + k.slice(1)}
           </button>
         ))}
       </div>
@@ -453,8 +453,8 @@ export function Claims() {
       <table>
         <thead>
           <tr>
-            <th>what we said</th>
-            <th>where it came from</th>
+            <th>What we said</th>
+            <th>Where it came from</th>
             <th>did we test it?</th>
           </tr>
         </thead>

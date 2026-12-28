@@ -136,12 +136,12 @@ export default function Story() {
         </p>
         <Lines
           x=" "
-          y="tests in Popper's own code"
+          y="Tests in Popper's own code"
           from={0}
           xText={clock}
           series={[
-            { name: "unit", points: UNIT },
-            { name: "in a real browser", points: BROWSER, tone: "quiet" },
+            { name: "Unit", points: UNIT },
+            { name: "In a real browser", points: BROWSER, tone: "quiet" },
           ]}
         >
           Counted from the repo at each commit that Friday, both of us together.
@@ -196,12 +196,12 @@ export default function Story() {
             },
             {
               file: "popper-blue.webp",
-              when: "blue",
+              when: "Blue",
               text: "My first redesign. New name, new type, a lot of purple.",
             },
             {
               file: "popper-yellow.webp",
-              when: "yellow",
+              when: "Yellow",
               text: "The palette I kept.",
             },
             {

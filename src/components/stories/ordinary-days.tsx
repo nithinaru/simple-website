@@ -43,7 +43,7 @@ export default function Story() {
         </p>
       </Entry>
 
-      <Entry when="cut 1" title="It started with butterflies">
+      <Entry when="Cut 1" title="It started with butterflies">
         <p>
           The first cut was all still pictures. Wings snipped out of free-to-use
           photos, a piano score the code made up, 48 seconds long. It asked big
@@ -56,20 +56,20 @@ export default function Story() {
         <Cuts />
       </Entry>
 
-      <Entry when="cut 2" title="Everything round sits on one curve">
+      <Entry when="Cut 2" title="Everything round sits on one curve">
         <p>
           Cut 2 is where real footage and real songs came in, and the pace went
           with them.
         </p>
         <Bars
-          label="hard cuts in each version, counted by a script, so give or take"
+          label="Hard cuts in each version, counted by a script, so give or take"
           rows={[
-            { name: "cut 1", value: 31 },
-            { name: "cut 2", value: 67, tone: "main" },
-            { name: "cut 3", value: 66 },
-            { name: "cut 4", value: 59 },
-            { name: "cut 5", value: 61 },
-            { name: "cut 6", value: 69 },
+            { name: "Cut 1", value: 31 },
+            { name: "Cut 2", value: 67, tone: "main" },
+            { name: "Cut 3", value: 66 },
+            { name: "Cut 4", value: 59 },
+            { name: "Cut 5", value: 61 },
+            { name: "Cut 6", value: 69 },
           ]}
         />
         <p>
@@ -85,29 +85,29 @@ export default function Story() {
           shots={[
             {
               file: "ordinary-days-frame-1.webp",
-              when: "the photo",
+              when: "The photo",
               text: "A real plate, from a museum's open collection.",
             },
             {
               file: "ordinary-days-frame-2.webp",
-              when: "unrolled",
+              when: "Unrolled",
               text: "Its edge, laid along the curve, with a colour behind it.",
             },
             {
               file: "ordinary-days-frame-3.webp",
-              when: "filmed",
+              when: "Filmed",
               text: "Film glow, soft corners, grain.",
             },
             {
               file: "ordinary-days-frame-4.webp",
-              when: "with words",
+              when: "With words",
               text: "Frame 620, finished. The letters follow the arc too.",
             },
           ]}
         />
       </Entry>
 
-      <Entry when="cut 3" title="Make the words look filmed">
+      <Entry when="Cut 3" title="Make the words look filmed">
         <p>
           Clean white text on old footage looks like a caption. So every letter
           gets roughed up. The code softens its edge, adds noise, then cuts it
@@ -120,12 +120,12 @@ export default function Story() {
           shots={[
             {
               file: "ordinary-days-ink-1.webp",
-              when: "straight from the font",
+              when: "Straight from the font",
               text: "Radley, exactly as it comes.",
             },
             {
               file: "ordinary-days-ink-2.webp",
-              when: "pressed",
+              when: "Pressed",
               text: "Same letters, after the ink step.",
             },
           ]}
@@ -138,7 +138,7 @@ export default function Story() {
         </p>
       </Entry>
 
-      <Entry when="cut 4" title="Ask about somebody">
+      <Entry when="Cut 4" title="Ask about somebody">
         <p>
           The title card lasted exactly one cut. In cut 4 the questions change.
           They stop being about big ideas and start being about a person. Could
@@ -151,7 +151,7 @@ export default function Story() {
         </p>
       </Entry>
 
-      <Entry when="cut 5" title="33 kinds of film">
+      <Entry when="Cut 5" title="33 kinds of film">
         <p>
           From here every shot gets its own colour. The code measures how bright
           the shot is at 11 points from its shadows to its highlights, then
@@ -165,7 +165,7 @@ export default function Story() {
         </p>
       </Entry>
 
-      <Entry when="cut 6" title="Then the whole film runs backwards">
+      <Entry when="Cut 6" title="Then the whole film runs backwards">
         <p>
           The two halves use two different songs, and I wanted them to feel like
           one. Cut 2 just stopped the record. Cut 4 zoomed into an eye, and cut
@@ -183,13 +183,13 @@ export default function Story() {
           almost silent for one quiet line, and the second song lands at 20.5.
         </p>
         <Lines
-          x="s"
-          y="how loud it is, dB"
+          x="S"
+          y="How loud it is, dB"
           marks={[
             { at: 14.9, text: "grabbed", left: true },
             { at: 20.5, text: "the drop" },
           ]}
-          series={[{ name: "loudness", points: LOUD }]}
+          series={[{ name: "Loudness", points: LOUD }]}
         >
           Measured from the finished film. The hole in the middle is the whole
           trick.

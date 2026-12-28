@@ -16,10 +16,10 @@ const WALL = 1.15;
 const TILT = 0.58;
 
 const ROOMS = [
-  { name: "living room", where: "in the living room", x: [-2, 0], z: [0, 1.6] },
-  { name: "kitchen", where: "in the kitchen", x: [-2, 0], z: [-1.6, 0] },
-  { name: "stairs", where: "on the stairs", x: [0, 2], z: [-1.6, 0] },
-  { name: "bedroom", where: "in the bedroom", x: [0, 2], z: [0, 1.6] },
+  { name: "Living room", where: "in the living room", x: [-2, 0], z: [0, 1.6] },
+  { name: "Kitchen", where: "in the kitchen", x: [-2, 0], z: [-1.6, 0] },
+  { name: "Stairs", where: "on the stairs", x: [0, 2], z: [-1.6, 0] },
+  { name: "Bedroom", where: "in the bedroom", x: [0, 2], z: [0, 1.6] },
 ];
 
 type Block = { room: number; at: P3; size: P3; tone: string };
@@ -55,27 +55,27 @@ const BLOCKS: Block[] = [
 /** who stood where. the names are the ones in the prototype */
 const PEOPLE = [
   {
-    name: "you",
+    name: "You",
     photos: [
       { room: 0, x: -0.75, z: 1.2 },
       { room: 1, x: -1.15, z: -0.7 },
     ],
   },
   {
-    name: "maya",
+    name: "Maya",
     photos: [
       { room: 0, x: -1.25, z: 0.3 },
       { room: 0, x: -0.35, z: 0.55 },
     ],
   },
   {
-    name: "theo",
+    name: "Theo",
     photos: [
       { room: 1, x: -0.4, z: -0.55 },
       { room: 2, x: 0.7, z: -0.5 },
     ],
   },
-  { name: "ines", photos: [{ room: 3, x: 0.42, z: 1.15 }] },
+  { name: "Ines", photos: [{ room: 3, x: 0.42, z: 1.15 }] },
 ];
 const SHOTS = PEOPLE.flatMap((p, who) =>
   p.photos.map((at, i) => ({ ...at, who, wait: i * 0.35 })),
@@ -468,7 +468,7 @@ export function House({ mini }: { mini?: boolean }) {
             ))}
           </div>
           <label className="toy-range">
-            <span>turn it</span>
+            <span>Turn it</span>
             <input
               type="range"
               min="0"
@@ -483,7 +483,7 @@ export function House({ mini }: { mini?: boolean }) {
           <div className="toy-row" style={{ minHeight: "2.8em" }}>
             <output data-ok={missing.length ? undefined : true}>
               {missing.length === 4
-                ? "no photos, no house."
+                ? "No photos, no house."
                 : missing.length
                   ? `${taken.length} ${taken.length === 1 ? "photo" : "photos"}, ${4 - missing.length} of 4 rooms. nobody took one ${missing.map((m) => m.where).join(" or ")}.`
                   : `${taken.length} photos, and that's the whole house.`}

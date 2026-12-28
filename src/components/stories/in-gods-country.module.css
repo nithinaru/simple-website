@@ -46,7 +46,7 @@
   background: #0b0b0d;
 }
 
-.screen img {
+.screen :is(img, video) {
   position: absolute;
   inset: 0;
   width: 100%;
@@ -55,7 +55,7 @@
   transition: opacity 900ms ease;
 }
 
-.screen[data-quick] img {
+.screen[data-quick] :is(img, video) {
   transition-duration: 220ms;
 }
 

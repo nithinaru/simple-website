@@ -43,7 +43,7 @@ export default function Story() {
         </p>
       </Entry>
 
-      <Entry when="minutes 0 to 63" title="Three Earths in 63 minutes">
+      <Entry when="Minutes 0 to 63" title="Three Earths in 63 minutes">
         <p>
           The first Earth was a satellite photo. It worked, and it looked like
           every other globe on the internet. So I tried to make it an object:
@@ -81,7 +81,7 @@ export default function Story() {
             },
             {
               file: "celestial-step-6.webp",
-              when: "final",
+              when: "Final",
               text: "The engraving, with my ASCII back on top, in 3D.",
             },
           ]}
@@ -97,7 +97,7 @@ export default function Story() {
         </p>
       </Entry>
 
-      <Entry when="minute 93" title="Make the letters go round the Earth">
+      <Entry when="Minute 93" title="Make the letters go round the Earth">
         <p>
           I wanted the moving things to be made of characters. The first go was
           pictures laid over the globe, and you could tell. The Earth looked 3D
@@ -141,7 +141,7 @@ export default function Story() {
         </p>
       </Entry>
 
-      <Entry when="minute 103" title="There are words in the fireball">
+      <Entry when="Minute 103" title="There are words in the fireball">
         <p>
           The characters aren&rsquo;t all random. Get close and the bright part
           spells out a position, a speed and a town.

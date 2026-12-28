@@ -74,7 +74,7 @@ export default function Story() {
         </p>
       </Entry>
 
-      <Entry when="same time" title="Where your words end up">
+      <Entry when="Same time" title="Where your words end up">
         <p>
           This was Tarun&rsquo;s side. Hospitals already have a shared format
           for records, called FHIR, so Prelude writes that and not its own
@@ -177,8 +177,8 @@ export default function Story() {
           size.
         </p>
         <Lines
-          x="mic level, %"
-          y="how much the orb grows, %"
+          x="Mic level, %"
+          y="How much the orb grows, %"
           from={0}
           marks={[{ at: 30, text: "boost fully on" }]}
           series={[

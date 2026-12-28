@@ -71,8 +71,8 @@ export function Funnel() {
 
 const YEARS = [2016, 2023] as const;
 const PITS = [
-  { key: "kept", name: "the house", deep: [1.28, 1.39] },
-  { key: "rejected", name: "another spot", deep: [0.4, 1.99], bad: true },
+  { key: "kept", name: "The house", deep: [1.28, 1.39] },
+  { key: "rejected", name: "Another spot", deep: [0.4, 1.99], bad: true },
 ] as const;
 
 export function Flights() {

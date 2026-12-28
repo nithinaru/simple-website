@@ -139,14 +139,14 @@ const HIP = robot([0, 0, 0]).y;
 const path = (pts: { x: number; y: number }[]) =>
   `M${pts.map((p) => `${p.x.toFixed(1)} ${p.y.toFixed(1)}`).join("L")}`;
 
-export function Replay({ mini }: { mini?: boolean }) {
+export function Replay() {
   const ref = useRef<SVGSVGElement>(null);
   const [at, setAt] = useState(0);
   const [run, setRun] = useState(true);
   const clock = useRef(0);
 
   useFrame(ref, (dt) => {
-    if (!dt || (!run && !mini)) return;
+    if (!dt || !run) return;
     clock.current = (clock.current + dt * 25) % N;
     setAt(Math.floor(clock.current));
   });
@@ -251,55 +251,47 @@ export function Replay({ mini }: { mini?: boolean }) {
             fill="#1f4fff"
           />
         ))}
-        {mini ? null : (
-          <g className="toy-num" style={{ fontSize: 15 }} textAnchor="middle">
-            <text x="150" y="346">
-              the video
-            </text>
-            <text x="460" y="346">
-              the robot
-            </text>
-          </g>
-        )}
+        <g className="toy-num" style={{ fontSize: 15 }} textAnchor="middle">
+          <text x="150" y="346">
+            The video
+          </text>
+          <text x="460" y="346">
+            The robot
+          </text>
+        </g>
       </svg>
-      {mini ? null : (
-        <>
-          <div className="toy-row">
-            <button
-              type="button"
-              className="toy-do"
-              onClick={() => setRun(!run)}
-            >
-              {run ? "stop" : "play"}
-            </button>
-            <output data-ok={ok}>
-              shoulders turned {turn === null ? "?" : turn.toFixed(1)}&deg;,
-              limit {LIMIT}&deg;
-            </output>
-            <output>
-              {pinned} of 8 joints pinned at the robot&rsquo;s own limit
-            </output>
-          </div>
-          <label className="toy-range">
-            <input
-              type="range"
-              min={0}
-              max={N - 1}
-              value={at}
-              aria-label="Go through the six seconds"
-              aria-valuetext={`${(at / 25).toFixed(1)} seconds`}
-              onChange={(e) => {
-                setRun(false);
-                clock.current = Number(e.target.value);
-                setAt(Number(e.target.value));
-              }}
-            />
-            <span style={{ minWidth: "4em", textAlign: "right" }}>
-              {(at / 25).toFixed(2)} s
-            </span>
-          </label>
-        </>
-      )}
+      <>
+        <div className="toy-row">
+          <button type="button" className="toy-do" onClick={() => setRun(!run)}>
+            {run ? "Stop" : "Play"}
+          </button>
+          <output data-ok={ok}>
+            Shoulders turned {turn === null ? "?" : turn.toFixed(1)}&deg;, limit{" "}
+            {LIMIT}&deg;
+          </output>
+          <output>
+            {pinned} of 8 joints pinned at the robot&rsquo;s own limit
+          </output>
+        </div>
+        <label className="toy-range">
+          <input
+            type="range"
+            min={0}
+            max={N - 1}
+            value={at}
+            aria-label="Go through the six seconds"
+            aria-valuetext={`${(at / 25).toFixed(1)} seconds`}
+            onChange={(e) => {
+              setRun(false);
+              clock.current = Number(e.target.value);
+              setAt(Number(e.target.value));
+            }}
+          />
+          <span style={{ minWidth: "4em", textAlign: "right" }}>
+            {(at / 25).toFixed(2)} s
+          </span>
+        </label>
+      </>
     </div>
   );
 }

@@ -40,22 +40,22 @@ export default function Story() {
           unit=" s"
           rows={[
             {
-              name: "think of it",
+              name: "Think of it",
               value: 15.4,
               tone: "main",
               more: "The model comes up with the product, the price and the words.",
             },
             {
-              name: "check it",
+              name: "Check it",
               value: 1.3,
               more: "Opens the live page and looks for the name, the price and the note saying an AI runs it.",
             },
             {
-              name: "put it online",
+              name: "Put it online",
               value: 1.2,
               more: "Sends the finished page to the host.",
             },
-            { name: "write it down", value: 0.3, more: "Saves the new shop." },
+            { name: "Write it down", value: 0.3, more: "Saves the new shop." },
           ]}
         >
           These add up to 18.2. The log doesn&rsquo;t say where the other 3.8
@@ -143,18 +143,18 @@ export default function Story() {
           label="From a follow list to a shop, people"
           rows={[
             {
-              name: "followed",
+              name: "Followed",
               value: 1880,
               more: "Every account on the list.",
             },
-            { name: "had a bio", value: 1770, more: "Something to read." },
+            { name: "Had a bio", value: 1770, more: "Something to read." },
             {
-              name: "fit a group",
+              name: "Fit a group",
               value: 503,
               more: "The bio matched a kind of customer it knows how to build for.",
             },
             {
-              name: "got a shop",
+              name: "Got a shop",
               value: 8,
               tone: "main",
               more: "One product each, from the bio and nothing else.",
@@ -234,13 +234,13 @@ export default function Story() {
           label="Visitors, all shops together"
           rows={[
             {
-              name: "came",
+              name: "Came",
               value: 8,
               tone: "bad",
               more: "Across eight shops, by 28 December 2026.",
             },
             {
-              name: "needed",
+              name: "Needed",
               value: 40,
               more: "How many one shop needs before the AI is allowed to close it.",
             },

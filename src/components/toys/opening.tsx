@@ -1,10 +1,10 @@
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import css from "@/components/stories/in-gods-country.module.css";
-import { useFrame } from "./use-frame";
+import { still } from "./use-frame";
 
 /*
- * in god's country: six frames off the film, on the film's own clock. the
- * first two are the opening, the rest are places, in the colour each title is.
+ * in god's country: the film's own opening, then four places in it, on the
+ * film's own clock, in the colour each title is.
  */
 
 const END = 9543; // seconds
@@ -19,18 +19,11 @@ type Still = {
 
 const STILLS: readonly Still[] = [
   {
-    file: "sky",
-    name: "the room",
-    at: 5,
-    ink: "#1f4fff",
-    alt: "The dark shape of someone in a hood, under an oval of blue light",
-  },
-  {
-    file: "title",
-    name: "the title",
+    file: "intro",
+    name: "The opening",
     at: 9,
     ink: "#1f4fff",
-    alt: "In God's Country, in huge blue glowing letters",
+    alt: "Someone in a hood walks under an oval of blue light, then the title: In God's Country",
   },
   {
     file: "uganda",
@@ -78,37 +71,47 @@ const TITLES = [
   [9092, "#d9a900"],
 ] as const;
 
-// the ones worth looking at small, beside the list
-const SMALL = [2, 5, 3, 1];
-
 const px = (s: number) => 4 + (s / END) * 592;
 const two = (n: number) => String(n).padStart(2, "0");
 const clockOf = (s: number) =>
   `${Math.floor(s / 3600)}:${two(Math.floor(s / 60) % 60)}:${two(s % 60)}`;
 
 export function Opening({ mini }: { mini?: boolean }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [on, setOn] = useState(mini ? SMALL[0] : STILLS.length - 1);
+  const video = useRef<HTMLVideoElement>(null);
+  const [on, setOn] = useState(0);
   // where the drag really is, between two stills
   const [drag, setDrag] = useState<number | null>(null);
-  const clock = useRef(0);
 
-  useFrame(ref, (dt) => {
-    if (!mini) return;
-    clock.current += dt;
-    const to = SMALL[Math.floor(clock.current / 3.2) % SMALL.length];
-    if (to !== on) setOn(to);
-  });
+  // the opening only plays while you're looking at it
+  useEffect(() => {
+    const el = video.current;
+    if (!el || still()) return;
+    if (on === 0) el.play().catch(() => {});
+    else el.pause();
+  }, [on]);
 
   const now = STILLS[on];
   const screen = (
     <div
-      ref={ref}
       className={`toy-dark toy-film ${css.screen}`}
       data-quick={mini ? undefined : ""}
     >
       {STILLS.map((s, i) =>
-        mini && !SMALL.includes(i) ? null : (
+        i === 0 ? (
+          <video
+            key={s.file}
+            ref={video}
+            src="/images/projects/in-gods-country-intro.mp4"
+            poster="/images/projects/in-gods-country-title.webp"
+            aria-label={s.alt}
+            aria-hidden={on !== 0}
+            style={{ opacity: on === 0 ? 1 : 0 }}
+            muted
+            loop
+            playsInline
+            preload="auto"
+          />
+        ) : mini ? null : (
           // biome-ignore lint/performance/noImgElement: already sized for the page
           <img
             key={s.file}

@@ -99,87 +99,90 @@ const PASS: readonly Check[] = [
   ["14 tests pass", "yes"],
 ];
 
-const HOLES: readonly { file: string; hole: string; tries: readonly Try[] }[] =
-  [
-    {
-      file: "tools.py",
-      hole: "Command injection. A name from the web gets glued into a shell command.",
-      tries: [
-        {
-          by: "Try 1, Semgrep's own fix",
-          diff: [
-            '-check_output("wc -l " + name, shell=True)',
-            '+check_output("wc -l " + name, shell=False)',
-          ],
-          checks: [
-            ["rescan still finds it", "no"],
-            ["tests not run", "skip"],
-            ["attack not run", "skip"],
-          ],
-          result: "Rolled back. The file is exactly how it was.",
-        },
-        {
-          by: "Try 2, the model, told why try 1 failed",
-          diff: [
-            '-check_output("wc -l " + name, shell=True)',
-            "+root = os.path.realpath(PROOFS_DIR)",
-            "+target = os.path.realpath(os.path.join(root, name))",
-            "+if not name or os.path.commonpath([root, target]) != root:",
-            '+    return jsonify({"error": "invalid name"}), 400',
-            '+check_output(["wc", "-l", "--", target])',
-          ],
-          checks: [...PASS, ["attack fails now", "yes"]],
-          result: "Committed, 37 seconds after the scan.",
-        },
-      ],
-    },
-    {
-      file: "users.py",
-      hole: "SQL injection. A name from the web gets glued into a database query.",
-      tries: [
-        {
-          by: "Try 1, the model",
-          diff: [
-            '-"SELECT id, name, email FROM users WHERE name = \'" + name + "\'"',
-            '+"SELECT id, name, email FROM users WHERE name = ?", (name,)',
-          ],
-          checks: [...PASS, ["attack gets 0 rows", "yes"]],
-          result: "Committed, 45 seconds after the scan.",
-        },
-      ],
-    },
-    {
-      file: "session.py",
-      hole: "Unsafe deserialization. Reading a pickle can run code, so a forged login token could too.",
-      tries: [
-        {
-          by: "Try 1, the model",
-          diff: [
-            "-return pickle.loads(base64.b64decode(token))",
-            "+return json.loads(base64.b64decode(token).decode())",
-          ],
-          checks: [...PASS, ["forged token rejected", "yes"]],
-          result: "Committed, 76 seconds after the scan.",
-        },
-      ],
-    },
-    {
-      file: "hashing.py",
-      hole: "Weak hash. Passwords were stored as plain MD5, which is quick to guess.",
-      tries: [
-        {
-          by: "Try 1, the model",
-          diff: [
-            "-return hashlib.md5(password.encode()).hexdigest()",
-            "+salt = os.urandom(16)",
-            '+return salt.hex() + "$" + _scrypt(password, salt)',
-          ],
-          checks: [...PASS, ["no longer MD5", "yes"]],
-          result: "Committed, 66 seconds after the scan.",
-        },
-      ],
-    },
-  ];
+export const HOLES: readonly {
+  file: string;
+  hole: string;
+  tries: readonly Try[];
+}[] = [
+  {
+    file: "tools.py",
+    hole: "Command injection. A name from the web gets glued into a shell command.",
+    tries: [
+      {
+        by: "Try 1, Semgrep's own fix",
+        diff: [
+          '-check_output("wc -l " + name, shell=True)',
+          '+check_output("wc -l " + name, shell=False)',
+        ],
+        checks: [
+          ["rescan still finds it", "no"],
+          ["tests not run", "skip"],
+          ["attack not run", "skip"],
+        ],
+        result: "Rolled back. The file is exactly how it was.",
+      },
+      {
+        by: "Try 2, the model, told why try 1 failed",
+        diff: [
+          '-check_output("wc -l " + name, shell=True)',
+          "+root = os.path.realpath(PROOFS_DIR)",
+          "+target = os.path.realpath(os.path.join(root, name))",
+          "+if not name or os.path.commonpath([root, target]) != root:",
+          '+    return jsonify({"error": "invalid name"}), 400',
+          '+check_output(["wc", "-l", "--", target])',
+        ],
+        checks: [...PASS, ["attack fails now", "yes"]],
+        result: "Committed, 37 seconds after the scan.",
+      },
+    ],
+  },
+  {
+    file: "users.py",
+    hole: "SQL injection. A name from the web gets glued into a database query.",
+    tries: [
+      {
+        by: "Try 1, the model",
+        diff: [
+          '-"SELECT id, name, email FROM users WHERE name = \'" + name + "\'"',
+          '+"SELECT id, name, email FROM users WHERE name = ?", (name,)',
+        ],
+        checks: [...PASS, ["attack gets 0 rows", "yes"]],
+        result: "Committed, 45 seconds after the scan.",
+      },
+    ],
+  },
+  {
+    file: "session.py",
+    hole: "Unsafe deserialization. Reading a pickle can run code, so a forged login token could too.",
+    tries: [
+      {
+        by: "Try 1, the model",
+        diff: [
+          "-return pickle.loads(base64.b64decode(token))",
+          "+return json.loads(base64.b64decode(token).decode())",
+        ],
+        checks: [...PASS, ["forged token rejected", "yes"]],
+        result: "Committed, 76 seconds after the scan.",
+      },
+    ],
+  },
+  {
+    file: "hashing.py",
+    hole: "Weak hash. Passwords were stored as plain MD5, which is quick to guess.",
+    tries: [
+      {
+        by: "Try 1, the model",
+        diff: [
+          "-return hashlib.md5(password.encode()).hexdigest()",
+          "+salt = os.urandom(16)",
+          '+return salt.hex() + "$" + _scrypt(password, salt)',
+        ],
+        checks: [...PASS, ["no longer MD5", "yes"]],
+        result: "Committed, 66 seconds after the scan.",
+      },
+    ],
+  },
+];
 
 export function Mending() {
   const [at, setAt] = useState(0);
@@ -242,7 +245,7 @@ export function Nosem() {
         aria-pressed={on}
         onClick={() => setOn(!on)}
       >
-        {on ? "take the comment out" : "add the comment"}
+        {on ? "Take the comment out" : "Add the comment"}
       </button>
       <dl className={css.flip} aria-live="polite">
         <div>
@@ -254,7 +257,7 @@ export function Nosem() {
           <dd data-bad={on ? "" : undefined}>{on ? "mended" : "not mended"}</dd>
         </div>
         <div>
-          <dt>the attack</dt>
+          <dt>The attack</dt>
           <dd data-bad="">still works</dd>
         </div>
       </dl>

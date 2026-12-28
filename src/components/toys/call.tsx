@@ -97,7 +97,7 @@ export function Call({ mini }: { mini?: boolean }) {
           </small>
         </li>
         <li data-in={at > 0.85 ? "" : undefined}>
-          mechanical thrombectomy <small data-in="">goes to the doctor</small>
+          mechanical thrombectomy <small data-in="">Goes to the doctor</small>
         </li>
       </ul>
       {mini ? null : (
@@ -122,7 +122,7 @@ export function Call({ mini }: { mini?: boolean }) {
                 setPlaying(!playing);
               }}
             >
-              {playing ? "stop" : "play the call"}
+              {playing ? "Stop" : "Play the call"}
             </button>
             <input
               type="range"

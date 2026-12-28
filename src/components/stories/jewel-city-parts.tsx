@@ -97,15 +97,15 @@ export function SameCamera() {
 
 const STEPS = [
   {
-    name: "pin it",
+    name: "Pin it",
     text: "Black is a street corner or pier today. The line runs to where the old map puts it. Red is the worst one, 44 metres out.",
   },
   {
-    name: "trace it",
+    name: "Trace it",
     text: "Every solid black shape on the map, 56 of them. Only 14 have a name.",
   },
   {
-    name: "fix the size",
+    name: "Fix the size",
     text: "Blue is what got built: positions from the map, sizes from a 1915 book, and the rows straightened.",
   },
 ] as const;
@@ -165,7 +165,7 @@ export function MapFit() {
             textAnchor="middle"
             className="tick-label strong"
           >
-            the tower
+            The tower
           </text>
         </g>
         <g className={css.fade} opacity={step === 0 ? 1 : 0}>
@@ -211,8 +211,8 @@ export function MapFit() {
         <table>
           <thead>
             <tr>
-              <th>pin</th>
-              <th>metres out</th>
+              <th>Pin</th>
+              <th>Metres out</th>
             </tr>
           </thead>
           <tbody>

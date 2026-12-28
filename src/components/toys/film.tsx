@@ -66,7 +66,7 @@ export function Film({ mini }: { mini?: boolean }) {
             else v?.pause();
           }}
         >
-          {playing ? "stop" : "play"}
+          {playing ? "Stop" : "Play"}
         </button>
         <input
           type="range"
