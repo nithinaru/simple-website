@@ -131,6 +131,7 @@
 
 .row-date,
 .row-line {
+  text-wrap: balance;
   color: #767676;
   font-size: 0.86em;
 }
@@ -233,6 +234,7 @@
 }
 
 .story-line {
+  text-wrap: balance;
   display: flex;
   flex-wrap: wrap;
   column-gap: 0.7em;
