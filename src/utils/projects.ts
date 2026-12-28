@@ -213,7 +213,7 @@ const ALL: readonly Project[] = [
     name: "Prompt2Pump",
     group: "hackathon",
     date: "Sep 2026",
-    line: "Searched 8,228 molecules for exercise in a pill",
+    line: "Searched 8k+ molecules to make a pill for exercise",
     hint: "Black is what exercise does to each gene. Blue means the molecule agrees. Pick another.",
     size: "0 of 26 passed",
     source:
