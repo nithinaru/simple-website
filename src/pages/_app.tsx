@@ -17,6 +17,7 @@ import {
 } from "@/utils/site";
 import { JSON_LD } from "@/utils/structured-data";
 import "@/globals.css";
+import "@/projects.css";
 import type { AppProps } from "next/app";
 import Head from "next/head";
 
@@ -36,8 +37,10 @@ export default function App({ Component, pageProps, router }: AppProps) {
   // each page is its own address to a search engine
   const path = router.asPath.split(/[?#]/)[0];
   const pageUrl = path === "/" ? SITE_URL : `${SITE_URL}${path}`;
-  const title = SITE_TITLE;
-  const description = SITE_DESCRIPTION;
+  const isHome = path === "/";
+  // the projects pages bring their own
+  const title = pageProps.meta?.title ?? SITE_TITLE;
+  const description = pageProps.meta?.description ?? SITE_DESCRIPTION;
 
   return (
     <main>
@@ -68,11 +71,15 @@ export default function App({ Component, pageProps, router }: AppProps) {
         <meta property="og:image:height" content="630" />
         <meta property="og:image:alt" content={SHARE_IMAGE_ALT} />
         {/* the same picture, moving, for the few places that play one */}
-        <meta property="og:video" content={`${SITE_URL}/og.mp4`} />
-        <meta property="og:video:secure_url" content={`${SITE_URL}/og.mp4`} />
-        <meta property="og:video:type" content="video/mp4" />
-        <meta property="og:video:width" content="1200" />
-        <meta property="og:video:height" content="630" />
+        {isHome ? (
+          <meta property="og:video" content={`${SITE_URL}/og.mp4`} />
+        ) : null}
+        {isHome ? (
+          <meta property="og:video:secure_url" content={`${SITE_URL}/og.mp4`} />
+        ) : null}
+        {isHome ? <meta property="og:video:type" content="video/mp4" /> : null}
+        {isHome ? <meta property="og:video:width" content="1200" /> : null}
+        {isHome ? <meta property="og:video:height" content="630" /> : null}
 
         <meta name="twitter:card" content="summary_large_image" />
         <meta name="twitter:site" content={TWITTER_HANDLE} />
@@ -93,60 +100,64 @@ export default function App({ Component, pageProps, router }: AppProps) {
 
       {/* everything about me, in plain html, for anything reading the page
           without scripts. the same facts are in the json-ld above */}
-      <noscript>
-        <h1>{SITE_TITLE}</h1>
-        <p>{SITE_DESCRIPTION}</p>
-        <nav>
-          {SOCIALS.map((social) => (
-            <a key={social.label} href={social.href}>
-              {social.href.startsWith("mailto:") ? AUTHOR_EMAIL : social.label}
-            </a>
+      {isHome ? (
+        <noscript>
+          <h1>{SITE_TITLE}</h1>
+          <p>{SITE_DESCRIPTION}</p>
+          <nav>
+            {SOCIALS.map((social) => (
+              <a key={social.label} href={social.href}>
+                {social.href.startsWith("mailto:")
+                  ? AUTHOR_EMAIL
+                  : social.label}
+              </a>
+            ))}
+          </nav>
+
+          <h2>Experience</h2>
+          {WORK_ITEMS.map((item) => (
+            <div key={item.slug}>
+              <a href={item.url}>
+                <strong>{item.company}</strong> — {item.role}
+              </a>
+              <p>{item.about}</p>
+              <span>{item.date}</span>
+            </div>
           ))}
-        </nav>
 
-        <h2>Experience</h2>
-        {WORK_ITEMS.map((item) => (
-          <div key={item.slug}>
-            <a href={item.url}>
-              <strong>{item.company}</strong> — {item.role}
-            </a>
-            <p>{item.about}</p>
-            <span>{item.date}</span>
-          </div>
-        ))}
+          <h2>Projects</h2>
+          {PROJECTS.map((project) => (
+            <div key={project.slug}>
+              <a href={project.url}>
+                <strong>{project.name}</strong> — {project.role}
+              </a>
+              <p>{project.about}</p>
+            </div>
+          ))}
 
-        <h2>Projects</h2>
-        {PROJECTS.map((project) => (
-          <div key={project.slug}>
-            <a href={project.url}>
-              <strong>{project.name}</strong> — {project.role}
-            </a>
-            <p>{project.about}</p>
-          </div>
-        ))}
+          <h2>Publications</h2>
+          {PAPERS.map((paper) => (
+            <p key={paper.title}>
+              <strong>{paper.title}</strong> — {paper.venue}, {paper.year}
+            </p>
+          ))}
+          {PATENTS.map((patent) => (
+            <p key={patent.number}>
+              <strong>{patent.title}</strong> — Patent {patent.number},{" "}
+              {patent.year}
+            </p>
+          ))}
 
-        <h2>Publications</h2>
-        {PAPERS.map((paper) => (
-          <p key={paper.title}>
-            <strong>{paper.title}</strong> — {paper.venue}, {paper.year}
-          </p>
-        ))}
-        {PATENTS.map((patent) => (
-          <p key={patent.number}>
-            <strong>{patent.title}</strong> — Patent {patent.number},{" "}
-            {patent.year}
-          </p>
-        ))}
-
-        <h2>Press &amp; mentions</h2>
-        {PRESS.map((item) => (
-          <div key={item.slug}>
-            <a href={item.url}>
-              <strong>{item.title}</strong> — {item.outlet}
-            </a>
-          </div>
-        ))}
-      </noscript>
+          <h2>Press &amp; mentions</h2>
+          {PRESS.map((item) => (
+            <div key={item.slug}>
+              <a href={item.url}>
+                <strong>{item.title}</strong> — {item.outlet}
+              </a>
+            </div>
+          ))}
+        </noscript>
+      ) : null}
     </main>
   );
 }

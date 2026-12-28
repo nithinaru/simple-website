@@ -1,0 +1,620 @@
+/* /projects: the list, a page for each, and the toys (see pages/projects) */
+
+/* the front page never scrolls; these do */
+.v2.scrolls {
+  position: relative;
+  inset: auto;
+  display: block;
+  min-height: 100dvh;
+  overflow: visible;
+  overflow-x: clip;
+  padding: clamp(28px, 9vh, 96px) 24px clamp(56px, 12vh, 120px);
+}
+
+.v2 .crumbs {
+  display: flex;
+  gap: 0.45em;
+  font-size: 0.86em;
+  color: #767676;
+}
+
+.v2 .crumbs a:hover {
+  color: var(--blue);
+}
+
+.v2 .quiet {
+  color: #767676;
+}
+
+.v2.scrolls :is(a, button, input, [role="slider"]):focus-visible {
+  outline: 1.5px solid var(--blue);
+  outline-offset: 4px;
+}
+
+/* ---- the list ---- */
+
+.shelf {
+  display: grid;
+  grid-template-columns: minmax(0, 27em) minmax(0, 1fr);
+  grid-template-rows: auto auto 1fr;
+  column-gap: clamp(32px, 6vw, 96px);
+  width: 100%;
+  max-width: 1040px;
+  margin: 0 auto;
+}
+
+.shelf > * {
+  grid-column: 1;
+}
+
+.v2 .shelf-intro {
+  margin: 0.7em 0 1.5em;
+  font-size: 1.32em;
+  font-weight: 400;
+  line-height: 1.5;
+  letter-spacing: 0;
+}
+
+.v2 .pick {
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  padding: 0.02em 0.1em;
+  margin: 0 -0.1em;
+  background:
+    linear-gradient(var(--blue), var(--blue)) 0 100% / 100% 1px no-repeat;
+  transition:
+    background-size 260ms cubic-bezier(0.3, 0, 0.1, 1),
+    color 160ms;
+}
+
+/* chosen, it's text you've selected */
+.v2 .pick[aria-pressed="true"] {
+  color: #fff;
+  background-size: 100% 100%;
+}
+
+.v2 .pick:hover:not([aria-pressed="true"]) {
+  color: var(--blue);
+}
+
+.v2 .shelf-toy {
+  grid-column: 2;
+  grid-row: 1 / span 3;
+  position: sticky;
+  top: 16vh;
+  align-self: start;
+  height: min(420px, 60vh);
+  display: grid;
+  place-items: center;
+}
+
+.shelf-toy > div {
+  width: 100%;
+  animation: toy-in 320ms ease-out both;
+}
+
+@keyframes toy-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.rows {
+  position: relative;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.rows li {
+  transition: opacity 180ms;
+}
+
+.rows a,
+.rows .row-blank {
+  display: block;
+  padding: 0.38em 0;
+}
+
+.rows[data-pointing] li:not([data-on], .shelf-box) {
+  opacity: 0.42;
+}
+
+.row-top {
+  display: flex;
+  align-items: baseline;
+  gap: 0.9em;
+}
+
+.row-date,
+.row-line {
+  color: #767676;
+  font-size: 0.86em;
+}
+
+.row-line {
+  display: block;
+  line-height: 1.4;
+}
+
+.row-date {
+  display: grid;
+  white-space: nowrap;
+}
+
+.row-date > span {
+  grid-area: 1 / 1;
+  transition:
+    opacity 160ms,
+    transform 220ms cubic-bezier(0.3, 0, 0.1, 1);
+}
+
+.row-date > span + span,
+.rows[data-pointing] li[data-on] .row-date > span {
+  opacity: 0;
+  transform: translateY(0.4em);
+}
+
+.rows[data-pointing] li[data-on] .row-date > span:first-child {
+  transform: translateY(-0.4em);
+}
+
+.rows[data-pointing] li[data-on] .row-date > span + span {
+  opacity: 1;
+  transform: none;
+  color: var(--blue);
+}
+
+.v2 .row-blank .row-name {
+  display: block;
+  width: fit-content;
+  padding: 0 5px;
+  margin-left: -5px;
+  border: 1px dashed #b5b5b5;
+  color: #767676;
+  line-height: 1.4;
+}
+
+.v2 .row-blank .row-line {
+  margin-top: 0.25em;
+}
+
+/* the box off my name, going from one to the next */
+.shelf-box {
+  position: absolute;
+  left: 0;
+  top: 0;
+  pointer-events: none;
+}
+
+.v2 .rows .shelf-box {
+  transition:
+    transform 340ms cubic-bezier(0.3, 0, 0.1, 1),
+    width 340ms cubic-bezier(0.3, 0, 0.1, 1);
+}
+
+.shelf-box::before {
+  content: "";
+  position: absolute;
+  inset: 0 -5px;
+  border: 1px solid var(--blue);
+}
+
+.shelf-box i {
+  position: absolute;
+  width: 6px;
+  height: 6px;
+  border: 1px solid var(--blue);
+  background: #fff;
+}
+
+.shelf-box i:nth-child(odd) {
+  left: -8px;
+}
+
+.shelf-box i:nth-child(even) {
+  right: -8px;
+}
+
+.shelf-box i:nth-child(-n + 2) {
+  top: -3px;
+}
+
+.shelf-box i:nth-child(n + 3) {
+  bottom: -3px;
+}
+
+/* ---- a story ---- */
+
+.story {
+  width: 100%;
+  max-width: 34em;
+  margin: 0 auto;
+}
+
+.v2 .story h1 {
+  margin: 1.1em 0 0.3em;
+  font-size: clamp(1.7em, 5vw, 2.3em);
+  line-height: 1.2;
+}
+
+.v2 .story .name {
+  cursor: default;
+  white-space: normal;
+}
+
+.story-line {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 0.7em;
+}
+
+.v2 figure {
+  margin-inline: 0;
+}
+
+.v2 .story-toy {
+  margin: 2em 0 2.4em;
+}
+
+.v2 figcaption {
+  margin-top: 0.7em;
+  font-size: 0.82em;
+  line-height: 1.45;
+  color: #767676;
+}
+
+.story-text > * + * {
+  margin-top: 1em;
+}
+
+.story-text h2 {
+  margin-top: 2.2em;
+  font-size: 1.12em;
+  font-weight: 600;
+}
+
+.story-text h2 + * {
+  margin-top: 0.4em;
+}
+
+.story-text > figure {
+  margin-block: 1.8em;
+}
+
+.story-text figure > :is(img, video) {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: 78vh;
+}
+
+.story-text pre,
+.keys-line {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.78em;
+  line-height: 1.7;
+}
+
+.story-text pre {
+  padding: 0.9em 1.1em;
+  border: 1px solid #dcdcdc;
+  overflow-x: auto;
+}
+
+.keys-line {
+  color: var(--blue);
+  letter-spacing: 0.06em;
+}
+
+.story-text .thanks {
+  margin-top: 2.4em;
+  font-size: 0.84em;
+  color: #767676;
+}
+
+.story-text .story-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6em 1.6em;
+  margin-top: 2em;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: 1em;
+}
+
+.v2 .pair figure {
+  margin: 0;
+}
+
+.story-next {
+  display: grid;
+  grid-template-columns: 9em 1fr;
+  gap: 1.4em;
+  align-items: center;
+  margin-top: 4em;
+  padding-top: 2em;
+  border-top: 1px solid #e6e6e6;
+}
+
+.story-next > span:last-child > span {
+  display: block;
+}
+
+.next-toy {
+  display: block;
+  pointer-events: none;
+}
+
+.story-next .quiet {
+  font-size: 0.86em;
+}
+
+.story-next:hover .tx {
+  color: var(--blue);
+}
+
+/* ---- the toys ---- */
+
+.v2 .toy-svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: min(420px, 62vh);
+  overflow: visible;
+}
+
+.toy-grab {
+  cursor: grab;
+  touch-action: none;
+}
+
+.toy-grab:active {
+  cursor: grabbing;
+}
+
+.toy-num,
+.toy-tag {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 13px;
+}
+
+.toy-num {
+  fill: var(--blue);
+}
+
+.toy-tag {
+  font-size: 9px;
+}
+
+.toy-row,
+.toy-keys,
+.toy-steps,
+.toy-range {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6em 1em;
+  margin-top: 1em;
+  font-size: 0.86em;
+}
+
+.toy-row output {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.84em;
+}
+
+.toy-row output[data-ok="true"] {
+  color: var(--blue);
+}
+
+.toy-row output[data-ok="false"] {
+  color: #c8432b;
+}
+
+.v2 :is(.toy-do, .toy-keys button, .toy-steps button) {
+  font: inherit;
+  font-size: 0.94em;
+  color: inherit;
+  cursor: pointer;
+  min-height: 34px;
+  padding: 0.15em 0.75em;
+  border: 1px solid #141414;
+  background: #fff;
+}
+
+.v2
+  :is(.toy-do, .toy-keys button, .toy-steps button):hover:not(
+    :disabled,
+    [aria-pressed="true"]
+  ) {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.v2 :is(.toy-keys, .toy-steps) button[aria-pressed="true"] {
+  border-color: var(--blue);
+  background: var(--blue);
+  color: #fff;
+}
+
+.v2 .toy-do:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+
+.v2 .toy-lid .toy-do {
+  margin-top: 0.8em;
+  font-size: 0.82em;
+}
+
+.toy-keys {
+  gap: 4px;
+}
+
+.v2 .toy-keys button {
+  flex: 1 1 32px;
+  min-height: 48px;
+  padding: 0.2em 0;
+  touch-action: manipulation;
+}
+
+.toy-keys small {
+  display: block;
+  font-size: 0.72em;
+  line-height: 1.2;
+  opacity: 0.65;
+}
+
+.toy-range {
+  flex-wrap: nowrap;
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+.toy-range input {
+  flex: 1;
+  min-width: 0;
+  accent-color: var(--blue);
+}
+
+.toy-map {
+  display: block;
+  width: 100%;
+  max-width: 350px;
+  aspect-ratio: 33 / 48;
+  margin: 0 auto;
+  border: 1px solid #dcdcdc;
+}
+
+.toy-stack {
+  position: relative;
+  overflow: hidden;
+  background: #eee;
+}
+
+.toy-stack img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.toy-stack i {
+  position: absolute;
+  inset: 0 auto;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--blue);
+  pointer-events: none;
+}
+
+/* the whole picture is the slider */
+.toy-stack input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.toy-stack:has(input:focus-visible) {
+  outline: 1.5px solid var(--blue);
+  outline-offset: 4px;
+}
+
+.toy-dark {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 11;
+}
+
+.toy-globe {
+  aspect-ratio: 1;
+  cursor: grab;
+  touch-action: pan-y;
+}
+
+.toy-film {
+  aspect-ratio: 16 / 9;
+  object-fit: cover;
+}
+
+.toy-jewel {
+  animation: toy-glint 2.4s ease-in-out infinite;
+}
+
+@keyframes toy-glint {
+  50% {
+    opacity: 0.15;
+  }
+}
+
+/* beside the list, whatever shape a toy is it fits the same space */
+.shelf-toy {
+  --tall: min(400px, 58vh);
+}
+
+.v2 .shelf-toy .toy-svg {
+  max-height: var(--tall);
+}
+
+.shelf-toy .toy-map {
+  width: auto;
+  height: var(--tall);
+}
+
+.shelf-toy :is(.toy-layers, .toy-globe) {
+  max-width: var(--tall);
+  margin: 0 auto;
+}
+
+@media (max-width: 820px) {
+  .shelf {
+    display: block;
+  }
+
+  .v2 .shelf-toy {
+    --tall: 220px;
+    position: static;
+    height: 230px;
+    margin-bottom: 1.4em;
+  }
+
+  .shelf-toy .toy-dark:not(.toy-globe) {
+    width: auto;
+    height: var(--tall);
+    max-width: 100%;
+    margin: 0 auto;
+  }
+
+  .story-next {
+    grid-template-columns: 6.5em 1fr;
+  }
+}
+
+::view-transition-group(*) {
+  animation-duration: 320ms;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .toy-jewel,
+  .shelf-toy > div {
+    animation: none;
+  }
+
+  .v2 .rows .shelf-box,
+  .row-date > span,
+  .v2 .pick {
+    transition: none;
+  }
+}
