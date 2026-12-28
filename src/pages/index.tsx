@@ -101,7 +101,7 @@ const COPY: Token[][] = [
     " (YC S25).",
   ],
   [
-    "I make creative ",
+    "I tinker on ",
     { text: "projects", href: "/projects" },
     ", have traveled to ",
     {

@@ -71,9 +71,10 @@ export default function Projects() {
       <div className="shelf">
         <nav className="crumbs">
           <NextLink href="/">Nithin</NextLink>
+          <span aria-hidden="true">/</span>
+          <h1>projects</h1>
         </nav>
-        <h1>Projects</h1>
-        {/* on a phone this sits between the heading and the list */}
+        {/* on a phone this sits between the crumbs and the list */}
         <div className="shelf-toy" aria-hidden="true">
           <div key={slug}>
             <Toy slug={slug} mini />

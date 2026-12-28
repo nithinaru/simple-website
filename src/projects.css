@@ -47,10 +47,15 @@
   grid-column: 1;
 }
 
-.v2 .shelf h1 {
-  margin: 0.35em 0 0.5em;
-  font-size: 1.9em;
-  line-height: 1.2;
+.v2 .shelf .crumbs {
+  margin-bottom: 1.8em;
+}
+
+/* the page's heading, but it reads as part of the path */
+.v2 .crumbs h1 {
+  font-size: 1em;
+  line-height: inherit;
+  letter-spacing: inherit;
 }
 
 .v2 .shelf-toy {
