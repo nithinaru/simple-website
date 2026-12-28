@@ -1,0 +1,66 @@
+.said {
+  margin: 0 0 0.9em;
+  font-size: 1.12em;
+  line-height: 1.7;
+}
+
+.said button {
+  display: inline;
+  padding: 0;
+  border: 0;
+  border-bottom: 1px solid #a8a8a8;
+  background: none;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+}
+
+.said button[aria-pressed="true"] {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+.form {
+  margin: 0;
+  padding: 0.9em 0;
+  border: solid #dcdcdc;
+  border-width: 1px 0;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.76em;
+  line-height: 1.75;
+}
+
+.form div {
+  display: grid;
+  grid-template-columns: 9.6em 1fr;
+  color: #767676;
+}
+
+.form div[data-on] {
+  color: var(--blue);
+}
+
+.form dd {
+  margin: 0;
+}
+
+.printed {
+  margin: 0;
+  padding: 0.9em 0;
+  border: solid #dcdcdc;
+  border-width: 1px 0;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.76em;
+  line-height: 1.7;
+  white-space: pre-wrap;
+}
+
+.printed b {
+  font-weight: 400;
+  color: #c8432b;
+}
+
+.printed i {
+  font-style: normal;
+  color: var(--blue);
+}

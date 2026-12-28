@@ -465,6 +465,22 @@ html {
 }
 
 /* or a pencil stroke, each one drawn differently (see sketch.tsx) */
+/* a link that waits to be found: a grey line, until you're on it */
+.v2[data-marks="guide"] .lnk-t.soft {
+  background:
+    linear-gradient(var(--line), var(--line)) 0 calc(100% - 3px) / 100% 1px
+    no-repeat;
+  --line: #cfcfcf;
+}
+
+.v2[data-marks="guide"] .lnk:is(:hover, :focus-visible) .lnk-t.soft {
+  --line: var(--blue);
+}
+
+.v2[data-marks="guide"] .lnk-t.soft::after {
+  display: none;
+}
+
 .v2[data-marks="sketch"] .lnk-t {
   padding-bottom: 0.1em;
   background: var(--pen) 0 100% / 100% 0.34em no-repeat;
@@ -1153,4 +1169,112 @@ html {
   /* the last picture on the plate: standing */
   background: url(/images/horse.png) 100% 0 / 1200% 100% no-repeat;
   filter: url(#tx-horse-0);
+}
+
+/* ------------------------------------------------------------------ */
+/* a mark struck out, and the name it stands for    (see aka.tsx)       */
+/* ------------------------------------------------------------------ */
+
+.v2 .aka {
+  position: relative;
+  display: inline-flex;
+  align-items: baseline;
+  font: inherit;
+  color: inherit;
+  white-space: nowrap;
+  cursor: default;
+  outline: none;
+}
+
+.v2 .aka-mark {
+  position: relative;
+}
+
+.v2 .aka-mark .mark {
+  transition: opacity 260ms ease;
+}
+
+.v2 .aka-mark svg {
+  position: absolute;
+  inset: 0.2em -0.08em 0;
+  width: calc(100% + 0.16em);
+  height: calc(100% - 0.2em);
+  overflow: visible;
+  pointer-events: none;
+}
+
+.v2 .aka-mark svg path {
+  stroke-width: 2px;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 260;
+  stroke-dashoffset: 260;
+  /* hidden while it's undrawn, or the round cap leaves a dot */
+  opacity: 0;
+  transition:
+    stroke-dashoffset 340ms cubic-bezier(0.5, 0, 0.2, 1),
+    opacity 0s 340ms;
+}
+
+/* uncovered from the left, like it's being written. it's out of the line, so
+   the paragraph never moves */
+.v2 .aka-means {
+  position: absolute;
+  left: calc(100% + 0.05em);
+  top: 0;
+  display: flex;
+  align-items: baseline;
+  clip-path: inset(-0.2em 100% -0.3em 0);
+  pointer-events: none;
+  transition: clip-path 420ms cubic-bezier(0.3, 0, 0.1, 1);
+}
+
+.v2 .aka[data-above] .aka-means {
+  left: auto;
+  right: 0;
+  top: -1.35em;
+}
+
+/* gold on berkeley blue, one of the pairings the university allows */
+.v2 .aka-means img {
+  height: 1.3em;
+  width: auto;
+  max-width: none;
+  padding: 0.24em 0.36em 0.14em;
+  background: #002676;
+  /* sits the letters on the line with everything else */
+  margin-bottom: -0.33em;
+}
+
+.v2 .aka-stop {
+  transition: opacity 160ms;
+}
+
+.v2 .aka[data-on]:not([data-above]) .aka-stop {
+  opacity: 0;
+}
+
+.v2 .aka[data-on] .mark {
+  opacity: 0.35;
+}
+
+.v2 .aka[data-on] .aka-mark svg path {
+  stroke-dashoffset: 0;
+  opacity: 1;
+  transition: stroke-dashoffset 340ms cubic-bezier(0.5, 0, 0.2, 1);
+}
+
+.v2 .aka[data-on] .aka-means {
+  clip-path: inset(-0.2em 0 -0.3em 0);
+  transition-delay: 160ms;
+}
+
+.v2 .aka:focus-visible .aka-mark {
+  outline: 1px solid var(--blue);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .v2 .aka :is(.aka-means, .aka-stop, .mark, path) {
+    transition: none !important;
+  }
 }

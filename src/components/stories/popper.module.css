@@ -1,0 +1,39 @@
+.checks {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84em;
+  line-height: 1.35;
+}
+
+.checks th {
+  padding: 0 0.6em 0.5em 0;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.82em;
+  font-weight: 400;
+  text-align: left;
+  vertical-align: bottom;
+  color: #767676;
+}
+
+.checks td {
+  padding: 0.45em 0.6em 0.45em 0;
+  border-top: 1px solid #e4e4e4;
+  vertical-align: top;
+}
+
+.checks td[data-fail] {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.checks tr[data-tone="proof"] td:last-child {
+  color: var(--blue);
+}
+
+.checks tr[data-tone="false"] td:last-child {
+  color: #c8432b;
+}
+
+.checks tr[data-tone="none"] td:last-child {
+  color: #767676;
+}

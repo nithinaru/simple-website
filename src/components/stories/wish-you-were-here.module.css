@@ -1,0 +1,32 @@
+.tables {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1.2em 2em;
+  margin: 0;
+}
+
+.tables dt {
+  margin-bottom: 0.4em;
+  padding-bottom: 0.35em;
+  border-bottom: 1px solid #141414;
+}
+
+.tables dd {
+  margin: 0;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.76em;
+  line-height: 1.75;
+  color: #767676;
+}
+
+.tables b {
+  display: block;
+  font-weight: 400;
+  color: #141414;
+}
+
+@media (max-width: 480px) {
+  .tables {
+    grid-template-columns: 1fr;
+  }
+}

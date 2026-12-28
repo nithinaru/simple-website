@@ -1,0 +1,319 @@
+.robot,
+.loops svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.robot :is(path, rect, circle, line, ellipse),
+.loops :is(path, rect, line) {
+  fill: none;
+  stroke: #141414;
+  stroke-width: 1.5;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.robot .ground,
+.loops .ground {
+  stroke: #dcdcdc;
+}
+
+.body rect,
+.cart rect,
+.cart circle {
+  fill: #fff;
+}
+
+.cart {
+  opacity: 0;
+  transform: translateX(-70px);
+  transition:
+    transform 380ms cubic-bezier(0.3, 0, 0.1, 1),
+    opacity 200ms;
+}
+
+.cart[data-on] {
+  opacity: 1;
+  transform: none;
+}
+
+.cart :is(path, rect, circle) {
+  stroke: var(--blue);
+}
+
+.bug[data-bad] :is(ellipse, path) {
+  stroke: #c8432b;
+}
+
+.controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9em 2em;
+  margin-top: 1.4em;
+}
+
+.pick {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.pick legend,
+.ph > span,
+.route p {
+  padding: 0;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.68em;
+  line-height: 1.6;
+  color: #767676;
+}
+
+.pick:disabled,
+.ph[data-off] {
+  opacity: 0.35;
+}
+
+.pick button,
+.loopPick button {
+  min-height: 34px;
+  margin-right: 0.9em;
+  padding: 0.2em 0;
+  border: 0;
+  border-bottom: 1.5px solid transparent;
+  background: none;
+  font: inherit;
+  font-size: 0.86em;
+  color: #767676;
+  cursor: pointer;
+}
+
+.pick:disabled button {
+  cursor: default;
+}
+
+.pick button[aria-pressed="true"],
+.loopPick button[aria-pressed="true"] {
+  border-color: var(--blue);
+  color: #141414;
+}
+
+.ph {
+  display: grid;
+  grid-template-columns: 11em 2.4em;
+  align-items: center;
+  gap: 0 0.7em;
+}
+
+.ph > span {
+  grid-column: 1 / -1;
+}
+
+.ph input {
+  width: 100%;
+  min-height: 34px;
+  margin: 0;
+  accent-color: var(--blue);
+}
+
+.ph output {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.8em;
+}
+
+.route {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.2em 1.6em;
+  margin-top: 1.4em;
+  padding-top: 1em;
+  border-top: 1px solid #e6e6e6;
+}
+
+.route p {
+  margin: 0;
+}
+
+.route ul {
+  margin: 0.3em 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.route li {
+  display: grid;
+  grid-template-columns: 1.7em 1fr;
+  align-items: baseline;
+  margin: 0;
+  padding: 0.12em 0;
+  font-size: 0.8em;
+  line-height: 1.4;
+  color: #a0a0a0;
+  transition: color 180ms;
+}
+
+.route li span {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.82em;
+}
+
+.route li[data-on] {
+  color: #141414;
+}
+
+.route li[data-on] span,
+.route li[data-now] {
+  color: var(--blue);
+}
+
+/* the frame's thick because it's the thing you'd buy */
+.loops .frame path,
+.loops path.frame {
+  stroke: #141414;
+}
+
+.loops g.frame path {
+  stroke: #8a8a8a;
+}
+
+.loops .water :is(rect, path) {
+  stroke: var(--blue);
+}
+
+.loops .flow {
+  stroke-width: 2.5;
+  stroke-dasharray: 7 6;
+  animation: flow 900ms linear infinite;
+}
+
+.loops .feed .flow {
+  stroke-dasharray: 1 7;
+  stroke-width: 3.5;
+  animation-duration: 1300ms;
+}
+
+@keyframes flow {
+  to {
+    stroke-dashoffset: -26;
+  }
+}
+
+.loops .feed .flow {
+  animation-name: feed;
+}
+
+@keyframes feed {
+  to {
+    stroke-dashoffset: -16;
+  }
+}
+
+.water,
+.feed {
+  transition: opacity 200ms;
+}
+
+.loops[data-loop="water"] .feed,
+.loops[data-loop="feed"] .water {
+  opacity: 0.12;
+}
+
+.loopPick {
+  margin-top: 0.6em;
+}
+
+.claims table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.88em;
+  line-height: 1.4;
+}
+
+.claims :is(th, td) {
+  padding: 0.7em 1.2em 0.7em 0;
+  border-top: 1px solid #e6e6e6;
+  font-weight: 400;
+  text-align: left;
+  vertical-align: top;
+}
+
+.claims thead th {
+  border-top: 0;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.76em;
+  color: #767676;
+}
+
+.claims td:last-child {
+  color: #c8432b;
+}
+
+.lab > div {
+  display: flex;
+  align-items: flex-end;
+  gap: 16px;
+}
+
+.lab img {
+  display: block;
+  width: auto;
+  min-width: 0;
+  height: auto;
+}
+
+.lab img:first-child {
+  flex: 358;
+  max-width: 330px;
+}
+
+.lab img:last-child {
+  flex: 241;
+  max-width: 200px;
+}
+
+@media (max-width: 620px) {
+  .route {
+    grid-template-columns: 1fr;
+  }
+
+  .route li {
+    font-size: 0.86em;
+  }
+
+  .claims thead {
+    display: none;
+  }
+
+  .claims :is(tr, th, td) {
+    display: block;
+    padding: 0;
+    border: 0;
+  }
+
+  .claims tr {
+    padding: 0.8em 0;
+    border-top: 1px solid #e6e6e6;
+  }
+
+  .claims td::before {
+    content: attr(data-head) ": ";
+    font-family: var(--font-mono), ui-monospace, monospace;
+    font-size: 0.8em;
+    color: #767676;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cart,
+  .route li,
+  .water,
+  .feed {
+    transition: none;
+  }
+
+  .loops .flow {
+    animation: none;
+  }
+}

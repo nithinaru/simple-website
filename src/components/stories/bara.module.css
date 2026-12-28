@@ -1,0 +1,55 @@
+.row {
+  display: grid;
+  grid-template-columns: 6em repeat(13, minmax(0, 1fr));
+  align-items: center;
+  border-top: 1px solid #e6e6e6;
+  font-size: 0.86em;
+}
+
+.row button {
+  min-width: 0;
+  padding: 0.5em 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.row button[aria-pressed="true"] {
+  background: #f1f1f1;
+}
+
+.row svg {
+  display: block;
+  width: 18px;
+  max-width: 100%;
+  margin: 0 auto;
+  cursor: pointer;
+}
+
+.why {
+  min-height: 3.2em;
+}
+
+.chip {
+  cursor: default;
+}
+
+@media (max-width: 560px) {
+  .row {
+    grid-template-columns: 4.9em repeat(13, minmax(0, 1fr));
+  }
+
+  .row span {
+    font-size: 0.84em;
+  }
+}
+
+.list {
+  padding: 0;
+  list-style: none;
+}
+
+.list li {
+  padding: 0.6em 0;
+  border-top: 1px solid #e6e6e6;
+}

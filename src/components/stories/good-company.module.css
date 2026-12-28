@@ -1,0 +1,74 @@
+.scrub:focus-visible {
+  outline: none;
+}
+
+.said {
+  min-height: 3em;
+}
+
+.said span[data-no] {
+  color: #c8432b;
+}
+
+.tally {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86em;
+}
+
+.tally :is(th, td) {
+  padding: 0.55em 0.9em 0.55em 0;
+  border-top: 1px solid #e6e6e6;
+  font-weight: 400;
+  text-align: left;
+  vertical-align: baseline;
+}
+
+.tally :is(th, td):last-child {
+  padding-right: 0;
+}
+
+.tally thead th {
+  border: 0;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.74em;
+  color: #767676;
+}
+
+.dots {
+  display: inline-flex;
+  gap: 3px;
+  margin-right: 0.6em;
+}
+
+.dots i {
+  width: 9px;
+  height: 9px;
+  border: 1px solid #a8a8a8;
+  border-radius: 50%;
+}
+
+.dots i[data-on] {
+  border-color: #141414;
+  background: #141414;
+}
+
+.count {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.8em;
+  white-space: nowrap;
+}
+
+.tally tr[data-ours] {
+  color: #1f4fff;
+}
+
+.tally tr[data-ours] .dots i {
+  border-color: #1f4fff;
+}
+
+@media (max-width: 560px) {
+  .dots {
+    display: none;
+  }
+}

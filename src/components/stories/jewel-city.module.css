@@ -1,0 +1,58 @@
+.block {
+  margin-block: 1.8em;
+}
+
+.cams {
+  margin: 0 0 0.9em;
+}
+
+.map text {
+  font-size: calc(10px * var(--k));
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+.fade {
+  transition: opacity 260ms;
+}
+
+.press {
+  position: relative;
+}
+
+.press video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.press button {
+  position: absolute;
+  left: 14px;
+  bottom: 14px;
+  min-width: 44px;
+  height: 44px;
+  padding: 0 0.8em;
+  border: 1px solid #141414;
+  background: #fff;
+  color: #141414;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.86em;
+  cursor: pointer;
+}
+
+.press button:hover {
+  border-color: #1f4fff;
+  color: #1f4fff;
+}
+
+@media (max-width: 560px) {
+  .map text {
+    font-size: calc(15px * var(--k));
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .fade {
+    transition: none;
+  }
+}
