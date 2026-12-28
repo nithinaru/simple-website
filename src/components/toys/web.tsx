@@ -43,7 +43,7 @@ const LEGS = [-1, 1].flatMap((side) =>
 
 export function Web({ mini }: { mini?: boolean }) {
   const svgRef = useRef<SVGSVGElement>(null);
-  const [torn, setTorn] = useState<readonly number[]>([]);
+  const [torn, setTorn] = useState<readonly number[]>([23]);
   const [mended, setMended] = useState(0);
   const [spider, setSpider] = useState({ ...MID, turn: 0, walk: 0 });
   const [pluck, setPluck] = useState({ i: -1, for: 0 });
@@ -55,7 +55,7 @@ export function Web({ mini }: { mini?: boolean }) {
     (dt) => {
       if (mini && !still()) {
         idle.current += dt;
-        if (idle.current > 2.6 && !torn.length) {
+        if (idle.current > 0.5 && !torn.length) {
           idle.current = 0;
           setTorn([(mended * 17 + 23) % THREADS.length]);
         }
@@ -67,7 +67,7 @@ export function Web({ mini }: { mini?: boolean }) {
       const dy = to.y - spider.y;
       const far = Math.hypot(dx, dy);
       if (far > 3 && !still()) {
-        const step = Math.min(far, dt * 130);
+        const step = Math.min(far, dt * 170);
         setSpider({
           x: spider.x + (dx / far) * step,
           y: spider.y + (dy / far) * step,

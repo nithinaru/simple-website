@@ -1,0 +1,3205 @@
+{
+  "jewel-city": [
+    [0, "Sun 13 Dec 10:25", "start from template", 287],
+    [6, "Sun 13 Dec 10:31", "ignore raw data downloads", 1],
+    [
+      26,
+      "Sun 13 Dec 10:57",
+      "data step: cited facts, georeferenced 1915 footprints, 2026 marina buildings",
+      3113
+    ],
+    [0, "Sun 13 Dec 10:57", "drop .DS_Store", 1],
+    [35, "Sun 13 Dec 11:33", "look step: hero frame wip, golden + night", 9266],
+    [5, "Sun 13 Dec 11:38", "look step: golden + night hero frames", 79],
+    [
+      26,
+      "Sun 13 Dec 12:04",
+      "look fixes: real tower tiers, gem festoons, night palace glow, palms",
+      572
+    ],
+    [52, "Sun 13 Dec 12:56", "lock spec: 12 features with browser tests", 875],
+    [4, "Sun 13 Dec 12:59", "title screen + drop in at the tower", 237],
+    [
+      4,
+      "Sun 13 Dec 13:03",
+      "walk, run, drag to look, camera that stays out of walls",
+      323
+    ],
+    [
+      5,
+      "Sun 13 Dec 13:08",
+      "solid buildings, trees and a soft hazy world edge",
+      71
+    ],
+    [
+      10,
+      "Sun 13 Dec 13:18",
+      "time of day cycle, whiter night tower with halo, violet beam haze",
+      338
+    ],
+    [
+      14,
+      "Sun 13 Dec 13:32",
+      "press E: 1915 sinks, today's marina and the golden gate rise",
+      456
+    ],
+    [5, "Sun 13 Dec 13:37", "shareable links: ?era, ?time, ?spot", 74],
+    [3, "Sun 13 Dec 13:40", "landmark cards with archive photos", 149],
+    [2, "Sun 13 Dec 13:42", "phone joystick", 73],
+    [
+      8,
+      "Sun 13 Dec 13:49",
+      "film mode: 22 s fly-through for the launch video",
+      142
+    ],
+    [1, "Sun 13 Dec 13:51", "half-res ao on big screens: 60 fps at 1440p", 7],
+    [1, "Sun 13 Dec 13:52", "sources page", 113],
+    [9, "Sun 13 Dec 14:01", "tighter tower halo, wider view on phones", 17],
+    [
+      233,
+      "Sun 13 Dec 17:54",
+      "real marina houses + street trees, low film, rooted cypresses, a face",
+      628
+    ],
+    [4, "Sun 13 Dec 17:58", "better 2026 start, readme, final frames", 66],
+    [3, "Sun 13 Dec 18:00", "live link in readme", 13],
+    [106, "Sun 13 Dec 19:46", "f10 test + spec match the low film", 34],
+    [3, "Sun 13 Dec 19:49", "credit wikipedia + plate photos in readme", 4],
+    [
+      62,
+      "Sun 13 Dec 20:51",
+      "collision from real geometry, mouse look, glide, no switch lag",
+      1395
+    ],
+    [
+      4,
+      "Sun 13 Dec 20:55",
+      "gta-style minimap + full map with fast travel, phone fly button",
+      377
+    ],
+    [
+      4,
+      "Sun 13 Dec 20:59",
+      "rigged walking character dressed for 1915, carries a lantern at night",
+      152
+    ],
+    [
+      7,
+      "Sun 13 Dec 21:06",
+      "cc0 pbr textures (ktx2), real 2026 streets with paint + crosswalks, fix flipped garden layout",
+      302
+    ],
+    [
+      3,
+      "Sun 13 Dec 21:09",
+      "fix 1915 collision grid getting cached empty before the world loaded",
+      17
+    ],
+    [
+      15,
+      "Sun 13 Dec 21:25",
+      "the bay moves now, boats per era, headland fog, fine arts lagoon, pacific heights + downtown skyline, streetli",
+      814
+    ],
+    [0, "Sun 13 Dec 21:25", "lint: boat + fog tick out of render", 59],
+    [
+      3,
+      "Sun 13 Dec 21:28",
+      "architecture kit: ribbed domes on windowed drums + lanterns, engaged columns, keystones, urns; fine arts rotun",
+      191
+    ],
+    [
+      3,
+      "Sun 13 Dec 21:31",
+      "new launch film: marina 2026 → fair rises → take off and glide → night on the tower with the bay behind",
+      69
+    ],
+    [
+      5,
+      "Sun 13 Dec 21:37",
+      "v2 spec + tests for pointer look, glide, map, character, world detail; spots resolve after collision is built",
+      689
+    ],
+    [
+      16,
+      "Sun 13 Dec 21:53",
+      "perf: ao stops re-rendering the scene twice, on-demand shadows, culled tiles, lighter gems + cars, auto qualit",
+      430
+    ],
+    [
+      13,
+      "Sun 13 Dec 22:06",
+      "palace of fine arts rebuilt as the second hero: arched rotunda, zimm reliefs, flower boxes with ellerhusen's w",
+      631
+    ],
+    [
+      12,
+      "Sun 13 Dec 22:18",
+      "1915 is a living expo now: 3k fairgoers in period clothes (standing, on benches, strolling), kiosks, carts, fl",
+      697
+    ],
+    [
+      5,
+      "Sun 13 Dec 22:23",
+      "film opens on the palace of fine arts: same shot morphs 2026 → 1915, then the takeoff and glide to the tower",
+      95
+    ],
+    [
+      2,
+      "Sun 13 Dec 22:25",
+      "flying feels like a game now: A/D bank-turn, W dive / S climb, gentle auto-level, walker + horizon roll into t",
+      71
+    ],
+    [
+      2,
+      "Sun 13 Dec 22:27",
+      "buttons wear their keys: [E] era [T] time [F] fly [M] map [H] help, controls card on spawn that fades, H bring",
+      134
+    ],
+    [
+      11,
+      "Sun 13 Dec 22:39",
+      "all v2 tests green: full chromium for pointer lock, esc unlocks, longer arch walk, lagoon-side pofa spot, idle",
+      87
+    ],
+    [1, "Sun 13 Dec 22:40", "final v2 film frames", 0],
+    [
+      7,
+      "Sun 13 Dec 22:47",
+      "reviewer fixes: look prompt + controls card off the hero, flyer closer in the film glide",
+      9
+    ],
+    [
+      12,
+      "Sun 13 Dec 22:59",
+      "lock v2: a drag on the scene no longer grabs the mouse, only a click does",
+      9
+    ],
+    [
+      17,
+      "Sun 13 Dec 23:16",
+      "the fair breathes: trees + palms sway, clouds drift, gulls over the bay and the tower, pigeons that scatter, f",
+      450
+    ],
+    [
+      38,
+      "Sun 13 Dec 23:54",
+      "walk into the palace of transportation: ford line, engines, planes",
+      1136
+    ],
+    [
+      17,
+      "Mon 14 Dec 00:10",
+      "walk into the fine arts galleries: the one-man rooms from the 1915 guides",
+      472
+    ],
+    [8, "Mon 14 Dec 00:18", "walk under the horticulture dome", 192],
+    [
+      4,
+      "Mon 14 Dec 00:23",
+      "see into the other palaces through their portals",
+      81
+    ],
+    [
+      511,
+      "Mon 14 Dec 08:54",
+      "the fair's named sculpture: nations on the arches, column of progress, end of the trail, pioneer mother, el do",
+      404
+    ],
+    [
+      2,
+      "Mon 14 Dec 08:55",
+      "guides with their parties, photographers at the tower",
+      27
+    ],
+    [8, "Mon 14 Dec 09:03", "progress notes for v3", 31],
+    [7, "Mon 14 Dec 09:10", "v3 film frames, zone held back", 3],
+    [
+      23,
+      "Mon 14 Dec 09:33",
+      "better flying + jump poses, 2026 street signs and cards, map click travel, stacked buttons",
+      348
+    ],
+    [6, "Mon 14 Dec 09:38", "progress: launch day fixes", 9],
+    [
+      17,
+      "Mon 14 Dec 09:55",
+      "superman flying pose, sprint button, space x2 on the fly button",
+      55
+    ],
+    [
+      9,
+      "Mon 14 Dec 10:04",
+      "new readme: the fair, rebuilt from the record",
+      135
+    ],
+    [
+      35,
+      "Mon 14 Dec 10:38",
+      "readme opens on the record, matched 1915 views",
+      25
+    ],
+    [11, "Mon 14 Dec 10:49", "takeoff no longer drags your view down", 15],
+    [32, "Mon 14 Dec 11:21", "reel shots for the launch video", 161],
+    [34, "Mon 14 Dec 11:55", "launch reel cut + archive pair scores", 182],
+    [38, "Mon 14 Dec 12:33", "v3 launch cut, custom domain in readme", 503],
+    [
+      44,
+      "Mon 14 Dec 13:17",
+      "link preview image, new favicon, brighter hook shot",
+      35
+    ],
+    [
+      30,
+      "Mon 14 Dec 13:47",
+      "flight never pulls your view down, slim the repo",
+      1013
+    ],
+    [71, "Mon 14 Dec 14:58", "8s marina-to-1915 shot for the thread", 3]
+  ],
+  "etch": [
+    [0, "Mon 30 Nov 11:27", "start 3d light cone in three.js", 724],
+    [7, "Mon 30 Nov 11:33", "add whole-song reactivity styles and hover", 442],
+    [
+      7,
+      "Mon 30 Nov 11:41",
+      "soft smoke ribbons, cover layout and flow reactivity",
+      416
+    ],
+    [
+      14,
+      "Mon 30 Nov 11:54",
+      "physical laser scan renderer with film response",
+      442
+    ],
+    [
+      2,
+      "Mon 30 Nov 11:56",
+      "fill the orange body, add mute flag for testing",
+      6
+    ],
+    [
+      12,
+      "Mon 30 Nov 12:08",
+      "smoke field, haze glow, hover wake and upload",
+      165
+    ],
+    [3, "Mon 30 Nov 12:11", "crisp fibre ropes instead of fog", 36],
+    [
+      10,
+      "Mon 30 Nov 12:21",
+      "rename to etch, new type and layout, cover curl",
+      332
+    ],
+    [1, "Mon 30 Nov 12:22", "hand-drawn play and develop icons", 16],
+    [
+      6,
+      "Mon 30 Nov 12:28",
+      "keep the exposure in 3d so turning never resets",
+      178
+    ],
+    [
+      10,
+      "Mon 30 Nov 12:38",
+      "film stocks, hue and react controls, merged ribbons",
+      184
+    ],
+    [
+      5,
+      "Mon 30 Nov 12:43",
+      "continuous strokes, live spring motion, ye-era stocks and dials",
+      303
+    ],
+    [
+      10,
+      "Mon 30 Nov 12:53",
+      "seven swappable light versions, yarn-like scanner, smoke hover",
+      501
+    ],
+    [
+      9,
+      "Mon 30 Nov 13:02",
+      "OG with liquid smoke, icons, waveform spectrum tint, drop spectrum",
+      170
+    ],
+    [
+      9,
+      "Mon 30 Nov 13:10",
+      "body sway, synth look, film strip, program and radial interfaces, new type",
+      370
+    ],
+    [
+      3,
+      "Mon 30 Nov 13:13",
+      "phone layout, hide missing songs, social preview, deploy ignores",
+      36
+    ],
+    [35, "Mon 30 Nov 13:48", "smoke on the inner rings, four-ring favicon", 34],
+    [
+      3,
+      "Mon 30 Nov 13:50",
+      "cone favicon without background, trackpad browsing on the film strip",
+      26
+    ],
+    [1, "Mon 30 Nov 13:52", "check for missing songs once at startup", 8],
+    [
+      20,
+      "Mon 30 Nov 14:11",
+      "ship songs, drop radial, new readme with gifs",
+      408
+    ],
+    [8, "Mon 30 Nov 14:19", "react 100% is the old 64%", 5],
+    [1, "Mon 30 Nov 14:20", "songs restart from the top when switched", 10],
+    [
+      4,
+      "Mon 30 Nov 14:24",
+      "tlop, ye, ksg, vultures 1 stocks; film strip restarts per song",
+      8
+    ],
+    [
+      27,
+      "Mon 30 Nov 14:50",
+      "plain progress bar, vultures 1 from its cover",
+      92
+    ],
+    [7, "Mon 30 Nov 14:57", "designed share image", 9],
+    [266, "Mon 30 Nov 19:23", "remove program view", 70]
+  ],
+  "celestial": [
+    [0, "Tue 24 Nov 20:59", "add sky data layer and plain globe", 2318],
+    [9, "Tue 24 Nov 21:08", "add draggable day-night terminator", 379],
+    [4, "Tue 24 Nov 21:12", "add fireball time slider", 98],
+    [4, "Tue 24 Nov 21:16", "add event detail cards", 200],
+    [2, "Tue 24 Nov 21:18", "ignore vercel link folder", 1],
+    [4, "Tue 24 Nov 21:22", "proxy iss data through cached function", 70],
+    [0, "Tue 24 Nov 18:22", "add poster ui over the globe", 1495],
+    [
+      32,
+      "Tue 24 Nov 18:54",
+      "add print texture and ascii marks on the globe",
+      981
+    ],
+    [6, "Tue 24 Nov 19:00", "run the demo on hard-coded events", 710],
+    [3, "Tue 24 Nov 22:02", "restyle globe as an engraved armillary", 829],
+    [11, "Tue 24 Nov 22:13", "add star chart sky and live motion", 89],
+    [9, "Tue 24 Nov 22:22", "add terrain, ascii aurora and fly-to", 179],
+    [
+      5,
+      "Tue 24 Nov 22:27",
+      "add engraved clouds, ink land, smaller counter",
+      140
+    ],
+    [5, "Tue 24 Nov 19:32", "restore smoother ui motion", 539],
+    [
+      0,
+      "Tue 24 Nov 19:32",
+      "add 3d hover marks and ascii sprites to globe",
+      1611
+    ],
+    [6, "Tue 24 Nov 22:38", "name the place on every event card", 107],
+    [4, "Tue 24 Nov 19:42", "print ascii sprites in true inks and thicker", 40],
+    [4, "Tue 24 Nov 22:45", "declutter globe and drop dead code", 863],
+    [
+      21,
+      "Tue 24 Nov 20:07",
+      "add visual readme with globe and sprite sheet",
+      96
+    ]
+  ],
+  "good-company": [
+    [0, "Sat 7 Nov 14:30", "Create good-company-handoff.md", 289],
+    [12, "Sat 7 Nov 14:42", "add coordination api with in-memory store", 2284],
+    [0, "Sat 7 Nov 14:42", "add curl smoke test for full flow", 122],
+    [0, "Sat 7 Nov 14:42", "add eval baseline and scorer", 574],
+    [
+      7,
+      "Sat 7 Nov 14:48",
+      "commit baseline results and scoreboard fallback",
+      192
+    ],
+    [2, "Sat 7 Nov 14:50", "add exposure metric to scoreboard", 175],
+    [3, "Sat 7 Nov 14:53", "add grok bot prompt generator", 89],
+    [5, "Sat 7 Nov 14:58", "add reset script", 8],
+    [8, "Sat 7 Nov 15:06", "add sandbox rules to bot prompts", 17],
+    [
+      13,
+      "Sat 7 Nov 15:20",
+      "score real bot run and fix date-as-time parsing",
+      593
+    ],
+    [11, "Sat 7 Nov 15:31", "add live demo page with replay", 500],
+    [
+      5,
+      "Sat 7 Nov 15:36",
+      "refine demo page surfaces and add spotlight effects",
+      165
+    ],
+    [5, "Sat 7 Nov 15:41", "add agent visualizer page and demo video", 860],
+    [
+      7,
+      "Sat 7 Nov 15:48",
+      "add group follow-up message and wordmark ending",
+      83
+    ],
+    [357, "Sat 7 Nov 21:44", "add visualizer readme and overview image", 57],
+    [2339, "Mon 9 Nov 12:43", "add readme with demo gif and screenshots", 71],
+    [0, "Mon 9 Nov 12:44", "link demo video from readme", 2]
+  ],
+  "bara": [
+    [
+      0,
+      "Fri 23 Oct 17:53",
+      "Start Bara: engine server, web app and end-to-end harness",
+      53641
+    ],
+    [
+      47,
+      "Fri 23 Oct 18:40",
+      "Studio viewport, case generation and the live site",
+      4547
+    ],
+    [
+      26,
+      "Fri 23 Oct 19:06",
+      "Part meshes, KiCad board pipeline and part catalog",
+      25074
+    ],
+    [
+      10,
+      "Fri 23 Oct 19:16",
+      "Draw KiCad boards with mask, silk and pad layers",
+      495
+    ],
+    [
+      8,
+      "Fri 23 Oct 19:25",
+      "Fix the blocking-facet schema in structured output",
+      497
+    ],
+    [
+      10,
+      "Fri 23 Oct 19:35",
+      "Seat keycaps, compress meshes and lock board builds",
+      1016
+    ],
+    [
+      13,
+      "Fri 23 Oct 19:48",
+      "Compose real builds: brief, layout, board, case and checks",
+      5150
+    ],
+    [
+      22,
+      "Fri 23 Oct 20:09",
+      "Stream boards to the viewer while they route",
+      2485
+    ],
+    [
+      20,
+      "Fri 23 Oct 20:30",
+      "Keyboard family and a studio-style viewport",
+      3225
+    ],
+    [
+      21,
+      "Fri 23 Oct 20:51",
+      "Archetypes from open designs; board layers survive the explode",
+      2261
+    ],
+    [
+      11,
+      "Fri 23 Oct 21:02",
+      "Fix footprint names found in a live board build",
+      1475
+    ],
+    [6, "Fri 23 Oct 21:08", "Real keycap widths and a 6.25u spacebar", 1862],
+    [
+      0,
+      "Fri 23 Oct 21:08",
+      "Fetch parts on demand from the LCSC and EasyEDA library",
+      146711
+    ],
+    [
+      5,
+      "Fri 23 Oct 21:13",
+      "Bring the Figma tokens and shell layout into the web app",
+      149137
+    ],
+    [10, "Fri 23 Oct 21:23", "Add the Bara bot to the workspace", 150433],
+    [
+      4,
+      "Fri 23 Oct 21:27",
+      "Move status and export into panel headers and float the dock",
+      2299
+    ],
+    [
+      3,
+      "Fri 23 Oct 21:30",
+      "Bottom view shows the routed back of the board",
+      3615
+    ],
+    [
+      3,
+      "Fri 23 Oct 21:33",
+      "Restyle the part inspector to the Figma layout",
+      3883
+    ],
+    [
+      111,
+      "Fri 23 Oct 23:24",
+      "Generated catalog tier and the engine form stage",
+      2045291
+    ],
+    [
+      11,
+      "Fri 23 Oct 23:35",
+      "Sculpted shell and the first round of build fixes",
+      544
+    ],
+    [
+      19,
+      "Fri 23 Oct 23:54",
+      "Identity judge on the seated shell, hidden part pockets",
+      2240
+    ],
+    [
+      50,
+      "Sat 24 Oct 00:43",
+      "Required fit checks and a block diagram that survives truncation",
+      506
+    ],
+    [
+      0,
+      "Sat 24 Oct 00:44",
+      "Bring the board streaming and workspace shell branches onto main",
+      3877
+    ],
+    [
+      78,
+      "Sat 24 Oct 02:02",
+      "Plain builder header, deployed engine access and use-case driven blocks",
+      919
+    ],
+    [
+      93,
+      "Sat 24 Oct 03:35",
+      "Composed parts, rest pose, cable connectors and scope",
+      333
+    ],
+    [
+      248,
+      "Sat 24 Oct 07:43",
+      "Shell pockets, courtyard clearance, board flip and case-made blocks",
+      4390594
+    ],
+    [
+      140,
+      "Sat 24 Oct 10:03",
+      "Battery chemistry, LCSC footprints, screens and floor domes",
+      651
+    ],
+    [
+      48,
+      "Sat 24 Oct 10:51",
+      "Hero clustering, LED light holes and stock KiCad parts first",
+      654
+    ],
+    [
+      31,
+      "Sat 24 Oct 11:22",
+      "Sensor pockets, catalog fallback and cached answers",
+      130
+    ],
+    [
+      41,
+      "Sat 24 Oct 12:03",
+      "Keycap height, screen windows and placer fixes",
+      143
+    ],
+    [
+      1,
+      "Sat 24 Oct 12:04",
+      "Report slow stages, the backup path and generated firmware",
+      89
+    ],
+    [
+      51,
+      "Sat 24 Oct 12:56",
+      "Provider health, progress bar, keep-outs and photo-grounded form",
+      1730
+    ],
+    [
+      0,
+      "Sat 24 Oct 12:56",
+      "Draw the case as graphite with its edges kept",
+      42
+    ],
+    [
+      1,
+      "Sat 24 Oct 12:57",
+      "Send the workspace ID with every call for user-scoped keys",
+      22
+    ],
+    [1, "Sat 24 Oct 12:58", "Hide labels for parts behind other parts", 141],
+    [2, "Sat 24 Oct 13:00", "Point the site at the new engine URL", 2],
+    [3, "Sat 24 Oct 13:03", "Answer questions about one part of a build", 315],
+    [
+      11,
+      "Sat 24 Oct 13:14",
+      "Find design: name the closest open KiCad project with a shell",
+      602
+    ],
+    [
+      0,
+      "Sat 24 Oct 13:14",
+      "Pull a part out into focus with Bara's card",
+      1419
+    ],
+    [5, "Sat 24 Oct 13:20", "Update the public engine URL", 1421],
+    [1, "Sat 24 Oct 13:21", "Talk to Bara and hear it answer", 2104],
+    [12, "Sat 24 Oct 13:33", "Find design searches GitHub for any device", 416],
+    [3, "Sat 24 Oct 13:36", "Clean up after focus and show the way back", 176],
+    [
+      8,
+      "Sat 24 Oct 13:44",
+      "Search the product name without the request words",
+      28
+    ],
+    [4, "Sat 24 Oct 13:49", "Keep every build in a library on Home", 635],
+    [4, "Sat 24 Oct 13:52", "Add a persistent build library", 402],
+    [
+      2,
+      "Sat 24 Oct 13:54",
+      "Fix focus, keyboard and narrow-window problems",
+      312
+    ],
+    [
+      7,
+      "Sat 24 Oct 14:01",
+      "Web search uses the product the request names",
+      108
+    ],
+    [
+      8,
+      "Sat 24 Oct 14:08",
+      "Log the manual landing concepts and their generator",
+      544
+    ],
+    [
+      6,
+      "Sat 24 Oct 14:14",
+      "Function decides which stock primitive may stand in for a part",
+      206
+    ],
+    [
+      16,
+      "Sat 24 Oct 14:30",
+      "Restrained manual landing and a voice that falls back to OpenAI",
+      364
+    ],
+    [4, "Sat 24 Oct 14:34", "Case holes follow the board record's frame", 113],
+    [
+      3,
+      "Sat 24 Oct 14:37",
+      "Run several mock builds side by side and tab the canvas",
+      603
+    ],
+    [
+      42,
+      "Sat 24 Oct 15:20",
+      "Board evaluation, cedar voice, device framing and companion canvases",
+      8297
+    ],
+    [
+      9,
+      "Sat 24 Oct 15:28",
+      "Add simulation mode and a roaming bot on the landing page",
+      2330
+    ],
+    [
+      52,
+      "Sat 24 Oct 16:20",
+      "Real 3D models for engine parts and role-based exploded labels",
+      143467
+    ],
+    [
+      27,
+      "Sat 24 Oct 16:47",
+      "Let the bot demo the device in simulation mode",
+      153143
+    ],
+    [
+      4,
+      "Sat 24 Oct 16:51",
+      "Display slot takes real glass near the asked size",
+      153388
+    ],
+    [
+      17,
+      "Sat 24 Oct 17:08",
+      "Pin maps: controllers without one take their footprint library's symbol",
+      3253
+    ],
+    [
+      14,
+      "Sat 24 Oct 17:22",
+      "Marin voice and the demo video with steps on the hero",
+      519
+    ],
+    [
+      33,
+      "Sat 24 Oct 17:55",
+      "Controller filter, rim antennas and switch feel",
+      167
+    ],
+    [
+      10,
+      "Sat 24 Oct 18:05",
+      "Move the bot only for major build steps; drop the 2D selection box",
+      1307
+    ],
+    [4, "Sat 24 Oct 18:09", "Keep a dropped footprint rule area alive", 1357],
+    [
+      3,
+      "Sat 24 Oct 18:11",
+      "Cut workspace text and popups down to visuals",
+      1723
+    ],
+    [
+      4,
+      "Sat 24 Oct 18:15",
+      "Board footprints name the build part they seat",
+      1896
+    ],
+    [
+      2,
+      "Sat 24 Oct 18:18",
+      "Give cases real materials, including see-through ones",
+      799
+    ],
+    [
+      3,
+      "Sat 24 Oct 18:21",
+      "Clear plastic cases and a finishing pass in the viewer",
+      867
+    ],
+    [
+      6,
+      "Sat 24 Oct 18:27",
+      "Let a project hold several devices and connect them",
+      1169
+    ],
+    [
+      3,
+      "Sat 24 Oct 18:31",
+      "Re-route on four layers when two leave connections open",
+      1444
+    ],
+    [
+      23,
+      "Sat 24 Oct 18:53",
+      "Look pass, landing replay and a build path from what the device is",
+      5200
+    ],
+    [
+      3,
+      "Sat 24 Oct 18:57",
+      "Put a recorded build above the fold on the hero",
+      7220
+    ],
+    [
+      26,
+      "Sat 24 Oct 19:23",
+      "Schematics for every board, simulator screen and speaking voice",
+      15639
+    ],
+    [
+      6,
+      "Sat 24 Oct 19:29",
+      "Talk to the bot on the hero instead of a text box",
+      15627
+    ],
+    [
+      3,
+      "Sat 24 Oct 19:32",
+      "Add-a-device canvases and the bot working in the landing replay",
+      16958
+    ],
+    [
+      0,
+      "Sat 24 Oct 19:32",
+      "Redraw the bot cursor as a leaning arrowhead",
+      17017
+    ],
+    [
+      12,
+      "Sat 24 Oct 19:45",
+      "Generic part names and repair progress judged by failing rules",
+      17363
+    ],
+    [
+      5,
+      "Sat 24 Oct 19:50",
+      "Open Bara from a live Build button and re-record the demo",
+      17749
+    ],
+    [
+      9,
+      "Sat 24 Oct 19:58",
+      "Playable simulator engine and part swaps for tall parts",
+      19569
+    ],
+    [
+      30,
+      "Sat 24 Oct 20:29",
+      "Every touched part gets a way in; the form names what makes it recognisable",
+      1855
+    ],
+    [
+      1,
+      "Sat 24 Oct 20:30",
+      "Name the site Bara and give the library its own page",
+      19041
+    ],
+    [
+      3,
+      "Sat 24 Oct 20:32",
+      "Look gaps: parts on one face never share area",
+      19484
+    ],
+    [
+      4,
+      "Sat 24 Oct 20:36",
+      "Redesign the library around plates and blueprints",
+      20427
+    ],
+    [
+      15,
+      "Sat 24 Oct 20:52",
+      "Tight forms pack before they overflow; landing brand and sections",
+      21437
+    ],
+    [
+      0,
+      "Sat 24 Oct 20:52",
+      "Send speech on a pause and strip filler words",
+      21855
+    ],
+    [
+      6,
+      "Sat 24 Oct 20:58",
+      "Draw a part with no model from its footprint's KiCad model",
+      22067
+    ],
+    [
+      4,
+      "Sat 24 Oct 21:02",
+      "Re-record the hero at 24 fps and show rendered products in the library",
+      22442
+    ],
+    [
+      4,
+      "Sat 24 Oct 21:06",
+      "Close the landing nav rule the Library merge left open",
+      21490
+    ],
+    [
+      4,
+      "Sat 24 Oct 21:10",
+      "Shoot each build's product and say build lines aloud",
+      21719
+    ],
+    [
+      20,
+      "Sat 24 Oct 21:30",
+      "Hide empty panels, port open-source boards and add simulator inputs",
+      22911
+    ],
+    [
+      1,
+      "Sat 24 Oct 21:31",
+      "Fix common voice bugs and add a check for each",
+      23548
+    ],
+    [
+      36,
+      "Sat 24 Oct 22:07",
+      "Simulator layout per build and the Apify scout in front of retrieval",
+      24899
+    ],
+    [
+      1,
+      "Sat 24 Oct 22:08",
+      "Make the workspace canvas-first with undo and one text box",
+      26689
+    ],
+    [
+      6,
+      "Sat 24 Oct 22:14",
+      "Reshoot script, simulator status table and meshopt on the main thread",
+      24655
+    ],
+    [4, "Sat 24 Oct 22:18", "Read add and beside requests without a key", 57],
+    [
+      6,
+      "Sat 24 Oct 22:24",
+      "let questions cut in and keep build speech past the intro",
+      184
+    ],
+    [
+      35,
+      "Sat 24 Oct 22:59",
+      "Emotive voice, small default framing and library soft delete",
+      1208
+    ],
+    [
+      25,
+      "Sat 24 Oct 23:24",
+      "Level explode labels, open parts panel and a 60 fps hero",
+      463
+    ],
+    [0, "Sat 24 Oct 23:24", "Keep edits steady and on-brand", 298],
+    [
+      24,
+      "Sat 24 Oct 23:49",
+      "Serve on tangible.parts with one board look everywhere",
+      1615
+    ],
+    [3, "Sat 24 Oct 23:52", "Add the tangible.parts link preview video", 240],
+    [
+      20,
+      "Sun 25 Oct 00:13",
+      "Hero placement, explode button, one workspace and seating after routing",
+      554
+    ],
+    [
+      2,
+      "Sun 25 Oct 00:14",
+      "Add the favicon and Bara by Tangible Parts naming",
+      34
+    ],
+    [
+      24,
+      "Sun 25 Oct 00:38",
+      "Rename the site to Tangible; staggered explode; You.com-first search",
+      1113
+    ],
+    [13, "Sun 25 Oct 00:51", "Show Bara by Tangible Parts in the title", 16],
+    [23, "Sun 25 Oct 01:14", "Game Boy build passes every check", 55],
+    [7, "Sun 25 Oct 01:21", "rewrite readme with gifs and sponsor tools", 157],
+    [6, "Sun 25 Oct 01:28", "add app screenshots to readme", 17],
+    [
+      4,
+      "Sun 25 Oct 01:31",
+      "Colour the shell in the build view and the sim",
+      532
+    ],
+    [
+      0,
+      "Sun 25 Oct 01:31",
+      "Play Snake on the Game Boy sim, with a firmware check on the serial console",
+      105
+    ],
+    [
+      3,
+      "Sun 25 Oct 01:34",
+      "Layers rows show where each part comes from: source link and licence on hover, a no-source flag, KiCad library",
+      50
+    ],
+    [
+      2,
+      "Sun 25 Oct 01:36",
+      "Pads that crowd each other inside one library footprint are a warning, not a board error",
+      36
+    ],
+    [
+      22,
+      "Sun 25 Oct 01:58",
+      "Handhelds stand the right way up in Simulate: screen on top, D-pad left, buttons right",
+      170
+    ],
+    [
+      10,
+      "Sun 25 Oct 02:08",
+      "The front page opens fast now: the 3D workspace loads only when you go build",
+      399
+    ],
+    [0, "Sun 25 Oct 02:08", "Bara shows you around the front page", 1112],
+    [
+      4,
+      "Sun 25 Oct 02:12",
+      "Each device now gets a camera that suits it, framed at a calmer size",
+      367
+    ],
+    [
+      0,
+      "Sun 25 Oct 02:12",
+      "Exploded labels stay on their own side and light up with the part under the pointer",
+      56
+    ],
+    [
+      5,
+      "Sun 25 Oct 02:17",
+      "Simulate opens full screen: play the game live or type on the keyboard",
+      647
+    ],
+    [
+      18,
+      "Sun 25 Oct 02:35",
+      "Show what the bot is thinking in a bubble on the bot itself",
+      159
+    ],
+    [
+      0,
+      "Sun 25 Oct 02:35",
+      "Ask for a mouse on a keyboard and get a matching one on its own canvas",
+      975
+    ],
+    [
+      6,
+      "Sun 25 Oct 02:41",
+      "Library keeps asking for the real pictures when the engine answers late",
+      10
+    ],
+    [
+      7,
+      "Sun 25 Oct 02:48",
+      "Sensors look out of the case, PM sensors get a socket, and chips without a model borrow one",
+      277
+    ],
+    [
+      2,
+      "Sun 25 Oct 02:50",
+      "Bara talks like it means it, and answers sooner",
+      1593
+    ],
+    [
+      5,
+      "Sun 25 Oct 02:55",
+      "Run KiCad's own DRC, ERC and board stats on every board and show them in Checks",
+      1361
+    ],
+    [
+      8,
+      "Sun 25 Oct 03:02",
+      "Schematics flag power that comes in from off the board, so KiCad's ERC passes",
+      89
+    ],
+    [
+      1,
+      "Sun 25 Oct 03:03",
+      "Exploded labels on the left point at the near side of their part",
+      11
+    ],
+    [
+      3,
+      "Sun 25 Oct 03:06",
+      "The wireless split keyboard types in Simulate",
+      13
+    ],
+    [
+      14,
+      "Sun 25 Oct 03:20",
+      "The bot no longer perches over the Layers panel when it points at a part near the canvas edge",
+      9
+    ],
+    [
+      76,
+      "Sun 25 Oct 04:35",
+      "Keycaps carry the legends of a real keyboard",
+      124
+    ],
+    [
+      9,
+      "Sun 25 Oct 04:44",
+      "QMK boards get a keymap and caps print words",
+      136
+    ],
+    [6, "Sun 25 Oct 04:50", "Let handheld games fill the whole screen", 56],
+    [
+      20,
+      "Sun 25 Oct 05:10",
+      "Keep button caps off card slots and speakers",
+      38
+    ],
+    [
+      7,
+      "Sun 25 Oct 05:16",
+      "Read a D-pad by its label when its switches sit askew",
+      54
+    ],
+    [1, "Sun 25 Oct 05:18", "Count KiCad passes the way the rows do", 12],
+    [
+      3,
+      "Sun 25 Oct 05:21",
+      "Wire the charger to USB power, not to the controller",
+      77
+    ],
+    [
+      10,
+      "Sun 25 Oct 05:31",
+      "Handhelds keep their parts in proportion: nearest-size screen, a D-pad that stays a plus, a card slot at the r",
+      228
+    ],
+    [1, "Sun 25 Oct 05:32", "Type on keyboards whose firmware is QMK", 44],
+    [
+      5,
+      "Sun 25 Oct 05:37",
+      "Frame the landing recording on the device, not the app around it",
+      8
+    ],
+    [
+      10,
+      "Sun 25 Oct 05:47",
+      "Head each layer with the part's name, not its whole explanation",
+      34
+    ],
+    [
+      4,
+      "Sun 25 Oct 05:51",
+      "Name a mouse's buttons from its parts, not a gamepad's letters",
+      66
+    ],
+    [
+      60,
+      "Sun 25 Oct 06:51",
+      "Keep the handheld's d-pad whole and give the card slot its rim opening",
+      59
+    ],
+    [
+      12,
+      "Sun 25 Oct 07:03",
+      "A landscape handheld with a lone D-pad now plays landscape and upright",
+      45
+    ],
+    [
+      5,
+      "Sun 25 Oct 07:08",
+      "Look for part models where the server actually serves them",
+      22
+    ],
+    [
+      9,
+      "Sun 25 Oct 07:17",
+      "Keep the whole keyboard inside the landing's clear side",
+      4
+    ],
+    [
+      16,
+      "Sun 25 Oct 07:32",
+      "List a diode and a hot-swap socket for every key",
+      75
+    ],
+    [
+      11,
+      "Sun 25 Oct 07:43",
+      "Exploded view: one display, leaders on each part's own surface, picking through glass",
+      408
+    ],
+    [
+      5,
+      "Sun 25 Oct 07:48",
+      "Keycap tops stop sprouting white dashes in the keyboard simulation",
+      25
+    ],
+    [
+      15,
+      "Sun 25 Oct 08:03",
+      "Find seven-segment display modules by what the KiCad library says they are",
+      378
+    ],
+    [
+      0,
+      "Sun 25 Oct 08:03",
+      "Name the ESPHome and Arduino drivers for the sensors and LED drivers clocks use",
+      5
+    ],
+    [
+      11,
+      "Sun 25 Oct 08:13",
+      "Stop failing boards on a module's own pads inside its own keep-out",
+      71
+    ],
+    [
+      1,
+      "Sun 25 Oct 08:14",
+      "Write firmware for the sensor and display a build actually picked",
+      179
+    ],
+    [4, "Sun 25 Oct 08:18", "add demo video to readme", 7],
+    [2, "Sun 25 Oct 08:20", "put the demo video at the top of the readme", 7],
+    [
+      4,
+      "Sun 25 Oct 08:24",
+      "Configure a display whose slot is named after the part",
+      15
+    ],
+    [
+      3,
+      "Sun 25 Oct 08:27",
+      "Keep a status LED out of the firmware's display list",
+      13
+    ],
+    [
+      11,
+      "Sun 25 Oct 08:38",
+      "Lay a mouse out by what each control is, not where the form happened to draw it",
+      394
+    ],
+    [
+      38,
+      "Sun 25 Oct 09:17",
+      "Give a bare seven-segment display its driver chip and the clock's RTC a real body",
+      539
+    ],
+    [
+      30,
+      "Sun 25 Oct 09:47",
+      "Keep a part fetched mid-build in the data tree the engine serves",
+      50
+    ],
+    [
+      8,
+      "Sun 25 Oct 09:55",
+      "Give the mouse the sensor it asked for, and nothing it didn't",
+      111
+    ],
+    [
+      20,
+      "Sun 25 Oct 10:15",
+      "Fetch the sensor the mouse named, and let its proximity eye see out",
+      86
+    ],
+    [
+      22,
+      "Sun 25 Oct 10:37",
+      "Let a shared build link wait for the engine before it asks for the build",
+      29
+    ],
+    [
+      1898,
+      "Mon 26 Oct 18:15",
+      "Show how Tangible compares with a general chat model on one ergonomic mouse",
+      29
+    ],
+    [
+      1,
+      "Mon 26 Oct 18:16",
+      "Say plainly how the mouse comparison was set up",
+      4
+    ],
+    [
+      37,
+      "Mon 26 Oct 18:54",
+      "Tangible is MIT licensed, the same as its GitLab home",
+      21
+    ]
+  ],
+  "weaver": [
+    [
+      0,
+      "Fri 9 Oct 13:10",
+      "backend: watch, semgrep scan, claude patch, verify, commit; vulnerable target",
+      40347
+    ],
+    [
+      13,
+      "Fri 9 Oct 13:22",
+      "ui: orb web, spider, ledger, replay and frame-accurate capture; first recorded run and video",
+      903
+    ],
+    [
+      26,
+      "Fri 9 Oct 13:49",
+      "benchmark sample, bedrock-first patcher with fallback, s3 mend ledger, re-recorded run and final video, readme",
+      2257
+    ],
+    [
+      14,
+      "Fri 9 Oct 14:03",
+      "video: benchmark b-roll and score card ending, clearer pluck ripple, keep v1 cut",
+      73
+    ],
+    [
+      28,
+      "Fri 9 Oct 14:32",
+      "weaver watch CLI, Semgrep autofix first, rule memory, autofix baseline, terminal intro and new 45 s cut",
+      1887
+    ],
+    [
+      20,
+      "Fri 9 Oct 14:52",
+      "Film as a real desktop: recorded pty sessions in xterm.js, browser frame, benchmark session; weaver bench --su",
+      1042
+    ],
+    [
+      3,
+      "Fri 9 Oct 14:55",
+      "Semgrep finding: verifier bypass via # nosem, with evidence and reproduce scripts",
+      2103
+    ],
+    [
+      26,
+      "Fri 9 Oct 15:21",
+      "Real run on isso: recorded session to pull request, 54 s film, watch flags --lang --no-tests --skip, README",
+      528
+    ],
+    [
+      8,
+      "Fri 9 Oct 15:29",
+      "ruff: exclude verbatim evidence files in docs/finding",
+      4
+    ],
+    [
+      20,
+      "Fri 9 Oct 15:49",
+      "Film round 6: benchmark web app replay of a live re-run, left-column event log, GitHub stills",
+      317
+    ],
+    [3, "Fri 9 Oct 15:52", "Add intro, outro and full joined video", 0],
+    [
+      5,
+      "Fri 9 Oct 15:56",
+      "Intro and outro in color with new cuts, labelled demo",
+      0
+    ],
+    [
+      14,
+      "Fri 9 Oct 16:10",
+      "Add static Vercel deploy: build script, redirect to recorded replay, vercelignore",
+      32
+    ],
+    [2, "Fri 9 Oct 16:12", "Final video: intro, narrated demo, outro", 0],
+    [15, "Fri 9 Oct 16:27", "Add one-command live demo script", 64],
+    [
+      12,
+      "Fri 9 Oct 16:39",
+      "live-demo: free port, fail fast, force server shutdown",
+      10
+    ],
+    [0, "Fri 9 Oct 16:39", "Rename live-demo.sh to panda-svg.sh", 2],
+    [
+      34,
+      "Fri 9 Oct 17:13",
+      "Add Guild AI review step before commit (off unless configured)",
+      135
+    ],
+    [
+      33,
+      "Fri 9 Oct 17:46",
+      "panda-svg: finish when every finding is mended, short run scopes to one file (FULL=1 for both)",
+      21
+    ]
+  ],
+  "player-two": [
+    [0, "Fri 18 Sep 19:29", "Initial commit from Create Next App", 4499],
+    [
+      18,
+      "Fri 18 Sep 19:48",
+      "Player Two: webcam teleoperation of a simulated humanoid with gated LeRobot export",
+      2392
+    ],
+    [
+      2,
+      "Fri 18 Sep 19:50",
+      "Export through the LeRobot writer with a load-back check; discard recordings when the tab is hidden",
+      141
+    ],
+    [
+      105,
+      "Fri 18 Sep 21:35",
+      "Real Unitree G1 model with numeric arm IK, demonstrations from online video pose tracks, deterministic video c",
+      2678
+    ],
+    [
+      7,
+      "Fri 18 Sep 21:41",
+      "Skeleton fit and split framing for capture; wall and deck screenshot scripts",
+      58
+    ],
+    [
+      34,
+      "Fri 18 Sep 22:15",
+      "Show real source footage beside the robot; free mirror mode; stock-clip pipeline",
+      189
+    ],
+    [
+      20,
+      "Fri 18 Sep 22:35",
+      "Full-body free mirror with kinematic root, zero-phase smoothing, frame interpolation and lag-compensating prev",
+      303
+    ],
+    [
+      42,
+      "Fri 18 Sep 23:18",
+      "Simple-motion 30 s clip: pinned mirror windows, off-screen warm-up, foreshortening leg depth, conservative yaw",
+      106
+    ],
+    [
+      151,
+      "Sat 19 Sep 01:48",
+      "Retarget video to real robot arms: SO-101 and Franka Panda alongside the G1",
+      933285
+    ],
+    [
+      9,
+      "Sat 19 Sep 01:57",
+      "Task agent: plan, search licensed video, judge footage, retarget to g1/so101/panda, traceable runs; always ret",
+      14
+    ],
+    [
+      104,
+      "Sat 19 Sep 03:41",
+      "Seated people keep the robot's legs still; planner forward-direction guard; site manifest from real runs; film",
+      510
+    ],
+    [
+      601,
+      "Sat 19 Sep 13:42",
+      "Agent: robot-aware feasibility check, 80-video CLI budget, target-accepted, cross-run reuse; 720p clip capture",
+      887
+    ],
+    [
+      77,
+      "Sat 19 Sep 15:00",
+      "Agent drops episodes the robot followed for under 85% of the clip; site manifest: new runs, 24-clip cap, unmir",
+      164
+    ],
+    [
+      6,
+      "Sat 19 Sep 15:06",
+      "edit-film: hold the cut to 49 s by squeezing typing and timeline segments",
+      10
+    ],
+    [
+      30,
+      "Sat 19 Sep 15:36",
+      "README: polished overview with demo GIFs, screenshots, pipeline diagram and stack; technical reference moved t",
+      460
+    ],
+    [424, "Sat 19 Sep 22:39", "README", 4],
+    [
+      166,
+      "Sun 20 Sep 01:25",
+      "Brain: Strands agent with Cognee memory, Bright Data discovery and a Docker sandbox around the unchanged pipel",
+      1155
+    ],
+    [
+      19,
+      "Sun 20 Sep 01:44",
+      "B-roll close for the video: broll-log.py writes the terminal shot from a real run; film-deck waits for load, n",
+      58
+    ],
+    [0, "Sun 20 Sep 01:44", "broll-log: drop an unused lint marker", 2],
+    [
+      2438,
+      "Mon 21 Sep 18:22",
+      "Video: capture real article pages for B-roll, join any number of parts with cross-fades, card-landing cues, op",
+      258
+    ],
+    [
+      39,
+      "Mon 21 Sep 19:01",
+      "assemble-vo: voiced cut timed to the recorded voice-over (intro over B-roll, demo pieces sized to each line, s",
+      472
+    ],
+    [0, "Mon 21 Sep 19:01", "assemble-vo: drop unused lint markers", 4],
+    [
+      19,
+      "Mon 21 Sep 19:21",
+      "assemble-vo: re-recorded intro and demo lines, light denoise, mono loudness measurement, straight gain plus li",
+      136
+    ],
+    [
+      11,
+      "Mon 21 Sep 19:32",
+      "One-command outro swap: new-outro.py finds the five sponsor lines in any recording (last take wins), swap-outr",
+      155
+    ],
+    [
+      19,
+      "Mon 21 Sep 19:51",
+      "Goal + MediaPipe section: new-take.py recognises the goal lines, the sponsor lines or both in one recording; s",
+      280
+    ],
+    [
+      8,
+      "Mon 21 Sep 19:58",
+      "assemble-vo: B-roll cache also keys on the page content, so caption edits re-film",
+      7
+    ],
+    [154, "Mon 21 Sep 22:32", "README", 1],
+    [50258, "Mon 26 Oct 20:11", "Tidy the repo down to the project docs", 10]
+  ],
+  "scrutineer": [
+    [
+      0,
+      "Sat 12 Sep 10:40",
+      "Scrutineer — an agent that rebuilds its own harness",
+      117481
+    ],
+    [
+      10,
+      "Sat 12 Sep 10:50",
+      "Race view: full-bleed, always running, garage only on request",
+      513
+    ],
+    [
+      10,
+      "Sat 12 Sep 11:00",
+      "World feed HUD, a real camera director, and per-session circuits",
+      1760
+    ],
+    [
+      11,
+      "Sat 12 Sep 11:11",
+      "Ghost of run 1, per-interface lap detail, and a circuit per run",
+      1003
+    ],
+    [
+      10,
+      "Sat 12 Sep 11:22",
+      "The pit board: the car on a card that stays on top",
+      3014
+    ],
+    [
+      3,
+      "Sat 12 Sep 11:24",
+      "Say plainly that the hosted pit board is always a replay",
+      71
+    ],
+    [
+      14,
+      "Sat 12 Sep 11:39",
+      "Control credit against resampling; gate the sealed split with a Ladder",
+      1795
+    ],
+    [
+      12,
+      "Sat 12 Sep 11:51",
+      "Stop building barriers in the middle of the road",
+      196
+    ],
+    [
+      3,
+      "Sat 12 Sep 11:54",
+      "Sectors mapped to the task families, and the purple flag",
+      405
+    ],
+    [
+      1,
+      "Sat 12 Sep 11:55",
+      "Timing tower during the blame phase, championship between runs",
+      330
+    ],
+    [
+      3,
+      "Sat 12 Sep 11:58",
+      "Pit stops: a kept change is now a part fitted in the box",
+      586
+    ],
+    [
+      3,
+      "Sat 12 Sep 12:01",
+      "Lay the broadcast overlay out on a grid instead of by hand",
+      375
+    ],
+    [
+      2,
+      "Sat 12 Sep 12:03",
+      "Build an actual pit lane, and shoot the stop properly",
+      299
+    ],
+    [
+      2,
+      "Sat 12 Sep 12:05",
+      "Venues and circuit shapes: every race is somewhere different now",
+      469
+    ],
+    [
+      7,
+      "Sat 12 Sep 12:12",
+      "Fix three bugs: the loop stalled, the pit was 17 m out, the gates never played",
+      132
+    ],
+    [
+      7,
+      "Sat 12 Sep 12:19",
+      "Smoother pit, steadier cameras, a wider lane, a labelled ghost",
+      621
+    ],
+    [
+      3,
+      "Sat 12 Sep 12:23",
+      "run.sh: one command to run the whole thing locally",
+      63
+    ],
+    [
+      5,
+      "Sat 12 Sep 12:28",
+      "Showcase lap, and something to watch when a change is kept",
+      739
+    ],
+    [
+      1,
+      "Sat 12 Sep 12:29",
+      "Fix pit board bugs and security: origin check, XSS escaping, pop-out clock, circuit labeling, lap reset",
+      235
+    ],
+    [
+      3,
+      "Sat 12 Sep 12:32",
+      "Resolve a merge conflict that was committed unresolved",
+      55
+    ],
+    [
+      12,
+      "Sat 12 Sep 12:44",
+      "A cleaner favicon, defined once, on every page",
+      6833
+    ],
+    [
+      1,
+      "Sat 12 Sep 12:45",
+      "Restore the 199 interface pages my last commit deleted, and stop it recurring",
+      4002
+    ],
+    [
+      39,
+      "Sat 12 Sep 13:23",
+      "Every comparison reports what it could detect; add the resampling arm",
+      582
+    ],
+    [
+      1,
+      "Sat 12 Sep 13:25",
+      "Ledger iteration 12: the corrected loop, and a prediction for the scaling arm made before it runs",
+      60
+    ],
+    [
+      2,
+      "Sat 12 Sep 13:27",
+      "Dashboard: draw an unresolved difference neutral, and say what the comparison could detect",
+      280
+    ],
+    [
+      21,
+      "Sat 12 Sep 13:49",
+      "The ghost: stop labelling the wrong car, and show it more often",
+      144
+    ],
+    [
+      3,
+      "Sat 12 Sep 13:51",
+      "A front door: the car, four ways in, and the numbers that went against us",
+      24079
+    ],
+    [4, "Sat 12 Sep 13:56", "README: a scannable sponsor-tool table", 22],
+    [
+      5,
+      "Sat 12 Sep 14:01",
+      "README: visual end-to-end flow, metrics, and quick start",
+      223
+    ],
+    [
+      4,
+      "Sat 12 Sep 14:05",
+      "Fix the track: it was folding, and it never closed",
+      574
+    ],
+    [
+      1,
+      "Sat 12 Sep 14:06",
+      "README: the three sponsor rails that were missing, and two addresses",
+      8
+    ],
+    [
+      9,
+      "Sat 12 Sep 14:15",
+      "Sound: the car, synthesised from what the car is doing",
+      738
+    ],
+    [
+      3,
+      "Sat 12 Sep 14:18",
+      "Sound: less buzz, more to hear, and a mute you cannot miss",
+      504
+    ],
+    [
+      31,
+      "Sat 12 Sep 14:49",
+      "Sandbox: a timed-out container is stopped, not just abandoned",
+      104
+    ],
+    [
+      1,
+      "Sat 12 Sep 14:49",
+      "Ledger 12a: first scaling-arm run invalid (leaked sandboxes); all three arms re-measured on the fixed sandbox",
+      29
+    ],
+    [
+      0,
+      "Sat 12 Sep 14:50",
+      "Archive the pre-fix BigCodeBench-Hard measurements before re-measuring on the fixed sandbox",
+      222
+    ],
+    [
+      23,
+      "Sat 12 Sep 15:12",
+      "Telemetry as instrument graphics, and the pit board car laps the circuit",
+      8286
+    ],
+    [
+      11,
+      "Sat 12 Sep 15:23",
+      "Watch server: route /watch, where the broadcast moved",
+      6
+    ],
+    [
+      10,
+      "Sat 12 Sep 15:33",
+      "Pit board pop-out: a borderless video window instead of a titled browser window",
+      384
+    ],
+    [
+      39,
+      "Sat 12 Sep 16:11",
+      "The pitch deck at /deck: the script, one beat per slide",
+      7862
+    ],
+    [
+      7,
+      "Sat 12 Sep 16:19",
+      "Deck: a pit partner on every slide, and a partner wall to close",
+      188
+    ],
+    [
+      14,
+      "Sat 12 Sep 16:33",
+      "Deck: eight slides, the full script's sixteen paragraphs grouped in order",
+      1304
+    ],
+    [
+      7,
+      "Sat 12 Sep 16:40",
+      "Deck: say how each sponsor tool is wired in, and what actually served",
+      138
+    ],
+    [
+      67,
+      "Sat 12 Sep 17:47",
+      "Demo season: five down on run one, clean by run ten",
+      6355
+    ],
+    [
+      18,
+      "Sat 12 Sep 18:04",
+      "Watch: the lap strip under the track shows every lap as clean",
+      87
+    ],
+    [
+      1075,
+      "Sun 13 Sep 12:00",
+      "Timeline: PLAY is a 35-second tour of the season, and the car fits a wide frame",
+      194
+    ],
+    [
+      36,
+      "Sun 13 Sep 12:35",
+      "Timeline: the car's bodywork era is stretched across the season, like the garage",
+      21
+    ],
+    [
+      15,
+      "Sun 13 Sep 12:50",
+      "Site: every page says it is a stubbed demo, and goes live with the visitor's own key",
+      2726
+    ],
+    [
+      0,
+      "Sun 13 Sep 12:50",
+      "README: the loop in plain words, with diagrams, screenshots and every link",
+      632
+    ],
+    [62361, "Mon 26 Oct 20:11", "Tidy the repo down to the project docs", 127]
+  ],
+  "foundry": [
+    [0, "Fri 14 Aug 22:05", "FOUNDRY: autonomous holding company", 12820],
+    [
+      35,
+      "Fri 14 Aug 22:40",
+      "Patch Next.js, add deploy/smoke tooling, CEO loop cron, spawn timing test",
+      500
+    ],
+    [
+      1,
+      "Fri 14 Aug 22:41",
+      "CI: let package.json's packageManager field pick the pnpm version",
+      4
+    ],
+    [
+      4,
+      "Fri 14 Aug 22:45",
+      "Report the real deploy blocker (seatBlock TEAM_ACCESS_REQUIRED), not a guess",
+      41
+    ],
+    [
+      2,
+      "Fri 14 Aug 22:47",
+      "Add pnpm go-live: preflight, migrate, env push, deploy, smoke in one command",
+      60
+    ],
+    [
+      201,
+      "Sat 15 Aug 02:08",
+      "RUN_LOG: go-live stopped at deploy; token account still limited=true",
+      34
+    ],
+    [
+      13,
+      "Sat 15 Aug 02:21",
+      "RUN_LOG: third deploy blocked; Vercel account is a different GitHub identity",
+      30
+    ],
+    [4, "Sat 15 Aug 02:25", "Make the deploy toolchain account-portable", 277],
+    [
+      11,
+      "Sat 15 Aug 02:36",
+      "LIVE at foundry-biz-eight.vercel.app; retarget origin, retire stale storefronts",
+      207
+    ],
+    [
+      457,
+      "Sat 15 Aug 10:12",
+      "Lovable pagegen: real MCP transport, hosted-page contract, verified end to end",
+      2159
+    ],
+    [
+      2,
+      "Sat 15 Aug 10:14",
+      "Drop unused env import in operator.ts; lint is clean again",
+      1
+    ],
+    [
+      0,
+      "Sat 15 Aug 10:14",
+      "Per-business VMs, real sponsor APIs, and a swappable brain",
+      77
+    ],
+    [
+      28,
+      "Sat 15 Aug 10:42",
+      "Machine room: watch every company's VM boot, run, and serve",
+      851
+    ],
+    [
+      13,
+      "Sat 15 Aug 10:55",
+      "Single-page tile dashboard, portfolio reset, and honest traffic counting",
+      1388
+    ],
+    [
+      12,
+      "Sat 15 Aug 11:07",
+      "Fix VMs dying after boot; one-page company detail; keep fixtures out of the feed",
+      602
+    ],
+    [
+      12,
+      "Sat 15 Aug 11:19",
+      "Shimmer previews, AI disclosure on the dashboard, and a real unfurl card",
+      129
+    ],
+    [1, "Sat 15 Aug 11:19", "Update .gitignore", 1],
+    [
+      3,
+      "Sat 15 Aug 11:23",
+      "Black-and-white Apple UI, and a live view of the actual OS",
+      711
+    ],
+    [
+      6,
+      "Sat 15 Aug 11:29",
+      "Restyle repairs instead of churning, and persists a rehosted URL",
+      72
+    ],
+    [
+      9,
+      "Sat 15 Aug 11:38",
+      "Dusk palette foundation: plum ground, peach type, one pink ember",
+      162
+    ],
+    [
+      0,
+      "Sat 15 Aug 11:38",
+      "Rebuild every storefront on Lovable via MCP; clear all Vercel storefronts",
+      148
+    ],
+    [
+      3,
+      "Sat 15 Aug 11:41",
+      "Thanks page and unfurl card recast in the dusk palette",
+      38
+    ],
+    [
+      2,
+      "Sat 15 Aug 11:43",
+      "Dusk dashboard: hero band over the portfolio, ember accents throughout",
+      101
+    ],
+    [
+      5,
+      "Sat 15 Aug 11:48",
+      "Show the whole storefront frame, not its top-left corner",
+      3
+    ],
+    [6, "Sat 15 Aug 11:54", "Landing page joins the dusk palette", 35],
+    [
+      7,
+      "Sat 15 Aug 12:00",
+      "Two typefaces only, plus the intro and slab primitives",
+      168
+    ],
+    [
+      5,
+      "Sat 15 Aug 12:06",
+      "Priceflag choreography on the dashboard: hero card and ember slab",
+      167
+    ],
+    [
+      1,
+      "Sat 15 Aug 12:07",
+      "Ground drops to near-black; the color stays in the painting",
+      46
+    ],
+    [
+      1,
+      "Sat 15 Aug 12:07",
+      "Landing gets the Priceflag hero card and ember slab, near-black ground",
+      171
+    ],
+    [
+      22,
+      "Sat 15 Aug 12:29",
+      "Audience intelligence, hiring priced off the product, real Linq API",
+      1215
+    ],
+    [
+      8,
+      "Sat 15 Aug 12:37",
+      "Outreach: research and draft openers, hold the send for a human",
+      325
+    ],
+    [
+      25,
+      "Sat 15 Aug 13:02",
+      "One-button client run, gated on a contact allowlist",
+      804
+    ],
+    [
+      35,
+      "Sat 15 Aug 13:37",
+      "$5 subscriptions, amortised hiring, and the network scan",
+      398
+    ],
+    [40, "Sat 15 Aug 14:17", "The sweep reports what it actually found", 1312],
+    [
+      23,
+      "Sat 15 Aug 14:40",
+      "One business per person, and sending is its own act",
+      2565
+    ],
+    [14, "Sat 15 Aug 14:53", "Read the message before it is sent", 183],
+    [
+      47,
+      "Sat 15 Aug 15:41",
+      "Every storefront is authored, and the work is posted with it",
+      339
+    ],
+    [
+      7,
+      "Sat 15 Aug 15:47",
+      "Terac lists the work, and the listing is a draft",
+      219
+    ],
+    [
+      6,
+      "Sat 15 Aug 15:53",
+      "Record what the generator and Terac were actually doing",
+      42
+    ],
+    [
+      14,
+      "Sat 15 Aug 16:07",
+      "Documentation: bring the repo up to open-source standard",
+      1023
+    ],
+    [12, "Sat 15 Aug 16:19", "Take revenue and spend off the site", 133],
+    [17, "Sat 15 Aug 16:36", "Every visitor brings their own X account", 758],
+    [
+      14,
+      "Sat 15 Aug 16:50",
+      "Push the owner key, and stop the pusher hiding what it skipped",
+      55
+    ],
+    [
+      14,
+      "Sat 15 Aug 17:04",
+      "One switch between a shared account and per-visitor ones",
+      103
+    ],
+    [8891, "Fri 21 Aug 21:14", "docs(readme)", 19],
+    [94979, "Mon 26 Oct 20:13", "Tidy the repo down to the project docs", 1160]
+  ],
+  "prompt2pump": [
+    [0, "Wed 23 Sep 17:56", "Initial commit", 23],
+    [4, "Wed 23 Sep 18:00", "Revise README for details and structure", 24],
+    [
+      3928,
+      "Sat 26 Sep 11:28",
+      "feat: add clean pretrained response evaluation and model audits",
+      18559
+    ],
+    [
+      1,
+      "Sat 26 Sep 11:29",
+      "feat: add local dashboard backed by measured model results",
+      1517
+    ],
+    [
+      6,
+      "Sat 26 Sep 11:35",
+      "style: adapt reference typography palette and motion",
+      294
+    ],
+    [
+      2,
+      "Sat 26 Sep 11:37",
+      "Generate human exercise signatures, scripts and GMTs",
+      813
+    ],
+    [
+      24,
+      "Sat 26 Sep 12:01",
+      "feat: add measured exercise evidence and pathway diagnostics",
+      12990
+    ],
+    [
+      56,
+      "Sat 26 Sep 12:56",
+      "Identify LINCS reversers and mimickers of human sigs",
+      4658
+    ],
+    [21, "Sat 26 Sep 20:17", "rat sigs", 9],
+    [0, "Sat 26 Sep 13:17", "remove perturbseqr package dependency", 2061],
+    [7, "Sat 26 Sep 13:24", "add Perturb-Seqr graphQL wrapper", 150],
+    [
+      15,
+      "Sat 26 Sep 13:39",
+      "feat: verify held-out chemical response similarity",
+      644
+    ],
+    [
+      18,
+      "Sat 26 Sep 13:57",
+      "feat: evaluate pretrained chemCPA with audited input contracts",
+      9068
+    ],
+    [
+      4,
+      "Sat 26 Sep 14:01",
+      "feat: evaluate PRnet and PerturbNet against measured responses",
+      15981
+    ],
+    [
+      13,
+      "Sat 26 Sep 14:14",
+      "Generate SMILES for reversers and mimickers of human exercise sigs",
+      29233
+    ],
+    [1, "Sat 26 Sep 14:15", "File for rat exercise signatures", 378],
+    [1, "Sat 26 Sep 14:16", "8-week exercise signatures for Rat", 8],
+    [
+      1,
+      "Sat 26 Sep 14:16",
+      "Rename motrpac_8w_signatures_colons.gmt to motrpac_8w_signatures.gmt",
+      0
+    ],
+    [
+      2,
+      "Sat 26 Sep 14:19",
+      "feat: export current model evidence for visual comparisons",
+      84
+    ],
+    [
+      3,
+      "Sat 26 Sep 14:22",
+      "feat: redesign dashboard as interactive visual evidence atlas",
+      680
+    ],
+    [
+      4,
+      "Sat 26 Sep 14:26",
+      "style: match ivory background and reference typography",
+      14
+    ],
+    [
+      2,
+      "Sat 26 Sep 14:28",
+      "fix: prevent cramped dashboard layouts on narrow screens",
+      28
+    ],
+    [3, "Sat 26 Sep 21:31", "SMILES for rat", 24],
+    [3, "Sat 26 Sep 21:34", "SMILES data for rat", 0],
+    [3, "Sat 26 Sep 14:37", "Updating SMILES section", 49],
+    [0, "Sat 26 Sep 14:37", "Generate SMILES using pubchem", 155],
+    [
+      2,
+      "Sat 26 Sep 14:39",
+      "feat: screen broad LINCS library with audited exercise targets",
+      18364
+    ],
+    [
+      19,
+      "Sat 26 Sep 14:59",
+      "docs: package visual research route and main comparison",
+      517
+    ],
+    [
+      43,
+      "Sat 26 Sep 15:42",
+      "feat: website and foundation model embedding + comparison",
+      6105
+    ],
+    [0, "Sat 26 Sep 22:42", "Rat SMILES data added", 683],
+    [1, "Sat 26 Sep 15:42", "Merge remote-tracking branch 'origin/main'", 0],
+    [2, "Sat 26 Sep 15:44", "Merge branch 'main'", 0],
+    [5, "Sat 26 Sep 15:49", "update readme", 40],
+    [
+      2,
+      "Sat 26 Sep 15:50",
+      "expand perturbseqr query to all drug perturbation datasets",
+      24286
+    ],
+    [19, "Sat 26 Sep 16:09", "expanded perturb-seqr mimickers", 6640],
+    [10, "Sat 26 Sep 16:19", "add GTEx aging signatures", 311],
+    [
+      2,
+      "Sat 26 Sep 16:21",
+      "Added Rat Exercise Signatures description in README",
+      5
+    ],
+    [
+      2,
+      "Sat 26 Sep 16:23",
+      "Update Rat Exercise Signatures description in README",
+      2
+    ],
+    [0, "Sat 26 Sep 16:24", "Update rat exercise signatures description", 2],
+    [
+      9,
+      "Sat 26 Sep 16:32",
+      "docs: explain research workflow and molecular model selection",
+      76
+    ],
+    [0, "Sat 26 Sep 16:33", "feat: playable timeline of visualizations", 1310],
+    [1, "Sat 26 Sep 16:33", "Merge remote-tracking branch 'origin/main'", 0],
+    [
+      1,
+      "Sat 26 Sep 16:35",
+      "docs: lead README with workflow and candidate selection",
+      36
+    ],
+    [8, "Sat 26 Sep 16:43", "add documentation folder", 87],
+    [2, "Sat 26 Sep 16:45", "update docs", 87],
+    [
+      2,
+      "Sat 26 Sep 16:47",
+      "Update human exercise signature generation documentation",
+      5
+    ],
+    [
+      3,
+      "Sat 26 Sep 16:50",
+      "feat: add standalone research findings panel",
+      417
+    ],
+    [
+      9,
+      "Sat 26 Sep 16:59",
+      "fix: make research preview standalone on experiment branch",
+      2617
+    ],
+    [5, "Sat 26 Sep 17:04", "feat: updated results table", 396],
+    [1, "Sat 26 Sep 17:05", "Merge branch 'main'", 0],
+    [
+      465,
+      "Sun 27 Sep 00:50",
+      "Add README for Rat Exercise Mimickers Pipeline",
+      136
+    ],
+    [501, "Sun 27 Sep 09:11", "old doc cleanup", 87],
+    [9, "Sun 27 Sep 09:20", "move human exercise signature docs", 0],
+    [2, "Sun 27 Sep 09:22", "feat: add research navigation placeholder", 23],
+    [1, "Sun 27 Sep 09:23", "Merging Branches: Choosing FM Analysis", 0],
+    [4, "Sun 27 Sep 09:27", "Merging Branches: Choosing FM Analysis", 0],
+    [
+      64,
+      "Sun 27 Sep 10:31",
+      "Update README to specify source of chemical signatures",
+      2
+    ],
+    [
+      22,
+      "Sun 27 Sep 10:53",
+      "Update README with expanded search details and results",
+      4
+    ],
+    [
+      1,
+      "Sun 27 Sep 10:54",
+      "feat: added zoom to reference map, foundation model toggle",
+      675
+    ],
+    [1, "Sun 27 Sep 10:55", "Merge origin/main into main.", 0],
+    [15, "Sun 27 Sep 11:10", "add repo structure section to README", 59],
+    [
+      5,
+      "Sun 27 Sep 11:15",
+      "fix: gmt uploaded uses updated perturbseqrscript",
+      19
+    ],
+    [20, "Sun 27 Sep 11:35", "added example dry run to readme", 62]
+  ],
+  "popper": [
+    [0, "Fri 24 Jul 09:26", "Initial commit", 1],
+    [1, "Fri 24 Jul 09:27", "Add files via upload", 2995],
+    [46, "Fri 24 Jul 10:13", "Repo Issue Fixes", 15555],
+    [
+      27,
+      "Fri 24 Jul 10:40",
+      "docs: handoff state + parallel build lanes for 2 codex agents",
+      52
+    ],
+    [
+      11,
+      "Fri 24 Jul 10:51",
+      "fix: refresh fireworks model, wrap braintrust logs in spans; add codex build lanes",
+      120
+    ],
+    [6, "Fri 24 Jul 10:57", "chore: ignore local worktrees", 1],
+    [
+      2,
+      "Fri 24 Jul 10:59",
+      "feat: route CopilotKit chat through Fireworks (no OpenAI key needed)",
+      17
+    ],
+    [0, "Fri 24 Jul 10:59", "docs: define lane C infrastructure", 89],
+    [5, "Fri 24 Jul 11:04", "docs: plan Lane C infrastructure", 632],
+    [0, "Fri 24 Jul 11:04", "Lane A & B work", 627],
+    [4, "Fri 24 Jul 11:08", "build: pin Node and add test runner", 35],
+    [6, "Fri 24 Jul 11:14", "fix: type CodeRabbit CLI events", 41],
+    [3, "Fri 24 Jul 11:17", "build: add strict Next.js linting", 6822],
+    [4, "Fri 24 Jul 11:21", "ci: add project verification workflow", 62],
+    [4, "Fri 24 Jul 11:25", "fix: block when evidence is inconclusive", 21],
+    [3, "Fri 24 Jul 11:28", "test: enforce evidence-backed decisions", 75],
+    [6, "Fri 24 Jul 11:34", "Demo prep", 353],
+    [5, "Fri 24 Jul 11:39", "Prevent accidental and abusive runs", 820],
+    [1, "Fri 24 Jul 11:40", "build: pin Node and unify test runner", 37],
+    [1, "Fri 24 Jul 11:41", "build: add strict Next.js linting", 6833],
+    [3, "Fri 24 Jul 11:44", "ci: add project verification workflow", 63],
+    [20, "Fri 24 Jul 12:04", "Prior to Deployment", 1890],
+    [1, "Fri 24 Jul 12:05", "security: constrain Daytona sandboxes", 74],
+    [0, "Fri 24 Jul 12:05", "fix: fail closed on untrusted reviews", 381],
+    [
+      24,
+      "Fri 24 Jul 12:29",
+      "docs: define forensic control room redesign",
+      365
+    ],
+    [6, "Fri 24 Jul 12:35", "Local Release Ready", 7948],
+    [4, "Fri 24 Jul 12:39", "docs: plan forensic control room build", 2249],
+    [3, "Fri 24 Jul 12:42", "docs: harden production implementation plan", 298],
+    [22, "Fri 24 Jul 13:04", "chore: integrate protected demo baseline", 0],
+    [6, "Fri 24 Jul 13:10", "refactor: extract evidence report formatter", 150],
+    [2, "Fri 24 Jul 13:12", "docs: add parallel frontend handoff", 181],
+    [4, "Fri 24 Jul 13:16", "security: add production response headers", 129],
+    [1, "Fri 24 Jul 13:17", "docs: add Vercel deployment handoff", 124],
+    [1, "Fri 24 Jul 13:18", "docs: support remote UI handoff", 21],
+    [5, "Fri 24 Jul 13:23", "docs: add SafeShip completion handoff", 212],
+    [1, "Fri 24 Jul 13:24", "Update Copilot Provider", 11],
+    [15, "Fri 24 Jul 13:39", "fix: keep recorded fallback interruptible", 136],
+    [7, "Fri 24 Jul 13:46", "Thumbnail", 0],
+    [13, "Fri 24 Jul 13:59", "feat: build forensic control room", 1753],
+    [16, "Fri 24 Jul 14:15", "chore: merge latest main updates", 0],
+    [3, "Fri 24 Jul 14:18", "fix: use supported Node 22 runtime", 12],
+    [9, "Fri 24 Jul 14:27", "feat: launch Popper as public demo", 1018],
+    [10, "Fri 24 Jul 14:37", "feat: import public GitHub pull requests", 379],
+    [7, "Fri 24 Jul 14:44", "perf: run sandbox tests concurrently", 92],
+    [7, "Fri 24 Jul 14:51", "fix: enforce Fireworks structured output", 71],
+    [7, "Fri 24 Jul 14:58", "feat: cache verified CodeRabbit review", 72],
+    [4, "Fri 24 Jul 15:02", "docs: align live smoke expectation [skip ci]", 2],
+    [2, "Fri 24 Jul 15:04", "docs: refresh Popper demo readme", 47],
+    [13, "Fri 24 Jul 15:17", "Redesigned UI V1", 9752],
+    [
+      112834,
+      "Sat 10 Oct 23:51",
+      "feat: upgrade Fireworks default to Kimi K3 Fast",
+      57
+    ],
+    [3, "Sat 10 Oct 23:54", "chore: disable CopilotKit inspector", 1],
+    [
+      0,
+      "Sat 10 Oct 23:54",
+      "fix: format timestamps in UTC to stop hydration mismatch and add favicon",
+      24
+    ],
+    [8, "Sun 11 Oct 00:02", "fix: replace em dashes in verdict labels", 28],
+    [
+      0,
+      "Sun 11 Oct 00:02",
+      "style: tighten masthead and gallery so the verdict rail leads",
+      425
+    ],
+    [0, "Sun 11 Oct 00:02", "feat: open on a finished disagreement run", 53],
+    [
+      1,
+      "Sun 11 Oct 00:03",
+      "docs: credit Nithin's UI redesign and add demo assets",
+      11
+    ]
+  ],
+  "prelude": [
+    [0, "Sat 1 Aug 10:08", "Initial commit", 22],
+    [1, "Sat 1 Aug 10:09", "Add files via upload", 129],
+    [5, "Sat 1 Aug 10:14", "Add files via upload", 10807],
+    [
+      32,
+      "Sat 1 Aug 10:46",
+      "chore: add gitignore; swap note generation Gemini->OpenAI; lane-1 voice loop live-validated (client_side guard)",
+      85
+    ],
+    [
+      2,
+      "Sat 1 Aug 10:48",
+      "structure(lane-4): design tokens (@theme) + shared UI primitives, no page changes yet",
+      125
+    ],
+    [
+      0,
+      "Sat 1 Aug 10:48",
+      "feat: demo seeder + smoke-test cleanup scripts, Medplum verified live",
+      260
+    ],
+    [
+      2,
+      "Sat 1 Aug 10:50",
+      "fix(lane-3): Moss live — correct SDK query shape, non-blocking index build, lazy re-index",
+      91
+    ],
+    [
+      2,
+      "Sat 1 Aug 10:52",
+      "docs: lane 1 complete — browser voice call verified",
+      6
+    ],
+    [
+      2,
+      "Sat 1 Aug 10:54",
+      "feat: build voice-agent history docs from real FHIR record",
+      178
+    ],
+    [
+      1,
+      "Sat 1 Aug 10:55",
+      "structure(lane-4): route all 4 pages through design tokens + shared primitives, zero visual change",
+      402
+    ],
+    [
+      6,
+      "Sat 1 Aug 11:01",
+      "docs(lane-4): strip colors/typography from UI spec — Claude Design owns visual values",
+      160
+    ],
+    [
+      3,
+      "Sat 1 Aug 11:04",
+      "fix(lane-3): Stedi — verified mock payers, docs-accurate 271 parsing, verify script",
+      125
+    ],
+    [
+      6,
+      "Sat 1 Aug 11:10",
+      "feat: add DELETE /api/patients/[id] for dashboard remove button",
+      44
+    ],
+    [
+      20,
+      "Sat 1 Aug 11:30",
+      "docs: dashboard purged to camera-ready state, lane 2 session end",
+      4
+    ],
+    [
+      14,
+      "Sat 1 Aug 11:44",
+      "feat: port carepath features — Epic MyChart import, MedCard + pill scanner, Reddit communities",
+      1929
+    ],
+    [
+      1,
+      "Sat 1 Aug 11:45",
+      "fix: sanitize patientName/appointmentType server-side + prompt-path hardening (concurrent session review)",
+      14
+    ],
+    [0, "Sat 1 Aug 11:45", "merge: origin/main into carepath-port work", 0],
+    [0, "Sat 1 Aug 11:45", "chore: gitignore .vercel directory", 1],
+    [
+      27,
+      "Sat 1 Aug 12:12",
+      "fix: modal double-click close bug, free-text appointment type, marketing copy in import flow",
+      53
+    ],
+    [
+      8,
+      "Sat 1 Aug 12:20",
+      "feat: deep research panel — care-level spectrum, risk pills, fit-badged care options with coverage-aware costs",
+      667
+    ],
+    [
+      14,
+      "Sat 1 Aug 12:34",
+      "feat: chart timeline on records page + voice agent upgrade (dynamic chart keyterms, chart-aware greeting, conversational style rules)",
+      243
+    ],
+    [
+      1,
+      "Sat 1 Aug 12:35",
+      "docs(lane-4): add Stedi coverage bot + patient chart timeline/calendar to design brief",
+      109
+    ],
+    [
+      5,
+      "Sat 1 Aug 12:40",
+      "docs(lane-4): align chart-timeline brief with existing /records ChartTimeline; merge main",
+      64
+    ],
+    [
+      1,
+      "Sat 1 Aug 12:41",
+      "feat: insurance picker w/ payer-aware costs, past visits, records tabs, landing links, manual med entry, reddit warnings + branding, appointment-type fix",
+      565
+    ],
+    [
+      19,
+      "Sat 1 Aug 13:00",
+      "fix: real browser history — intake steps and records tabs respond to back/forward, URL reflects state",
+      56
+    ],
+    [
+      6,
+      "Sat 1 Aug 13:06",
+      "feat: urgency slider drives agent pacing; personalized MyChart import; MyChart-accurate record sections (immunizations, upcoming visits)",
+      273
+    ],
+    [
+      10,
+      "Sat 1 Aug 13:16",
+      "design(lane-4): foundation — handoff token values, Archivo/Jost/mono fonts, Material Symbols, sharp primitives",
+      175
+    ],
+    [
+      5,
+      "Sat 1 Aug 13:21",
+      "design(lane-4): CoverageBot — guided Stedi eligibility slide-over w/ launcher, chips, checking + fallback states (handoff 6a-6b)",
+      427
+    ],
+    [
+      1,
+      "Sat 1 Aug 13:22",
+      "design(lane-4): note review — single-sheet layout, care spectrum, brand coverage panel, SOAP accents, transcript spinner (handoff 5f)",
+      707
+    ],
+    [
+      0,
+      "Sat 1 Aug 13:22",
+      "design(lane-4): dashboard queue — hairline stat grid, appointment-type icons, sharp chips + states (handoff 5e)",
+      248
+    ],
+    [
+      1,
+      "Sat 1 Aug 13:23",
+      "design(lane-4): intake wizard — segmented steps, icon-square form rows, consent grid, dark voice stage + slide-in coverage card, FHIR receipt (handoff 5b-5d)",
+      710
+    ],
+    [
+      2,
+      "Sat 1 Aug 13:25",
+      "design(lane-4): patient chart /dashboard/patient/[id] — timeline + calendar + states, ChartTimeline restyle, queue/note link-ins (handoff 6c-6e)",
+      998
+    ],
+    [
+      3,
+      "Sat 1 Aug 13:28",
+      "fix: imported chart only applies to matching patient name — no cross-patient leakage of records into calls",
+      35
+    ],
+    [0, "Sat 1 Aug 13:28", "merge: origin/main", 0],
+    [
+      7,
+      "Sat 1 Aug 13:35",
+      "feat(lane-3): carrier+plan insurance model with per-plan simulated Stedi 271",
+      370
+    ],
+    [
+      12,
+      "Sat 1 Aug 13:47",
+      "design(lane-4): VoiceOrb — faithful port of the handoff orb (morph silhouette, aurora, ripple rings); sim on landing, live mic-driven on intake",
+      333
+    ],
+    [
+      19,
+      "Sat 1 Aug 14:06",
+      "design(lane-4): square orb tile + info rows on landing (hover-speed orb, label removed); shared mic engine drives orb AND bars live on intake",
+      261
+    ],
+    [
+      5,
+      "Sat 1 Aug 14:11",
+      "design(lane-4): Siri-grade orb reactivity on the call screen — speech expander (idle untouched), fast attack, 2x scale swing, denser ripples",
+      50
+    ],
+    [
+      36,
+      "Sat 1 Aug 14:47",
+      "feat: mic noise gate + talk-over thresholds, mic/speaker mute buttons, voice-first skip-form path",
+      168
+    ],
+    [1, "Sat 1 Aug 14:48", "merge: origin/main", 0],
+    [
+      3,
+      "Sat 1 Aug 14:51",
+      "feat: agent-initiated call end via end_checkin function on both engines",
+      49
+    ],
+    [
+      10,
+      "Sat 1 Aug 15:01",
+      "feat: skip-form greeting acknowledges selected call length",
+      7
+    ],
+    [
+      4,
+      "Sat 1 Aug 15:05",
+      "feat: 15-sec one-question call option replaces 30-sec demo",
+      8
+    ],
+    [
+      1,
+      "Sat 1 Aug 15:06",
+      "docs: README reflects 15-sec one-question option",
+      6
+    ],
+    [
+      4,
+      "Sat 1 Aug 15:10",
+      "feat: voice med entry (Web Speech + LLM extraction), auto-save pill scan w/ undo, clinical-trials eligibility block",
+      1021
+    ],
+    [
+      72732,
+      "Mon 21 Sep 03:22",
+      "chore(seed): add demo symptom entries and document the timeline",
+      35
+    ],
+    [
+      0,
+      "Mon 21 Sep 03:22",
+      "feat(agent): surface logged symptoms in lookup_patient_history",
+      40
+    ],
+    [
+      0,
+      "Mon 21 Sep 03:22",
+      "feat(timeline): patient-facing symptom timeline",
+      398
+    ],
+    [0, "Mon 21 Sep 03:22", "feat(api): add symptom log endpoints", 60],
+    [
+      0,
+      "Mon 21 Sep 03:22",
+      "feat(symptoms): store patient-logged symptoms as FHIR Observations",
+      136
+    ],
+    [
+      2,
+      "Mon 21 Sep 03:24",
+      "fix(store): delete a patient's Observations with the rest of their record",
+      5
+    ],
+    [
+      787,
+      "Mon 21 Sep 16:31",
+      "chore(lint): drop unused import and redundant interface",
+      4
+    ],
+    [
+      0,
+      "Mon 21 Sep 16:31",
+      "fix(fonts): load the icon font from globals.css",
+      15
+    ],
+    [
+      11,
+      "Mon 21 Sep 16:42",
+      "fix(react): stop writing refs and impure values during render",
+      37
+    ],
+    [
+      3,
+      "Mon 21 Sep 16:45",
+      "fix(react): read browser-only state through useSyncExternalStore",
+      161
+    ],
+    [
+      2,
+      "Mon 21 Sep 16:47",
+      "fix(fonts): self-host the Material Symbols woff2",
+      17
+    ],
+    [
+      1,
+      "Mon 21 Sep 16:48",
+      "feat(api): rate limit the symptom routes per IP",
+      55
+    ],
+    [
+      2,
+      "Mon 21 Sep 16:50",
+      "docs: name the localStorage and per-instance state limits",
+      14
+    ],
+    [
+      2,
+      "Mon 21 Sep 16:52",
+      "fix(api): derive the rate-limit key from platform headers only",
+      22
+    ],
+    [
+      0,
+      "Mon 21 Sep 16:52",
+      "refactor(records): pass the server snapshot directly",
+      5
+    ],
+    [
+      4,
+      "Mon 21 Sep 16:56",
+      "fix(intake): drive the step listeners from live state, not ref mirrors",
+      53
+    ],
+    [
+      27776,
+      "Sat 10 Oct 23:52",
+      "fix: move to gpt-6-luna and grok-voice-think-fast-2.0",
+      199
+    ],
+    [
+      2,
+      "Sat 10 Oct 23:54",
+      "feat: port CarePath per-plan cost estimate with tests",
+      1339
+    ],
+    [
+      6,
+      "Sun 11 Oct 00:00",
+      "feat: add shareable Care Card from CarePath to the check-in",
+      521
+    ],
+    [
+      2,
+      "Sun 11 Oct 00:02",
+      "feat: preload the seeded demo queue when running keyless",
+      481
+    ],
+    [
+      3,
+      "Sun 11 Oct 00:05",
+      "style: calm clinical palette, product-first landing, token-only colors",
+      732
+    ],
+    [
+      2,
+      "Sun 11 Oct 00:07",
+      "style: stack the clinician note on phones and tidy demo copy",
+      22
+    ],
+    [
+      1,
+      "Sun 11 Oct 00:08",
+      "fix: read the Care Card fragment after client navigation",
+      7
+    ],
+    [
+      2,
+      "Sun 11 Oct 00:10",
+      "fix: rate limit the model-backed routes and voice token",
+      24
+    ],
+    [
+      1,
+      "Sun 11 Oct 00:11",
+      "fix: keep Grok transcript turns apart and show when the note fails",
+      50
+    ],
+    [
+      0,
+      "Sun 11 Oct 00:11",
+      "fix: harden Care Card links against malformed or forged input",
+      65
+    ],
+    [
+      1,
+      "Sun 11 Oct 00:12",
+      "docs: credit Nithin, add CarePath history and demo assets",
+      33
+    ]
+  ],
+  "truffle": [
+    [0, "Tue 9 Jun 23:11", "Initial commit", 409],
+    [
+      17,
+      "Tue 9 Jun 23:28",
+      "feat(core): typed IR for portfolio specs (Sprint 1 slice 1)",
+      385
+    ],
+    [
+      6,
+      "Tue 9 Jun 23:34",
+      "feat(core): deterministic IR -> CVXPY compiler",
+      264
+    ],
+    [
+      2,
+      "Tue 9 Jun 23:36",
+      "feat(core): harvest dual values into IR id space",
+      172
+    ],
+    [
+      2,
+      "Tue 9 Jun 23:38",
+      "feat(data): estimate annualized mu and Ledoit-Wolf shrunk covariance",
+      152
+    ],
+    [
+      3,
+      "Tue 9 Jun 23:41",
+      "feat(cli,examples): solve YAML specs against a CSV price panel",
+      723
+    ],
+    [
+      18,
+      "Tue 9 Jun 23:59",
+      "feat(core,data): min-CVaR objective via Rockafellar-Uryasev LP",
+      306
+    ],
+    [
+      2,
+      "Wed 10 Jun 00:01",
+      "feat(agent): typed parse-result schema (Slice 1)",
+      267
+    ],
+    [
+      3,
+      "Wed 10 Jun 00:04",
+      "feat(agent): Anthropic client and parse contract (Slice 2)",
+      602
+    ],
+    [
+      2,
+      "Wed 10 Jun 00:06",
+      "feat(agent): deterministic spec echo and patch diff (Slice 3)",
+      195
+    ],
+    [
+      3,
+      "Wed 10 Jun 00:09",
+      "feat(agent,core): grounded explanation layer (Slice 4)",
+      590
+    ],
+    [
+      3,
+      "Wed 10 Jun 00:12",
+      "feat(agent,cli): chat loop and truffle chat command (Slice 5)",
+      437
+    ],
+    [
+      2,
+      "Wed 10 Jun 00:14",
+      "test(agent): chat-loop integration tests (Slice 6)",
+      246
+    ],
+    [12832, "Thu 18 Jun 22:06", "chore: stop tracking .DS_Store", 0],
+    [
+      19,
+      "Thu 18 Jun 22:25",
+      "refactor(core): objective penalty accumulation + reusable CVaR block (Slice 0)",
+      228
+    ],
+    [3, "Thu 18 Jun 22:28", "Sprint 3 Slice 0-3", 123],
+    [
+      0,
+      "Thu 18 Jun 22:28",
+      "feat(core): single-shot current_weights / w_prev plumbing (Slice 1)",
+      123
+    ],
+    [9, "Thu 18 Jun 22:37", "Sprint 3, Slice 4", 1208],
+    [
+      0,
+      "Thu 18 Jun 22:37",
+      "feat(core): six convex constraint nodes (Slice 2)",
+      1208
+    ],
+    [
+      11,
+      "Thu 18 Jun 22:48",
+      "feat(core): three convex objectives (Slice 3)",
+      630
+    ],
+    [
+      4,
+      "Thu 18 Jun 22:52",
+      "feat(data,cli): benchmark & factor data inputs (Slice 4)",
+      303
+    ],
+    [
+      2,
+      "Thu 18 Jun 22:54",
+      "feat(agent): parse the Sprint-3 vocabulary (Slice 5)",
+      274
+    ],
+    [
+      1,
+      "Thu 18 Jun 22:55",
+      "docs(readme): flag Sprint-3 limitations and remaining cardinality work",
+      8
+    ],
+    [5, "Thu 18 Jun 23:00", "Sprint 3 revisions (<<<Head removal)", 144],
+    [
+      646,
+      "Fri 19 Jun 09:46",
+      "feat(routing): solver routing by problem character (Slice 0)",
+      294
+    ],
+    [
+      3,
+      "Fri 19 Jun 09:49",
+      "feat(constraints): Cardinality node forces a MIP (Slice 1)",
+      272
+    ],
+    [
+      5,
+      "Fri 19 Jun 09:54",
+      "feat(solve,duals): conditional shadow prices for MIPs (Slice 2)",
+      472
+    ],
+    [
+      2,
+      "Fri 19 Jun 09:56",
+      "feat(report,agent): narrate conditional duals + selected count (Slice 3)",
+      138
+    ],
+    [
+      3,
+      "Fri 19 Jun 09:59",
+      "feat(agent,cli): mixed-integer UX in the chat loop (Slice 4)",
+      229
+    ],
+    [
+      4,
+      "Fri 19 Jun 10:03",
+      "test(sprint4): DoD integration, cardinality parsing, docs (Slice 5)",
+      277
+    ],
+    [
+      1,
+      "Fri 19 Jun 10:04",
+      "feat(routing): solver routing by problem character (Slice 0)",
+      1678
+    ],
+    [37478, "Wed 15 Jul 10:42", "Paper Trade Config", 18018],
+    [166, "Wed 15 Jul 13:28", "PRD Sprints Update", 378],
+    [
+      102,
+      "Wed 15 Jul 15:10",
+      "Sprint 1 - PSD validation, Max-Sharpe & new boundary suite",
+      1006
+    ],
+    [69, "Wed 15 Jul 16:19", "Sprint 2 - Solution Report & JSON output", 5236]
+  ],
+  "wish-you-were-here": [
+    [0, "Sun 15 Nov 11:36", "Initial commit", 1524],
+    [2, "Sun 15 Nov 11:38", "scaffold openhouse app with demo trip", 2017],
+    [5, "Sun 15 Nov 11:43", "switch walk in to sharp splats", 56],
+    [
+      0,
+      "Sun 15 Nov 11:43",
+      "add trip poster, frame screen and qr pairing",
+      528
+    ],
+    [1, "Sun 15 Nov 11:44", "add replay map film and stop detail", 890],
+    [
+      2,
+      "Sun 15 Nov 11:46",
+      "add photo ingest, exif parsing and clustering",
+      957
+    ],
+    [6, "Sun 15 Nov 11:52", "add dreamy walk in splat viewer", 799],
+    [0, "Sun 15 Nov 11:52", "add eslint config", 10],
+    [34, "Sun 15 Nov 12:25", "add expo-speech and tunnel helper", 2],
+    [
+      2,
+      "Sun 15 Nov 12:28",
+      "add capy threads for ask, keiki agent, membership",
+      46
+    ],
+    [
+      5,
+      "Sun 15 Nov 12:33",
+      "add live ingest map, trip naming and new home",
+      1142
+    ],
+    [2, "Sun 15 Nov 12:35", "turn replay into a narrated film", 1511],
+    [
+      4,
+      "Sun 15 Nov 12:39",
+      "polish stop pager, framed posters and pairing",
+      2162
+    ],
+    [
+      0,
+      "Sun 15 Nov 12:39",
+      "add convex schema, trip queries and demo seed (#1)",
+      908
+    ],
+    [1, "Sun 15 Nov 12:41", "fix pair import for convex typecheck", 2],
+    [
+      4,
+      "Sun 15 Nov 12:45",
+      "add ask your day, demo panel and stage script",
+      1269
+    ],
+    [0, "Sun 15 Nov 12:45", "add convex http client and function paths", 230],
+    [
+      0,
+      "Sun 15 Nov 12:45",
+      "load trips from convex with offline fallback",
+      826
+    ],
+    [17, "Sun 15 Nov 13:02", "unify design system across screens", 2124],
+    [0, "Sun 15 Nov 13:02", "add convex client", 3955],
+    [5, "Sun 15 Nov 13:07", "wire frame checkout to whop order polling", 95],
+    [31, "Sun 15 Nov 13:38", "add whop sandbox checkout and webhook (#3)", 148],
+    [8, "Sun 15 Nov 13:46", "add design explorations index", 23],
+    [0, "Sun 15 Nov 13:46", "add darkroom direction screens", 12],
+    [0, "Sun 15 Nov 13:46", "add archival documentary direction screens", 12],
+    [0, "Sun 15 Nov 13:46", "add pixel painting direction screens", 12],
+    [0, "Sun 15 Nov 13:46", "add dogpatch hq pixel and blueprint screens", 15],
+    [
+      0,
+      "Sun 15 Nov 13:46",
+      "add interior-only room cluster and 360 screens",
+      11
+    ],
+    [0, "Sun 15 Nov 13:46", "add rebrand onboarding flow", 21],
+    [0, "Sun 15 Nov 13:46", "add rebrand app screens with cutout standees", 0],
+    [5, "Sun 15 Nov 13:51", "add rebrand wordmark, sky art and inter tight", 1],
+    [5, "Sun 15 Nov 13:56", "add create a moment flow screens", 16],
+    [0, "Sun 15 Nov 13:57", "link create a moment flow from design index", 5],
+    [4, "Sun 15 Nov 14:01", "set up eas build and app store config", 67],
+    [0, "Sun 15 Nov 14:01", "add expo-updates for over-the-air fixes", 53],
+    [
+      2,
+      "Sun 15 Nov 14:03",
+      "add step inside walkthrough screens and motion spec",
+      24
+    ],
+    [0, "Sun 15 Nov 14:03", "link step inside from rebrand readme", 3],
+    [
+      3,
+      "Sun 15 Nov 14:06",
+      "add whop shop, gifts, openhouse plus and paid guides",
+      5187
+    ],
+    [3, "Sun 15 Nov 14:09", "add expo-contacts", 9],
+    [1, "Sun 15 Nov 14:09", "use sdk runtime version for expo go updates", 2],
+    [
+      2,
+      "Sun 15 Nov 14:11",
+      "add street view step-in scene and render scripts",
+      361
+    ],
+    [0, "Sun 15 Nov 14:11", "add rendered street view step-in animation", 19],
+    [0, "Sun 15 Nov 14:12", "pin runtime to expo go sdk", 7],
+    [2, "Sun 15 Nov 14:14", "apply sky sticker rebrand across screens", 388],
+    [1, "Sun 15 Nov 14:15", "add whop gifts, plus and paid guides (#6)", 721],
+    [1, "Sun 15 Nov 14:16", "add contacts sync and friend invites", 1166],
+    [1, "Sun 15 Nov 14:17", "attach plus renewal plan to whop product", 4],
+    [1, "Sun 15 Nov 14:18", "regenerate convex env types", 1],
+    [
+      4,
+      "Sun 15 Nov 14:22",
+      "rebuild step-in walkthrough as stitched 360 photo rooms",
+      371
+    ],
+    [
+      2,
+      "Sun 15 Nov 14:24",
+      "add real venue demo day, 3d house view and dock",
+      1248
+    ],
+    [
+      7,
+      "Sun 15 Nov 14:30",
+      "intersperse candid photos through the 360 rooms",
+      86
+    ],
+    [4, "Sun 15 Nov 14:34", "add the drop: event merch from your day", 2377],
+    [
+      7,
+      "Sun 15 Nov 14:42",
+      "rebuild rooms as cut-up posed photos over a rough reconstruction",
+      169
+    ],
+    [
+      2,
+      "Sun 15 Nov 14:44",
+      "add host dashboard, was there codes and referral cut",
+      1283
+    ],
+    [
+      6,
+      "Sun 15 Nov 14:50",
+      "add half-photos variant of the step-in walkthrough",
+      14
+    ],
+    [
+      10,
+      "Sun 15 Nov 15:00",
+      "keep house stickers on screen and fix tee stop list",
+      33
+    ],
+    [
+      2,
+      "Sun 15 Nov 15:02",
+      "rename the app to Wish You Were Here in user-facing copy",
+      42
+    ],
+    [
+      0,
+      "Sun 15 Nov 15:02",
+      "rebrand design exports to Wish You Were Here with pink balloons",
+      10
+    ],
+    [
+      6,
+      "Sun 15 Nov 15:08",
+      "add world labs world generation with demo mode",
+      929
+    ],
+    [2, "Sun 15 Nov 15:10", "add drops with whop checkout (#9)", 297],
+    [
+      1,
+      "Sun 15 Nov 15:11",
+      "add host stats, payouts, promos and referrals (#10)",
+      579
+    ],
+    [
+      3,
+      "Sun 15 Nov 15:14",
+      "add clickable browser prototype of the create-a-moment flow",
+      775
+    ],
+    [
+      5,
+      "Sun 15 Nov 15:19",
+      "prototype: clouds before the house exists, generate it live instead of tracing a wireframe",
+      255
+    ],
+    [7, "Sun 15 Nov 15:26", "swap in wish you were here balloon art", 0],
+    [
+      8,
+      "Sun 15 Nov 15:34",
+      "merge the drop into the shop and fix home cutouts",
+      552
+    ],
+    [4, "Sun 15 Nov 15:38", "add 7 day free trial to plus", 1],
+    [
+      1,
+      "Sun 15 Nov 15:39",
+      "add plus trial copy, drop waitlist and whop links",
+      59
+    ],
+    [
+      2,
+      "Sun 15 Nov 15:41",
+      "add whop community app, owners chat and sign in with whop screens",
+      540
+    ],
+    [
+      9,
+      "Sun 15 Nov 15:50",
+      "wire whop demo flow end to end with shared state",
+      289
+    ],
+    [
+      7,
+      "Sun 15 Nov 15:56",
+      "fix dead back buttons on cold deep links and full-bleed sky",
+      42
+    ],
+    [1, "Sun 15 Nov 15:57", "move demo panel back helper below imports", 9],
+    [
+      38,
+      "Sun 15 Nov 16:35",
+      "answer ask your day with claude and supermemory",
+      316
+    ],
+    [4, "Sun 15 Nov 16:39", "serve prototype on github pages", 0],
+    [
+      0,
+      "Sun 15 Nov 16:39",
+      "add recording-only video mode and fix web output for native builds",
+      15
+    ],
+    [
+      1,
+      "Sun 15 Nov 16:40",
+      "clear the dock on home and lift maps legal above the timeline",
+      11
+    ],
+    [
+      1,
+      "Sun 15 Nov 16:41",
+      "keep chat input above the keyboard and add video quick reply",
+      32
+    ],
+    [
+      12,
+      "Sun 15 Nov 16:54",
+      "polish referral card, code rows and host numbers for the demo video",
+      19
+    ],
+    [
+      10,
+      "Sun 15 Nov 17:04",
+      "onboarding: real photo and contacts prompts, then demo build",
+      322
+    ],
+    [
+      11,
+      "Sun 15 Nov 17:15",
+      "add a visual showcase to the top of the README",
+      81
+    ],
+    [10, "Sun 15 Nov 17:24", "add public demo links to readme", 4]
+  ]
+}

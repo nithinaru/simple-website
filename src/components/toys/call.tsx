@@ -93,7 +93,7 @@ export function Call({ mini }: { mini?: boolean }) {
             </svg>
           </span>
           <small data-in={at > 0.74 ? "" : undefined}>
-            blocked, could cause a fatal bleed on Warfarin
+            blocked by the demo&rsquo;s rule: not with Warfarin
           </small>
         </li>
         <li data-in={at > 0.85 ? "" : undefined}>

@@ -14,6 +14,7 @@ export default function ProjectPage({ slug }: { slug: string }) {
   const ref = useRef<HTMLElement>(null);
   const index = SHOWN.findIndex((p) => p.slug === slug);
   const project = SHOWN[index];
+  const Story = STORIES[slug];
   const next = SHOWN[(index + 1) % SHOWN.length];
 
   // biome-ignore lint/correctness/useExhaustiveDependencies: a new page has new links
@@ -70,7 +71,7 @@ export default function ProjectPage({ slug }: { slug: string }) {
           <figcaption>{project.hint}</figcaption>
         </figure>
         <div className="story-text">
-          {STORIES[slug]}
+          <Story />
           <p className="story-links">
             {project.live ? (
               <a
@@ -79,7 +80,7 @@ export default function ProjectPage({ slug }: { slug: string }) {
                 target="_blank"
                 rel="noreferrer"
               >
-                <span className="lnk-t">Open it</span>
+                <span className="lnk-t">{project.liveText ?? "Open it"}</span>
               </a>
             ) : null}
             {project.source ? (

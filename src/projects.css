@@ -785,24 +785,6 @@
   transition: opacity 260ms;
 }
 
-.toy-shops {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: clamp(8px, 2vw, 18px);
-}
-
-.toy-shops[data-mini] {
-  grid-template-columns: repeat(2, 1fr);
-  max-width: calc(var(--tall, 220px) * 1.3);
-  margin: 0 auto;
-}
-
-.shop {
-  display: block;
-  width: 100%;
-  height: auto;
-}
-
 .toy-type {
   display: flex;
   align-items: baseline;
@@ -951,4 +933,339 @@
   .call-out svg {
     transition: none;
   }
+}
+
+/* ---- the notebook ---- */
+
+.entry > * + * {
+  margin-top: 1em;
+}
+
+.entry > figure {
+  margin-block: 1.8em;
+}
+
+.story-text .entry > h2 {
+  margin-top: 0;
+}
+
+.story-text > .entry {
+  position: relative;
+  margin-top: 3em;
+}
+
+.entry-when,
+.tick-label,
+.commits-now,
+.plot-label,
+.plot-key,
+.plot-more,
+.numbers,
+.facts dt,
+.bars-value {
+  font-family: var(--font-mono), ui-monospace, monospace;
+}
+
+.entry-when {
+  font-size: 0.66em;
+  line-height: 1.5;
+  color: var(--blue);
+}
+
+.entry-when + h2 {
+  margin-top: 0.2em;
+}
+
+/* with room, the date moves out to the margin with a tick to its entry */
+@media (min-width: 1080px) {
+  .entry-when {
+    position: absolute;
+    right: calc(100% + 2.2em);
+    top: 0.62em;
+    width: 11em;
+    text-align: right;
+  }
+
+  .entry-when::after {
+    content: "";
+    position: absolute;
+    left: calc(100% + 0.8em);
+    top: 0.72em;
+    width: 1.2em;
+    border-top: 1px solid var(--blue);
+  }
+
+  .entry-when + h2 {
+    margin-top: 0;
+  }
+
+  /* graphs and screenshots get more page than the words do */
+  .story-text :is(.versions, .commits, .wide) {
+    width: calc(100% + 9em);
+    margin-inline: -4.5em;
+  }
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 1.6em;
+  margin: 0;
+  font-size: 0.86em;
+}
+
+.story-text .facts {
+  margin-block: 1.8em;
+}
+
+.facts > div {
+  padding: 0.55em 0;
+  border-top: 1px solid #e6e6e6;
+}
+
+.facts dt {
+  font-size: 0.74em;
+  color: #767676;
+}
+
+.facts dd {
+  margin: 0;
+  line-height: 1.4;
+}
+
+.tick-label {
+  font-size: 10px;
+  fill: #767676;
+}
+
+.tick-label.strong {
+  fill: #141414;
+}
+
+.commits-strip {
+  position: relative;
+}
+
+.commits-strip svg,
+.plot svg {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.commits-strip input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: ew-resize;
+  touch-action: pan-y;
+}
+
+.commits-strip:has(input:focus-visible) {
+  outline: 1.5px solid var(--blue);
+  outline-offset: 6px;
+}
+
+.commits-now {
+  display: flex;
+  gap: 0.3em 1.2em;
+  margin-top: 0.8em;
+  font-size: 0.72em;
+  line-height: 1.5;
+  color: #767676;
+}
+
+.commits-now q {
+  flex: 1;
+  min-width: 0;
+  min-height: 3em;
+  color: #141414;
+  quotes: none;
+}
+
+.commits-now span {
+  white-space: nowrap;
+}
+
+.plot-label {
+  margin-bottom: 0.9em;
+  font-size: 0.72em;
+}
+
+.plot-key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3em 1.4em;
+  margin: 0 0 0.8em;
+  padding: 0;
+  list-style: none;
+  font-size: 0.72em;
+}
+
+.plot-key i {
+  display: inline-block;
+  width: 14px;
+  height: 2px;
+  margin-right: 0.6em;
+  vertical-align: middle;
+}
+
+.plot svg {
+  touch-action: pan-y;
+  cursor: crosshair;
+}
+
+.plot-more {
+  min-height: 1.6em;
+  margin-top: 0.7em;
+  font-size: 0.72em;
+  line-height: 1.6;
+}
+
+.bars {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.86em;
+}
+
+.bars li {
+  display: grid;
+  grid-template-columns: 9.5em 1fr auto;
+  gap: 0.9em;
+  align-items: center;
+  min-height: 1.9em;
+  transition: opacity 160ms;
+}
+
+.bars li[data-dim] {
+  opacity: 0.4;
+}
+
+.bars-track i {
+  display: block;
+  height: 14px;
+  min-width: 2px;
+  border-radius: 0 3px 3px 0;
+  background: #b9b9b9;
+}
+
+.bars li[data-tone="main"] i {
+  background: var(--blue);
+}
+
+.bars li[data-tone="bad"] i {
+  background: #c8432b;
+}
+
+.bars-value {
+  font-size: 0.86em;
+}
+
+.numbers {
+  margin-top: 0.6em;
+  font-size: 0.7em;
+  color: #767676;
+}
+
+.numbers summary {
+  cursor: pointer;
+}
+
+.numbers table {
+  margin-top: 0.6em;
+  border-collapse: collapse;
+}
+
+.numbers :is(td, th) {
+  padding: 0.15em 1.4em 0.15em 0;
+  text-align: left;
+  font-weight: 400;
+}
+
+.versions-view {
+  position: relative;
+  overflow: hidden;
+  border: 1px solid #e6e6e6;
+  background: #fafafa;
+}
+
+.versions-view img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+  transition: opacity 180ms;
+}
+
+.versions-steps {
+  display: flex;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.versions-steps li {
+  flex: 1;
+}
+
+.v2 .versions-steps button {
+  width: 100%;
+  min-height: 34px;
+  padding: 0.5em 0.2em 0;
+  border: 0;
+  border-top: 2px solid #dcdcdc;
+  background: none;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.66em;
+  text-align: left;
+  color: #767676;
+  cursor: pointer;
+}
+
+.v2 .versions-steps button[aria-pressed="true"] {
+  border-color: var(--blue);
+  color: var(--blue);
+}
+
+@media (max-width: 560px) {
+  .commits-now {
+    flex-wrap: wrap;
+  }
+
+  .commits-now q {
+    order: 1;
+    flex-basis: 100%;
+  }
+
+  .tick-label {
+    font-size: 15px;
+  }
+
+  .bars li {
+    grid-template-columns: 7em 1fr auto;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .versions-view img,
+  .bars li {
+    transition: none;
+  }
+}
+
+.toy-reel {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: min(420px, 60vh);
+  margin: 0 auto;
 }

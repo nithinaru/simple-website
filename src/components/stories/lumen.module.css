@@ -1,0 +1,56 @@
+.row {
+  display: grid;
+  grid-template-columns: 5.4em 1fr 6em;
+  gap: 0.9em;
+  align-items: center;
+  font-size: 0.86em;
+}
+
+.row + .row {
+  margin-top: 0.5em;
+}
+
+.row svg {
+  display: block;
+  width: 100%;
+  height: 30px;
+}
+
+.row b {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.86em;
+  font-weight: 400;
+}
+
+.here {
+  min-height: 1.6em;
+  margin-top: 1em;
+  color: #1f4fff;
+}
+
+.keys {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6em;
+  margin-top: 0.6em;
+}
+
+.slope {
+  display: block;
+  width: 100%;
+  max-width: 560px;
+  height: auto;
+  font-size: 14px;
+}
+
+@media (max-width: 640px) {
+  .row {
+    grid-template-columns: 1fr auto;
+    gap: 0.2em 0.9em;
+  }
+
+  .row svg {
+    grid-row: 2;
+    grid-column: 1 / -1;
+  }
+}

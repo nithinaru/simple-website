@@ -1,0 +1,153 @@
+.slide {
+  transition:
+    transform 320ms cubic-bezier(0.3, 0, 0.1, 1),
+    opacity 200ms;
+}
+
+.run {
+  animation: run 420ms linear infinite;
+}
+
+@keyframes run {
+  to {
+    stroke-dashoffset: -17;
+  }
+}
+
+.rows {
+  display: grid;
+  gap: 2px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.86em;
+}
+
+.rows li {
+  display: grid;
+  grid-template-columns: 9em 1fr 3.4em 4em;
+  gap: 0.8em;
+  align-items: center;
+  min-height: 1.9em;
+}
+
+.rows[data-short] li {
+  grid-template-columns: 11em 1fr 4em;
+}
+
+.rows b,
+.key {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.82em;
+  font-weight: 400;
+}
+
+.rows b {
+  text-align: right;
+  white-space: nowrap;
+}
+
+.rows b[data-bad] {
+  color: #c8432b;
+}
+
+.track {
+  position: relative;
+  height: 14px;
+}
+
+.track::after {
+  content: "";
+  position: absolute;
+  left: var(--zero);
+  top: -5px;
+  bottom: -5px;
+  border-left: 1px solid #141414;
+}
+
+.track i {
+  position: absolute;
+  inset-block: 0;
+  min-width: 2px;
+  background: #b9b9b9;
+}
+
+.track i[data-on] {
+  background: var(--blue);
+}
+
+.group {
+  margin: 1.2em 0 0.4em;
+  font-size: 0.86em;
+}
+
+.tasks {
+  display: grid;
+  grid-template-columns: repeat(19, 1fr);
+  gap: 5px;
+}
+
+.tasks i,
+.dot i {
+  aspect-ratio: 1;
+  border: 1.5px solid #c4c4c4;
+  border-radius: 50%;
+}
+
+.tasks i[data-is="both"],
+.dot i[data-is="both"] {
+  border-color: #b9b9b9;
+  background: #b9b9b9;
+}
+
+.tasks i[data-is="fixed"],
+.dot i[data-is="fixed"] {
+  border-color: var(--blue);
+  background: var(--blue);
+}
+
+.tasks i[data-is="broke"],
+.dot i[data-is="broke"] {
+  border-color: #c8432b;
+  background: #c8432b;
+}
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4em 1.4em;
+  margin-top: 1em;
+}
+
+.key i {
+  display: inline-block;
+  width: 0.8em;
+  margin-right: 0.5em;
+  vertical-align: -0.08em;
+}
+
+@media (max-width: 560px) {
+  .rows li {
+    grid-template-columns: 6.6em 1fr 3em 3.4em;
+    gap: 0.5em;
+    font-size: 0.94em;
+  }
+
+  .rows[data-short] li {
+    grid-template-columns: 8em 1fr 4em;
+  }
+
+  .tasks {
+    grid-template-columns: repeat(13, 1fr);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .slide {
+    transition: none;
+  }
+
+  .run {
+    animation: none;
+  }
+}

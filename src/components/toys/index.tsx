@@ -1,19 +1,24 @@
 import { Apart } from "./apart";
-import { Beams } from "./beams";
 import { Call } from "./call";
-import { Car } from "./car";
-import { City } from "./city";
+import { Chart } from "./chart";
 import { Cooper } from "./cooper";
 import { Film } from "./film";
 import { Globe } from "./globe";
+import { House } from "./house";
 import { type Layer, Layers } from "./layers";
 import { Lid } from "./lid";
-import { Matches } from "./matches";
-import { Mirror } from "./mirror";
+import { Loop } from "./loop";
+import { Opening } from "./opening";
 import { Page } from "./page";
+import { Prove } from "./prove";
+import { Reel } from "./reel";
+import { Replay } from "./replay";
 import { Rig } from "./rig";
-import { Road } from "./road";
+import { Ring } from "./ring";
 import { Shops } from "./shops";
+import { Signature } from "./signature";
+import { Spin } from "./spin";
+import { Split } from "./split";
 import { Table } from "./table";
 import { Tape } from "./tape";
 import { Web } from "./web";
@@ -34,11 +39,6 @@ const FOREST: readonly Layer[] = [
     alt: "Closer in: a small dark square pit between the walls",
     label: "closer",
   },
-  {
-    src: "/images/projects/lidar-4.webp",
-    alt: "The same spot on an 1892 map",
-    label: "1892",
-  },
 ];
 
 /**
@@ -47,8 +47,25 @@ const FOREST: readonly Layer[] = [
  */
 export function Toy({ slug, mini }: { slug: string; mini?: boolean }) {
   switch (slug) {
+    case "truffle":
+      return <Split mini={mini} />;
+    case "popper":
+      return <Prove mini={mini} />;
+    case "prelude":
+      return <Chart mini={mini} />;
+    case "wish-you-were-here":
+      return <House mini={mini} />;
     case "lidcordion":
-      return <Lid mini={mini} />;
+      return mini ? (
+        <Reel
+          file="lidcordion.mp4"
+          w={400}
+          h={500}
+          alt="Hands pumping a MacBook's lid like an accordion"
+        />
+      ) : (
+        <Lid />
+      );
     case "db-cooper":
       return <Cooper mini={mini} />;
     case "lost-house":
@@ -56,17 +73,26 @@ export function Toy({ slug, mini }: { slug: string; mini?: boolean }) {
         <Layers layers={FOREST} ratio="1" mini={mini} start={mini ? 0 : 0.5} />
       );
     case "jewel-city":
-      return <City mini={mini} />;
+      return mini ? (
+        <Reel
+          file="jewel-city-orbit.mp4"
+          w={720}
+          h={450}
+          alt="Circling the rebuilt Tower of Jewels"
+        />
+      ) : (
+        <Spin />
+      );
     case "bara":
       return <Apart mini={mini} />;
     case "weaver":
       return <Web mini={mini} />;
     case "player-two":
-      return <Mirror mini={mini} />;
+      return <Replay mini={mini} />;
     case "prompt2pump":
-      return <Matches mini={mini} />;
+      return <Signature mini={mini} />;
     case "scrutineer":
-      return <Car mini={mini} />;
+      return <Loop mini={mini} />;
     case "foundry":
       return <Shops mini={mini} />;
     case "lumen":
@@ -78,11 +104,20 @@ export function Toy({ slug, mini }: { slug: string; mini?: boolean }) {
     case "twenty-squares":
       return <Tape mini={mini} />;
     case "in-gods-country":
-      return <Road mini={mini} />;
+      return <Opening mini={mini} />;
     case "good-company":
       return <Table mini={mini} />;
     case "etch":
-      return <Beams mini={mini} />;
+      return mini ? (
+        <Reel
+          file="etch-waveform.mp4"
+          w={640}
+          h={360}
+          alt="Rings of laser light rippling with a song"
+        />
+      ) : (
+        <Ring />
+      );
     case "celestial":
       return <Globe mini={mini} />;
     case "ordinary-days":

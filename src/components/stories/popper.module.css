@@ -1,0 +1,150 @@
+.claim {
+  margin: 0 0 1.3em;
+  font-size: 1.08em;
+}
+
+.claim small,
+.side small,
+.head span {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.72rem;
+  color: #767676;
+}
+
+.claim small {
+  display: block;
+  margin-bottom: 0.3em;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: 1fr 40px 1fr;
+  align-items: center;
+  max-width: 21em;
+  margin: 0 auto;
+}
+
+.pair > svg {
+  width: 40px;
+}
+
+.side {
+  display: grid;
+  justify-items: center;
+  gap: 0.2em;
+  padding: 0.5em 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  color: inherit;
+}
+
+button.side {
+  cursor: pointer;
+}
+
+button.side:hover b {
+  color: var(--blue);
+}
+
+.side b {
+  font-size: 0.86em;
+  font-weight: 400;
+}
+
+.side svg {
+  width: min(96px, 24vw);
+  overflow: visible;
+}
+
+.verdict {
+  min-height: 3.2em;
+  margin: 0.5em 0 1.2em;
+  text-align: center;
+  line-height: 1.45;
+}
+
+.verdict b {
+  display: block;
+  font-size: 1.2em;
+  font-weight: 600;
+}
+
+.verdict span {
+  font-size: 0.86em;
+  color: #5c5c5c;
+}
+
+.verdict[data-tone="proof"] b {
+  color: var(--blue);
+}
+
+.verdict[data-tone="false"] b {
+  color: #c8432b;
+}
+
+.grid {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.86em;
+}
+
+.grid li {
+  display: grid;
+  grid-template-columns: 4.6em 4.6em 1fr;
+  gap: 0.6em;
+  align-items: center;
+  min-height: 2.1em;
+  border-top: 1px solid #e4e4e4;
+  color: #8a8a8a;
+}
+
+.grid li[data-on] {
+  color: #141414;
+  border-color: #141414;
+}
+
+.grid li[data-on] + li {
+  border-color: #141414;
+}
+
+.checks {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.84em;
+  line-height: 1.35;
+}
+
+.checks th {
+  padding: 0 0.6em 0.5em 0;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.82em;
+  font-weight: 400;
+  text-align: left;
+  vertical-align: bottom;
+  color: #767676;
+}
+
+.checks td {
+  padding: 0.45em 0.6em 0.45em 0;
+  border-top: 1px solid #e4e4e4;
+  vertical-align: top;
+}
+
+.checks td[data-fail] {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.checks tr[data-tone="proof"] td:last-child {
+  color: var(--blue);
+}
+
+.checks tr[data-tone="false"] td:last-child {
+  color: #c8432b;
+}
+
+.checks tr[data-tone="none"] td:last-child {
+  color: #767676;
+}

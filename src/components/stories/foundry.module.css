@@ -1,0 +1,133 @@
+.shop {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+/* ---- the toy, beside the list ---- */
+
+.mini {
+  container-type: inline-size;
+  display: grid;
+  gap: 14px;
+  max-width: calc(var(--tall, 220px) * 1.15);
+  margin: 0 auto;
+}
+
+.row {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 5%;
+  align-items: center;
+}
+
+.row p {
+  margin: 0;
+  font-size: clamp(0.8rem, 5cqw, 1.3rem);
+  line-height: 1.2;
+  text-align: right;
+}
+
+.row p i {
+  display: inline-block;
+  width: 2px;
+  height: 1em;
+  margin: 0 -4px 0 2px;
+  background: #1f4fff;
+  vertical-align: -0.12em;
+}
+
+/* the thumbnail at the foot of a page only has room for the shops */
+@container (max-width: 180px) {
+  .row {
+    display: block;
+  }
+
+  .row p {
+    display: none;
+  }
+}
+
+/* ---- the toy, full size ---- */
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(10px, 2.4vw, 22px);
+  margin-top: 1.4em;
+}
+
+.pair figure {
+  margin: 0;
+}
+
+.pair figcaption {
+  display: flex;
+  align-items: center;
+  min-height: 2.4em;
+}
+
+.deal {
+  width: 100%;
+  margin-top: 0.8em;
+  border-collapse: collapse;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.68em;
+  line-height: 1.4;
+}
+
+.deal :is(th, td) {
+  padding: 0.45em 0.8em 0.45em 0;
+  border-top: 1px solid #e6e6e6;
+  font-weight: 400;
+  text-align: left;
+  vertical-align: top;
+}
+
+.deal th,
+.deal td:first-child {
+  color: #767676;
+}
+
+.deal td:nth-child(3) {
+  color: #1f4fff;
+}
+
+@media (max-width: 640px) {
+  .sum {
+    display: none;
+  }
+}
+
+/* ---- the eight real ones ---- */
+
+.shops {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.shops img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid #e6e6e6;
+}
+
+.shops span {
+  display: block;
+  margin-top: 0.4em;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.62em;
+  line-height: 1.35;
+  color: #767676;
+}
+
+@media (max-width: 640px) {
+  .shops {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

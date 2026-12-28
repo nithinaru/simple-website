@@ -1,0 +1,109 @@
+.word {
+  display: grid;
+  grid-template-columns: 2fr 3fr;
+  gap: 0 2em;
+}
+
+.word figcaption {
+  grid-column: 1 / -1;
+}
+
+.word ul,
+.log {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.86em;
+}
+
+.word li,
+.log li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.8em;
+  padding: 0.5em 0;
+  border-top: 1px solid #e6e6e6;
+  line-height: 1.35;
+}
+
+.word small,
+.log small {
+  flex: none;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.76em;
+  color: #767676;
+}
+
+.word li[data-bad] span {
+  color: #c8432b;
+  text-decoration: line-through;
+}
+
+.word li[data-bad] small,
+.log li[data-bad] :is(span, small) {
+  color: #c8432b;
+}
+
+.word li[data-new] :is(span, small) {
+  color: #1f4fff;
+}
+
+.pill {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 0.8em;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  font: inherit;
+  text-align: left;
+  cursor: pointer;
+}
+
+.pill span {
+  text-decoration: underline;
+  text-decoration-color: #1f4fff;
+  text-underline-offset: 0.2em;
+}
+
+.pill[aria-pressed="false"] span {
+  color: #a9a9a9;
+  text-decoration: line-through;
+}
+
+.word .pill small {
+  color: #1f4fff;
+}
+
+.says {
+  min-height: 3em;
+  margin-top: 0.8em;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.72em;
+}
+
+.chart {
+  display: block;
+  width: 100%;
+  height: auto;
+  font-size: 13px;
+}
+
+.log {
+  columns: 2;
+  column-gap: 2em;
+}
+
+.log li {
+  break-inside: avoid;
+}
+
+@media (max-width: 560px) {
+  .word {
+    grid-template-columns: 1fr;
+    gap: 1.4em 0;
+  }
+}

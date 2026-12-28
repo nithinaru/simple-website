@@ -1,0 +1,83 @@
+.dots {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.count {
+  margin-top: 0.8em;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 0.86em;
+}
+
+.count b {
+  color: #1f4fff;
+  font-weight: 400;
+}
+
+.flights {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1em;
+}
+
+.pit {
+  position: relative;
+  aspect-ratio: 1;
+  overflow: hidden;
+  background: #f4ead3;
+}
+
+.pit img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  transition: opacity 160ms;
+}
+
+.flights p {
+  margin-top: 0.5em;
+  font-size: 0.86em;
+  line-height: 1.4;
+}
+
+.flights b {
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-weight: 400;
+  color: #1f4fff;
+}
+
+.flights [data-bad] b {
+  color: #c8432b;
+}
+
+.out {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.86em;
+  line-height: 1.4;
+}
+
+.out td {
+  padding: 0.55em 1.2em 0.55em 0;
+  border-top: 1px solid #e6e6e6;
+  vertical-align: top;
+}
+
+.out td + td {
+  padding-right: 0;
+  color: #767676;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .pit img {
+    transition: none;
+  }
+}
+
+/* square pictures don't need the whole page */
+.square {
+  max-width: 21em;
+  margin: 1.8em auto;
+}
