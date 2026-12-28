@@ -87,6 +87,7 @@ const COPY: Token[][] = [
       mark: ["/images/logos/priceflag-mark.svg", "#141414", 0.62],
       preview: "priceflag",
       moving: true,
+      quiet: true,
     },
     ", and breaking AI agents at ",
     {
@@ -95,6 +96,7 @@ const COPY: Token[][] = [
       logo: "idler.ai",
       preview: "idler-widget-factory",
       moving: true,
+      quiet: true,
     },
     " (YC S25).",
   ],
