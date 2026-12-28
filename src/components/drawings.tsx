@@ -582,7 +582,7 @@ export function Arrows() {
   const [at, setAt] = useState(0);
   const arrow = (x: number, y: number, up: number, ink: string) => (
     <path
-      key={x}
+      key={`${x}-${y}`}
       d={
         up
           ? `M${x} ${y + 13}V${y - 13}M${x - 6} ${y - 6}L${x} ${y - 13}L${x + 6} ${y - 6}`

@@ -868,7 +868,7 @@ cd lidcordion
         like an old print.
       </p>
       <Pic
-        file="gods-country-title.webp"
+        file="gods-country-lettering.webp"
         alt="In God's Country, in cracked yellow lettering"
         w={1036}
         h={690}
