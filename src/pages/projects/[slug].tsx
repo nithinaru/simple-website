@@ -2,13 +2,14 @@ import type { GetStaticPaths, GetStaticProps } from "next";
 import NextLink from "next/link";
 import { useEffect, useRef } from "react";
 import { LOOK, TextureFilters } from "@/components/options";
+import { Post } from "@/components/post";
 import { STORIES } from "@/components/stories";
 import { Toy } from "@/components/toys";
 import { labelLinks } from "@/utils/label-links";
 import { SHOWN } from "@/utils/projects";
-import { SITE_TITLE } from "@/utils/site";
 
-/* one project: its toy, full size and working, then the story under it */
+/* one project: the post if there was one, its toy, full size and
+   working, then the story under it */
 export default function ProjectPage({ slug }: { slug: string }) {
   const ref = useRef<HTMLElement>(null);
   const index = SHOWN.findIndex((p) => p.slug === slug);
@@ -63,6 +64,7 @@ export default function ProjectPage({ slug }: { slug: string }) {
             {project.line} <span className="quiet">{project.date}</span>
           </p>
         </header>
+        {project.post ? <Post {...project.post} /> : null}
         <figure className="story-toy">
           <Toy slug={slug} />
           <figcaption>{project.hint}</figcaption>
@@ -120,7 +122,7 @@ export const getStaticProps: GetStaticProps = ({ params }) => {
     props: {
       slug: project.slug,
       meta: {
-        title: `${project.name} by ${SITE_TITLE}`,
+        title: `${project.name} by Nithin`,
         description: `${project.line}. ${project.date}.`,
       },
     },

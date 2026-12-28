@@ -1,12 +1,22 @@
-import { Arm } from "./arm";
+import { Apart } from "./apart";
 import { Beams } from "./beams";
+import { Call } from "./call";
+import { Car } from "./car";
 import { City } from "./city";
 import { Cooper } from "./cooper";
 import { Film } from "./film";
 import { Globe } from "./globe";
 import { type Layer, Layers } from "./layers";
 import { Lid } from "./lid";
+import { Matches } from "./matches";
+import { Mirror } from "./mirror";
+import { Page } from "./page";
+import { Rig } from "./rig";
+import { Road } from "./road";
+import { Shops } from "./shops";
 import { Table } from "./table";
+import { Tape } from "./tape";
+import { Web } from "./web";
 
 const FOREST: readonly Layer[] = [
   {
@@ -47,8 +57,28 @@ export function Toy({ slug, mini }: { slug: string; mini?: boolean }) {
       );
     case "jewel-city":
       return <City mini={mini} />;
-    case "understudy":
-      return <Arm mini={mini} />;
+    case "bara":
+      return <Apart mini={mini} />;
+    case "weaver":
+      return <Web mini={mini} />;
+    case "player-two":
+      return <Mirror mini={mini} />;
+    case "prompt2pump":
+      return <Matches mini={mini} />;
+    case "scrutineer":
+      return <Car mini={mini} />;
+    case "foundry":
+      return <Shops mini={mini} />;
+    case "lumen":
+      return <Page mini={mini} />;
+    case "healthflow":
+      return <Call mini={mini} />;
+    case "terran":
+      return <Rig mini={mini} />;
+    case "twenty-squares":
+      return <Tape mini={mini} />;
+    case "in-gods-country":
+      return <Road mini={mini} />;
     case "good-company":
       return <Table mini={mini} />;
     case "etch":

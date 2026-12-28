@@ -4,7 +4,7 @@
  * slug.
  */
 
-export type Group = "x" | "hackathon" | "art";
+export type Group = "x" | "hackathon" | "startup" | "art";
 
 export type Project = {
   slug: string;
@@ -19,21 +19,42 @@ export type Project = {
   size: string;
   live?: string;
   source?: string;
+  /** the post about it, shown first */
+  post?: { id: string; note?: string };
 };
 
-export const PROJECTS_TITLE = "Projects by Nithin Aruswamy";
+export const PROJECTS_TITLE = "Projects by Nithin";
 export const PROJECTS_DESCRIPTION =
   "Things Nithin Aruswamy posted on X, built at hackathons and made as art, each with a small toy to play with.";
 
 const REPO = "https://github.com/nithinaru";
 
-export const GROUPS: readonly { id: Group; title: string }[] = [
+export const GROUPS: readonly { id: Group; title: string; note?: string }[] = [
   { id: "x", title: "On X" },
-  { id: "hackathon", title: "Hackathons" },
+  { id: "hackathon", title: "Hackathons", note: "10+ wins" },
+  { id: "startup", title: "Startups" },
   { id: "art", title: "Art" },
 ];
 
 const ALL: readonly Project[] = [
+  {
+    slug: "twenty-squares",
+    name: "Twenty squares",
+    group: "art",
+    date: "11 × 14 in",
+    line: "Twenty small paintings on one canvas, and a lot of tape",
+    hint: "Pull the tape off. Drag a strip, or tap it.",
+    size: "20 squares",
+  },
+  {
+    slug: "in-gods-country",
+    name: "In God's Country",
+    group: "art",
+    date: "Dec 2026",
+    line: "My re-edit of a Ye film that never came out",
+    hint: "Drag the road. Every sign stands at the minute its title comes up.",
+    size: "2:39:03",
+  },
   {
     slug: "ordinary-days",
     name: "ordinary days",
@@ -43,6 +64,7 @@ const ALL: readonly Project[] = [
     hint: "Pull the strip. Halfway in, the film runs backwards too.",
     size: "42 seconds",
     source: `${REPO}/claude-launch`,
+    post: { id: "2136870153346277489" },
   },
   {
     slug: "db-cooper",
@@ -59,10 +81,14 @@ const ALL: readonly Project[] = [
     name: "lidcordion",
     group: "x",
     date: "Dec 2026",
-    line: "A MacBook you play like an accordion",
+    line: "A MacBook you play like an accordion, then flap like a bird",
     hint: "Pull the lid. It only sounds while it's moving. Keys F to ' change the note.",
     size: "8 keys, 1 lid",
     source: `${REPO}/lidcordion`,
+    post: {
+      id: "2137216466537837041",
+      note: "97K views in the first 13 hours.",
+    },
   },
   {
     slug: "lost-house",
@@ -118,15 +144,100 @@ const ALL: readonly Project[] = [
     source: `${REPO}/goodcompany`,
   },
   {
-    slug: "understudy",
-    name: "Understudy",
+    slug: "bara",
+    name: "Bara",
+    group: "hackathon",
+    date: "Oct 2026 · 1st and 2nd place",
+    line: "Describe a gadget and it designs one you can build",
+    hint: "Pull it apart.",
+    size: "135 boards to learn from",
+    live: "https://tangible.parts",
+    source: "https://github.com/PranavAchar01/bara",
+  },
+  {
+    slug: "weaver",
+    name: "Weaver",
+    group: "hackathon",
+    date: "Oct 2026",
+    line: "A spider that finds holes in your code and mends them",
+    hint: "Tear a thread and watch.",
+    size: "16 of 17 fixed",
+    source: "https://github.com/PranavAchar01/weaver",
+  },
+  {
+    slug: "player-two",
+    name: "Player Two",
     group: "hackathon",
     date: "Sep 2026 · 1st place",
-    line: "One sentence in, a trained robot arm out",
-    hint: "Carry the block to the bowl. If it counts, the arm copies you.",
-    size: "43 of 50",
-    live: "https://understudy-replay.vercel.app",
-    source: "https://github.com/PranavAchar01/understudy-replay",
+    line: "Videos of people in, lessons for robots out",
+    hint: "Grab a blue hand. The robot copies you.",
+    size: "0 humans in the loop",
+    live: "https://player-two-site.vercel.app",
+    source: "https://github.com/PranavAchar01/player-two",
+  },
+  {
+    slug: "prompt2pump",
+    name: "Prompt2Pump",
+    group: "hackathon",
+    date: "Sep 2026 · 1st place",
+    line: "Looking for molecules that act like exercise",
+    hint: "Every dot is a molecule. Change when you look.",
+    size: "539 matches",
+    live: "https://prompt2pump.vercel.app",
+    source:
+      "https://github.com/Stanford-Bioinformatics-Center/multiomics-hackathon-2026-track-5",
+  },
+  {
+    slug: "scrutineer",
+    name: "Scrutineer",
+    group: "hackathon",
+    date: "Sep 2026",
+    line: "An AI that works out which part of itself broke",
+    hint: "Swap one part at a time until the page works.",
+    size: "10 checks",
+    live: "https://scrutineer-demo.vercel.app/?demo",
+    source: "https://github.com/PranavAchar01/CoreWeave-Hacks-2026",
+  },
+  {
+    slug: "foundry",
+    name: "Foundry",
+    group: "hackathon",
+    date: "Aug 2026 · 1st, Superserve track",
+    line: "An agent that builds a shop for one person",
+    hint: "Type what you do. You always get the same shop.",
+    size: "$5 a month",
+    live: "https://foundry-biz-eight.vercel.app",
+    source: "https://github.com/PranavAchar01/foundry",
+  },
+  {
+    slug: "lumen",
+    name: "Lumen",
+    group: "hackathon",
+    date: "Jul 2026 · 5th place",
+    line: "Any web page, rebuilt so everyone can read it",
+    hint: "Pull to calm it down.",
+    size: "95.9% have problems",
+    source: "https://github.com/PranavAchar01/lumen",
+  },
+  {
+    slug: "healthflow",
+    name: "HealthFlow",
+    group: "hackathon",
+    date: "May 2026 · 1st, Best Use of Apify",
+    line: "A paramedic's call, turned into a hospital record",
+    hint: "Play the call. Watch what one word does.",
+    size: "9 agents",
+    live: "https://healthflow-911.vercel.app",
+    source: "https://github.com/PranavAchar01/HealthFlow-ApifyxScalekit",
+  },
+  {
+    slug: "terran",
+    name: "Terran",
+    group: "startup",
+    date: "2024 to 2026",
+    line: "A farm in a frame, for farmers with small farms",
+    hint: "Build it up, one stage at a time.",
+    size: "2nd of 3,951",
   },
 ];
 

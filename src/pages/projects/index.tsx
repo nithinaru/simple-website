@@ -87,7 +87,10 @@ export default function Projects() {
         >
           {GROUPS.map((g) => (
             <section key={g.id}>
-              <h2>{g.title}</h2>
+              <h2>
+                {g.title}
+                {g.note ? <span className="quiet"> {g.note}</span> : null}
+              </h2>
               <ul>
                 {SHOWN.filter((p) => p.group === g.id).map((p) => (
                   <li
