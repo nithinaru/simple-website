@@ -48,6 +48,8 @@ type Link = {
   moving?: boolean;
   /** what it's really called, for anyone who doesn't know: see Aka */
   aka?: string;
+  /** a link that waits to be found, so the main one stands out */
+  quiet?: boolean;
 };
 /** a phrase that opens the socials when hovered */
 type Net = { net: string };
@@ -97,16 +99,15 @@ const COPY: Token[][] = [
     " (YC S25).",
   ],
   [
-    "I post creative ",
+    "I make creative ",
     { text: "projects", href: "/projects" },
-    " on ",
-    { text: "X", wordless: true, mark: ["/images/x.svg", "#141414", 0.86] },
     ", have traveled to ",
     {
       text: "50+ countries",
       href: "https://travel.nithinaruswamy.com/",
       preview: "travel",
       moving: true,
+      quiet: true,
     },
     " & run ",
     {
@@ -115,6 +116,7 @@ const COPY: Token[][] = [
       icon: "fountain",
       preview: "private-garden",
       moving: true,
+      quiet: true,
     },
     ".",
   ],
@@ -390,7 +392,7 @@ export default function Home() {
           </span>
         ) : null}
         <span
-          className={l.href ? "lnk-t" : undefined}
+          className={l.href ? `lnk-t${l.quiet ? " soft" : ""}` : undefined}
           style={{ "--pen": underline(seed) } as React.CSSProperties}
         >
           <span className={l.wordless ? "tx sr-only" : "tx"}>{l.text}</span>
@@ -398,7 +400,15 @@ export default function Home() {
       </>
     );
     if (l.aka)
-      return <Aka key={key} word={l.text} means={l.aka} mark={inner} />;
+      return (
+        <Aka
+          key={key}
+          word={l.text}
+          means={l.aka}
+          mark={inner}
+          logo="/images/uc-berkeley.svg"
+        />
+      );
     if (!l.href) {
       return (
         <span key={key} className="lnk fade">

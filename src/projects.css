@@ -47,35 +47,10 @@
   grid-column: 1;
 }
 
-.v2 .shelf-intro {
-  margin: 0.7em 0 1.5em;
-  font-size: 1.32em;
-  font-weight: 400;
-  line-height: 1.5;
-  letter-spacing: 0;
-}
-
-.v2 .pick {
-  font: inherit;
-  color: inherit;
-  cursor: pointer;
-  padding: 0.02em 0.1em;
-  margin: 0 -0.1em;
-  background:
-    linear-gradient(var(--blue), var(--blue)) 0 100% / 100% 1px no-repeat;
-  transition:
-    background-size 260ms cubic-bezier(0.3, 0, 0.1, 1),
-    color 160ms;
-}
-
-/* chosen, it's text you've selected */
-.v2 .pick[aria-pressed="true"] {
-  color: #fff;
-  background-size: 100% 100%;
-}
-
-.v2 .pick:hover:not([aria-pressed="true"]) {
-  color: var(--blue);
+.v2 .shelf h1 {
+  margin: 0.35em 0 0.5em;
+  font-size: 1.9em;
+  line-height: 1.2;
 }
 
 .v2 .shelf-toy {
@@ -103,22 +78,43 @@
 
 .rows {
   position: relative;
+}
+
+.rows ul {
   list-style: none;
   margin: 0;
   padding: 0;
 }
 
+.rows section + section {
+  margin-top: 1.7em;
+}
+
+.rows h2 {
+  margin: 0 0 0.3em;
+  padding-bottom: 0.25em;
+  border-bottom: 1px solid #e6e6e6;
+  font-size: 1em;
+  font-weight: 400;
+  color: var(--blue);
+}
+
 .rows li {
+  position: relative;
+  padding: 0.36em 0;
   transition: opacity 180ms;
 }
 
-.rows a,
-.rows .row-blank {
-  display: block;
-  padding: 0.38em 0;
+/* with a mouse only the title counts. a finger gets the whole row */
+@media (pointer: coarse) {
+  .rows .row-name::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+  }
 }
 
-.rows[data-pointing] li:not([data-on], .shelf-box) {
+.rows[data-pointing] li:not([data-on]) {
   opacity: 0.42;
 }
 
@@ -165,20 +161,6 @@
   opacity: 1;
   transform: none;
   color: var(--blue);
-}
-
-.v2 .row-blank .row-name {
-  display: block;
-  width: fit-content;
-  padding: 0 5px;
-  margin-left: -5px;
-  border: 1px dashed #b5b5b5;
-  color: #767676;
-  line-height: 1.4;
-}
-
-.v2 .row-blank .row-line {
-  margin-top: 0.25em;
 }
 
 /* the box off my name, going from one to the next */
@@ -602,10 +584,6 @@
   }
 }
 
-::view-transition-group(*) {
-  animation-duration: 320ms;
-}
-
 @media (prefers-reduced-motion: reduce) {
   .toy-jewel,
   .shelf-toy > div {
@@ -613,8 +591,7 @@
   }
 
   .v2 .rows .shelf-box,
-  .row-date > span,
-  .v2 .pick {
+  .row-date > span {
     transition: none;
   }
 }

@@ -465,6 +465,22 @@ html {
 }
 
 /* or a pencil stroke, each one drawn differently (see sketch.tsx) */
+/* a link that waits to be found: a grey line, until you're on it */
+.v2[data-marks="guide"] .lnk-t.soft {
+  background:
+    linear-gradient(var(--line), var(--line)) 0 calc(100% - 3px) / 100% 1px
+    no-repeat;
+  --line: #cfcfcf;
+}
+
+.v2[data-marks="guide"] .lnk:is(:hover, :focus-visible) .lnk-t.soft {
+  --line: var(--blue);
+}
+
+.v2[data-marks="guide"] .lnk-t.soft::after {
+  display: none;
+}
+
 .v2[data-marks="sketch"] .lnk-t {
   padding-bottom: 0.1em;
   background: var(--pen) 0 100% / 100% 0.34em no-repeat;
@@ -1156,7 +1172,7 @@ html {
 }
 
 /* ------------------------------------------------------------------ */
-/* a mark struck out, and what it means written in (see aka.tsx)       */
+/* a mark struck out, and the name it stands for    (see aka.tsx)       */
 /* ------------------------------------------------------------------ */
 
 .v2 .aka {
@@ -1166,7 +1182,7 @@ html {
   font: inherit;
   color: inherit;
   white-space: nowrap;
-  cursor: help;
+  cursor: default;
   outline: none;
 }
 
@@ -1188,7 +1204,7 @@ html {
 }
 
 .v2 .aka-mark svg path {
-  stroke-width: 1.6px;
+  stroke-width: 2px;
   vector-effect: non-scaling-stroke;
   stroke-dasharray: 260;
   stroke-dashoffset: 260;
@@ -1203,8 +1219,10 @@ html {
    the paragraph never moves */
 .v2 .aka-means {
   position: absolute;
-  left: calc(100% + 0.1em);
+  left: calc(100% + 0.05em);
   top: 0;
+  display: flex;
+  align-items: baseline;
   clip-path: inset(-0.2em 100% -0.3em 0);
   pointer-events: none;
   transition: clip-path 420ms cubic-bezier(0.3, 0, 0.1, 1);
@@ -1213,9 +1231,18 @@ html {
 .v2 .aka[data-above] .aka-means {
   left: auto;
   right: 0;
-  top: -1.2em;
-  padding: 0 0.2em;
-  background: #fff;
+  top: -1.35em;
+}
+
+/* gold on berkeley blue, one of the pairings the university allows */
+.v2 .aka-means img {
+  height: 1.3em;
+  width: auto;
+  max-width: none;
+  padding: 0.24em 0.36em 0.14em;
+  background: #002676;
+  /* sits the letters on the line with everything else */
+  margin-bottom: -0.33em;
 }
 
 .v2 .aka-stop {

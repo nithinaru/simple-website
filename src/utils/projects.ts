@@ -1,6 +1,7 @@
 /*
- * everything on /projects, newest first. each one needs a toy (see
- * components/toys) and a story (see components/stories.tsx) with its slug.
+ * everything on /projects, newest first under each headline. each one needs a
+ * toy (see components/toys) and a story (see components/stories.tsx) with its
+ * slug.
  */
 
 export type Group = "x" | "hackathon" | "art";
@@ -26,7 +27,13 @@ export const PROJECTS_DESCRIPTION =
 
 const REPO = "https://github.com/nithinaru";
 
-export const SHOWN: readonly Project[] = [
+export const GROUPS: readonly { id: Group; title: string }[] = [
+  { id: "x", title: "On X" },
+  { id: "hackathon", title: "Hackathons" },
+  { id: "art", title: "Art" },
+];
+
+const ALL: readonly Project[] = [
   {
     slug: "ordinary-days",
     name: "ordinary days",
@@ -122,3 +129,8 @@ export const SHOWN: readonly Project[] = [
     source: "https://github.com/PranavAchar01/understudy-replay",
   },
 ];
+
+/** in the order the page has them, so "next" goes down the list */
+export const SHOWN: readonly Project[] = GROUPS.flatMap((g) =>
+  ALL.filter((p) => p.group === g.id),
+);
