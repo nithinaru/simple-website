@@ -102,7 +102,12 @@ const COPY: Token[][] = [
   ],
   [
     "I tinker on ",
-    { text: "projects", href: "/projects" },
+    {
+      text: "projects",
+      href: "/projects",
+      preview: "projects",
+      moving: true,
+    },
     ", have traveled to ",
     {
       text: "50+ countries",
@@ -418,9 +423,25 @@ export default function Home() {
         </span>
       );
     }
+    const card = src
+      ? {
+          onPointerEnter: (e: React.PointerEvent<HTMLAnchorElement>) => {
+            if (e.pointerType !== "mouse") return;
+            follow(e);
+            setHover({
+              src,
+              video,
+              rect: e.currentTarget.getBoundingClientRect(),
+              open: true,
+            });
+          },
+          onPointerMove: follow,
+          onPointerLeave: () => setHover((h) => h && { ...h, open: false }),
+        }
+      : {};
     if (l.href.startsWith("/")) {
       return (
-        <NextLink key={key} className="lnk fade" href={l.href}>
+        <NextLink key={key} className="lnk fade" href={l.href} {...card}>
           {inner}
         </NextLink>
       );
@@ -432,24 +453,7 @@ export default function Home() {
         href={l.href}
         target="_blank"
         rel="noopener noreferrer"
-        onPointerEnter={
-          src
-            ? (e) => {
-                if (e.pointerType !== "mouse") return;
-                follow(e);
-                setHover({
-                  src,
-                  video,
-                  rect: e.currentTarget.getBoundingClientRect(),
-                  open: true,
-                });
-              }
-            : undefined
-        }
-        onPointerMove={src ? follow : undefined}
-        onPointerLeave={
-          src ? () => setHover((h) => h && { ...h, open: false }) : undefined
-        }
+        {...card}
       >
         {inner}
       </a>

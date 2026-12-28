@@ -35,7 +35,7 @@ export const GROUPS: readonly { id: Group; title: string; note?: string }[] = [
   { id: "art", title: "Art" },
   { id: "research", title: "Research" },
   { id: "x", title: "On X" },
-  { id: "hackathon", title: "Hackathons", note: "10+ wins" },
+  { id: "hackathon", title: "Hackathons", note: "13 wins" },
 ];
 
 const ALL: readonly Project[] = [
