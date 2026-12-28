@@ -387,7 +387,7 @@ export function Split({ mini }: { mini?: boolean }) {
               at least 20% in EEE
             </button>
           </div>
-          <div className="toy-row" style={{ minHeight: "3.4em" }}>
+          <div className="toy-row split-say">
             <output data-ok={answer ? undefined : false}>
               {answer
                 ? `calmest split that fits. it swings about ${(Math.sqrt(answer.risk) * 100).toFixed(1)}% a year.`

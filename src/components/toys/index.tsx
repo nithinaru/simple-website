@@ -23,7 +23,7 @@ import { Table } from "./table";
 import { Tape } from "./tape";
 import { Web } from "./web";
 
-const FOREST: readonly Layer[] = [
+const FOREST: readonly [Layer, Layer, Layer] = [
   {
     src: "/images/projects/lidar-1.webp",
     alt: "The forest from the air: nothing but trees",

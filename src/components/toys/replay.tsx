@@ -132,7 +132,7 @@ function arm(side: 1 | -1, q: number[]): [V, V, V] {
 }
 // seen from the front: screen right is the robot's left, screen up is up
 const S = 300;
-const robot = (v: V) => ({ x: 490 - v[1] * S, y: 258 - v[2] * S });
+const robot = (v: V) => ({ x: 460 - v[1] * S, y: 258 - v[2] * S });
 const SH = robot([0, 0, 0.248]).y; // where the shoulders land
 const HIP = robot([0, 0, 0]).y;
 
@@ -225,13 +225,13 @@ export function Replay({ mini }: { mini?: boolean }) {
           strokeWidth="3.5"
           strokeLinejoin="round"
         >
-          <rect x="469" y={SH - 56} width="42" height="38" rx="12" />
+          <rect x="439" y={SH - 56} width="42" height="38" rx="12" />
           <path
-            d={`M472 ${SH - 14}h36l6 ${HIP - SH + 14}h-48z`}
+            d={`M442 ${SH - 14}h36l6 ${HIP - SH + 14}h-48z`}
             strokeLinejoin="round"
           />
-          <rect x="476" y={HIP} width="12" height="62" rx="4" />
-          <rect x="492" y={HIP} width="12" height="62" rx="4" />
+          <rect x="446" y={HIP} width="12" height="62" rx="4" />
+          <rect x="462" y={HIP} width="12" height="62" rx="4" />
           {limb(left[0], left[1])}
           {limb(left[1], left[2])}
           {limb(right[0], right[1])}
@@ -256,7 +256,7 @@ export function Replay({ mini }: { mini?: boolean }) {
             <text x="150" y="346">
               the video
             </text>
-            <text x="490" y="346">
+            <text x="460" y="346">
               the robot
             </text>
           </g>
@@ -294,7 +294,9 @@ export function Replay({ mini }: { mini?: boolean }) {
                 setAt(Number(e.target.value));
               }}
             />
-            <span className="toy-when">{(at / 25).toFixed(2)} s</span>
+            <span style={{ minWidth: "4em", textAlign: "right" }}>
+              {(at / 25).toFixed(2)} s
+            </span>
           </label>
         </>
       )}

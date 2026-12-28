@@ -89,6 +89,8 @@ const clockOf = (s: number) =>
 export function Opening({ mini }: { mini?: boolean }) {
   const ref = useRef<HTMLDivElement>(null);
   const [on, setOn] = useState(mini ? SMALL[0] : STILLS.length - 1);
+  // where the drag really is, between two stills
+  const [drag, setDrag] = useState<number | null>(null);
   const clock = useRef(0);
 
   useFrame(ref, (dt) => {
@@ -146,6 +148,9 @@ export function Opening({ mini }: { mini?: boolean }) {
             stroke={now.ink}
             strokeWidth="4"
           />
+          {drag === null ? null : (
+            <circle cx={px(drag)} cy="24" r="4" fill={now.ink} />
+          )}
           <text x="4" y="42" className="tick-label">
             0:00:00
           </text>
@@ -157,7 +162,10 @@ export function Opening({ mini }: { mini?: boolean }) {
           type="range"
           min={0}
           max={END}
-          value={now.at}
+          value={drag ?? now.at}
+          onPointerUp={() => setDrag(null)}
+          onPointerCancel={() => setDrag(null)}
+          onBlur={() => setDrag(null)}
           aria-label="Go through the film"
           aria-valuetext={`${clockOf(now.at)}, ${now.name}`}
           onKeyDown={(e) => {
@@ -168,10 +176,12 @@ export function Opening({ mini }: { mini?: boolean }) {
                 : 0;
             if (!step) return;
             e.preventDefault();
+            setDrag(null);
             setOn(Math.max(0, Math.min(STILLS.length - 1, on + step)));
           }}
           onChange={(e) => {
             const want = Number(e.target.value);
+            setDrag(want);
             let best = 0;
             STILLS.forEach((s, i) => {
               if (Math.abs(s.at - want) < Math.abs(STILLS[best].at - want))

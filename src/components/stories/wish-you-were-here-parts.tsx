@@ -108,11 +108,11 @@ export function Stops() {
       </label>
       <figcaption>
         <span aria-live="polite">
-          {SHOTS.length} photos, {stops.length} stops
-          {gap === 90 ? ", with the 90 minutes the app uses" : ""}.
+          {SHOTS.length} photos, {stops.length} stops.
         </span>{" "}
-        The evening is made up. The rule is the real one. However long you make
-        the gap, moving more than a kilometre always starts a new stop.
+        The app uses 90 minutes. The evening is made up. The rule is the real
+        one. However long you make the gap, moving more than a kilometre always
+        starts a new stop.
       </figcaption>
     </figure>
   );

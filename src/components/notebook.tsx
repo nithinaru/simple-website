@@ -64,6 +64,8 @@ export function Commits({
 }) {
   const all = commits[slug] as Commit[];
   const [at, setAt] = useState(all.length - 1);
+  // where the drag really is, since the tick can only sit on a commit
+  const [drag, setDrag] = useState<number | null>(null);
   // a long pause gets a gap, so you can see where people slept
   const xs: number[] = [];
   let x = 0;
@@ -107,12 +109,18 @@ export function Commits({
               />
             </g>
           ))}
+          {drag === null ? null : (
+            <circle cx={4 + drag * 0.592} cy="76" r="4" fill={BLUE} />
+          )}
         </svg>
         <input
           type="range"
           min="0"
           max="1000"
-          value={Math.round((xs[at] / span) * 1000)}
+          value={drag ?? Math.round((xs[at] / span) * 1000)}
+          onPointerUp={() => setDrag(null)}
+          onPointerCancel={() => setDrag(null)}
+          onBlur={() => setDrag(null)}
           aria-label="Go through the commits"
           aria-valuetext={`${when}: ${message}`}
           onKeyDown={(e) => {
@@ -124,10 +132,13 @@ export function Commits({
                   : 0;
             if (!step) return;
             e.preventDefault();
+            setDrag(null);
             setAt(Math.max(0, Math.min(all.length - 1, at + step)));
           }}
           onChange={(e) => {
-            const want = (Number(e.target.value) / 1000) * span;
+            const to = Number(e.target.value);
+            setDrag(to);
+            const want = (to / 1000) * span;
             let best = 0;
             for (let i = 1; i < xs.length; i++)
               if (Math.abs(xs[i] - want) < Math.abs(xs[best] - want)) best = i;

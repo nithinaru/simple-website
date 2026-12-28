@@ -6,7 +6,16 @@ const X = "https://platform.twitter.com";
  * a post from x, with its live likes. it's just x's own frame, without the
  * script they'd like you to add; the frame says how tall it wants to be.
  */
-export function Post({ id, note }: { id: string; note?: string }) {
+export function Post({
+  id,
+  note,
+  tall: guess,
+}: {
+  id: string;
+  note?: string;
+  /** about how tall it ends up, on a phone and on a computer */
+  tall: readonly [number, number];
+}) {
   const ref = useRef<HTMLIFrameElement>(null);
   const [tall, setTall] = useState(0);
   useEffect(() => {
@@ -26,7 +35,13 @@ export function Post({ id, note }: { id: string; note?: string }) {
         title="The post on X"
         src={`${X}/embed/Tweet.html?id=${id}&dnt=true&theme=light&conversation=none`}
         allowFullScreen
-        style={{ height: tall || 560 }}
+        style={
+          {
+            height: tall || undefined,
+            "--phone": `${guess[0]}px`,
+            "--desk": `${guess[1]}px`,
+          } as React.CSSProperties
+        }
       />
       <figcaption>
         {note ? `${note} ` : null}

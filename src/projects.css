@@ -514,6 +514,26 @@
   touch-action: pan-y;
 }
 
+/* an invisible slider still has a handle, and it pushes the value off the
+   cursor near the ends. so the handle is as thin as it gets */
+.v2 :is(.toy-stack, .commits-strip, [class*="reel"]) input {
+  appearance: none;
+}
+
+.v2
+  :is(.toy-stack, .commits-strip, [class*="reel"])
+  input::-webkit-slider-thumb {
+  appearance: none;
+  width: 1px;
+  height: 100%;
+}
+
+.v2 :is(.toy-stack, .commits-strip, [class*="reel"]) input::-moz-range-thumb {
+  width: 1px;
+  height: 100%;
+  border: 0;
+}
+
 .toy-stack:has(input:focus-visible) {
   outline: 1.5px solid var(--blue);
   outline-offset: 4px;
@@ -608,10 +628,18 @@
   margin: 1.8em auto 0;
 }
 
+/* it holds its place until the post loads, so nothing jumps */
 .post iframe {
   display: block;
   width: 100%;
+  height: var(--desk);
   border: 0;
+}
+
+@media (max-width: 600px) {
+  .post iframe {
+    height: var(--phone);
+  }
 }
 
 .drawn > svg {
@@ -718,20 +746,6 @@
 /* ---- the newer toys ---- */
 
 .tape-strip {
-  cursor: grab;
-  touch-action: none;
-}
-
-.toy-road {
-  cursor: grab;
-  touch-action: pan-y;
-}
-
-.toy-mirror {
-  touch-action: pan-y;
-}
-
-.story-toy .toy-mirror {
   cursor: grab;
   touch-action: none;
 }
@@ -1085,6 +1099,21 @@
   min-height: 3em;
   color: #141414;
   quotes: none;
+}
+
+/* room for the longest one, so the page doesn't hop as you drag */
+.split-say {
+  min-height: 4em;
+}
+
+@media (max-width: 600px) {
+  .split-say {
+    min-height: 5.6em;
+  }
+
+  .commits-now q {
+    min-height: 4.5em;
+  }
 }
 
 .commits-now span {

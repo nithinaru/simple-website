@@ -112,9 +112,18 @@ export function Globe({ mini }: { mini?: boolean }) {
         const g = turn.current;
         if (!g.held) return;
         const dx = e.clientX - g.x;
-        g.lon -= dx * 0.4;
-        g.lat = Math.max(-50, Math.min(75, g.lat + (e.clientY - g.y) * 0.3));
-        g.speed = dx * 22;
+        // so the bit of earth you grabbed stays under the cursor
+        const per =
+          1 /
+          (RAD *
+            0.43 *
+            Math.min(
+              e.currentTarget.clientWidth,
+              e.currentTarget.clientHeight,
+            ));
+        g.lon -= (dx * per) / Math.max(0.35, Math.cos(g.lat * RAD));
+        g.lat = Math.max(-50, Math.min(75, g.lat + (e.clientY - g.y) * per));
+        g.speed = dx * per * 55;
         g.x = e.clientX;
         g.y = e.clientY;
         if (still()) draw(0, 0);

@@ -44,6 +44,35 @@ export function useFrame(
   }, [ref, yours]);
 }
 
+/**
+ * dragging a drawing shouldn't drag the page. a mouse would start selecting
+ * the text underneath, and a finger would scroll, since touch-action does
+ * nothing on a shape inside an svg.
+ */
+export function useGrip(ref: RefObject<HTMLElement | null>) {
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const mouse = (e: MouseEvent) => {
+      const on = e.target as Element;
+      if (e.button || on.closest("a, button, label, input")) return;
+      if (!on.closest("svg, canvas, .toy-grab")) return;
+      e.preventDefault();
+    };
+    const touch = (e: TouchEvent) => {
+      const grab = (e.target as Element).closest(".toy-grab, .tape-strip");
+      if (grab && getComputedStyle(grab).touchAction === "none")
+        e.preventDefault();
+    };
+    el.addEventListener("mousedown", mouse);
+    el.addEventListener("touchstart", touch, { passive: false });
+    return () => {
+      el.removeEventListener("mousedown", mouse);
+      el.removeEventListener("touchstart", touch);
+    };
+  }, [ref]);
+}
+
 /** where a pointer is, in the units of the svg's own viewBox */
 export const inSvg = (svg: SVGSVGElement, e: React.PointerEvent) => {
   const m = svg.getScreenCTM();

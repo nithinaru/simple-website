@@ -22,7 +22,7 @@ export type Project = {
   liveText?: string;
   source?: string;
   /** the post about it, shown first */
-  post?: { id: string; note?: string };
+  post?: { id: string; note?: string; tall: readonly [number, number] };
 };
 
 export const PROJECTS_TITLE = "Projects by Nithin";
@@ -66,7 +66,7 @@ const ALL: readonly Project[] = [
     hint: "Pull the strip. Halfway in, the film runs backwards too.",
     size: "1,063 frames",
     source: `${REPO}/claude-launch`,
-    post: { id: "2136870153346277489" },
+    post: { id: "2136870153346277489", tall: [658, 917] },
   },
   {
     slug: "db-cooper",
@@ -90,6 +90,7 @@ const ALL: readonly Project[] = [
     post: {
       id: "2137216466537837041",
       note: "97K views in the first 13 hours.",
+      tall: [568, 801],
     },
   },
   {

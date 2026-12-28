@@ -5,6 +5,7 @@ import { LOOK, TextureFilters } from "@/components/options";
 import { Post } from "@/components/post";
 import { STORIES } from "@/components/stories";
 import { Toy } from "@/components/toys";
+import { useGrip } from "@/components/toys/use-frame";
 import { labelLinks } from "@/utils/label-links";
 import { SHOWN } from "@/utils/projects";
 
@@ -12,6 +13,8 @@ import { SHOWN } from "@/utils/projects";
    working, then the story under it */
 export default function ProjectPage({ slug }: { slug: string }) {
   const ref = useRef<HTMLElement>(null);
+  const pageRef = useRef<HTMLDivElement>(null);
+  useGrip(pageRef);
   const index = SHOWN.findIndex((p) => p.slug === slug);
   const project = SHOWN[index];
   const Story = STORIES[slug];
@@ -34,6 +37,7 @@ export default function ProjectPage({ slug }: { slug: string }) {
 
   return (
     <div
+      ref={pageRef}
       className="v2 scrolls"
       data-stage="settled"
       data-marks="guide"
