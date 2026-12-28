@@ -97,9 +97,11 @@ const COPY: Token[][] = [
     " (YC S25).",
   ],
   [
-    "I post ",
-    { text: "creative projects", href: "/projects" },
-    " on X, have traveled to ",
+    "I post creative ",
+    { text: "projects", href: "/projects" },
+    " on ",
+    { text: "X", wordless: true, mark: ["/images/x.svg", "#141414", 0.86] },
+    ", have traveled to ",
     {
       text: "50+ countries",
       href: "https://travel.nithinaruswamy.com/",
@@ -108,7 +110,7 @@ const COPY: Token[][] = [
     },
     " & run ",
     {
-      text: "a design studio",
+      text: "Private Garden",
       href: "https://studio.nithinaruswamy.com",
       icon: "fountain",
       preview: "private-garden",
