@@ -296,6 +296,17 @@ const ALL: readonly Project[] = [
     source: "https://github.com/nithinaru/Truffle",
   },
   {
+    slug: "therapeuo",
+    name: "Therapeuo",
+    group: "research",
+    date: "May 2026",
+    line: "A shoe insole that tells you when you overdo it",
+    hint: "Grab a layer and pull. Tap one to see what it does.",
+    size: "Under 3 mm",
+    live: "https://therapeuo.xyz",
+    source: "https://github.com/omjoshi0925/Therapeuo-1",
+  },
+  {
     slug: "terran",
     name: "Terran",
     group: "research",

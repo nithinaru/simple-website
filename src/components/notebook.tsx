@@ -80,6 +80,15 @@ export function Commits({
   // rounded, or the server and the browser disagree about the last digit
   const tall = (n: number) =>
     Math.round(5 + (Math.log1p(n) / (most || 1)) ** 2 * 62);
+  // the long pauses get named, unless two names would land on each other
+  const named = new Set<number>();
+  let last = -100;
+  all.forEach(([gap], i) => {
+    const mid = i ? (px(i) + px(i - 1)) / 2 : 0;
+    if (!i || gap <= 240 || mid - last < 68) return;
+    named.add(i);
+    last = mid;
+  });
   const [, when, message, lines] = all[at];
   return (
     <figure className="commits">
@@ -89,7 +98,7 @@ export function Commits({
           {all.map(([gap, , , n], i) => (
             // biome-ignore lint/suspicious/noArrayIndexKey: history doesn't move
             <g key={i}>
-              {gap > 240 ? (
+              {named.has(i) ? (
                 <text
                   x={(px(i) + px(i - 1)) / 2}
                   y="90"

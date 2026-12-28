@@ -273,7 +273,7 @@ export function Loop({ mini }: { mini?: boolean }) {
                     ? "Both passed. that's luck, so no credit"
                     : `Still broken. not ${PARTS[on].name}`
                 : phase === "fail"
-                  ? "A page came out broken. swap one part."
+                  ? "A page came out broken. Swap one part."
                   : phase === "rewrite"
                     ? `Rewriting ${PARTS[weak].name}`
                     : "same loop, slightly better agent"}

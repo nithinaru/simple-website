@@ -1,0 +1,155 @@
+.stack {
+  position: relative;
+  container-type: inline-size;
+  aspect-ratio: 100 / 80;
+  margin-top: -1em;
+  overflow: hidden;
+}
+
+.stack[data-mini] {
+  margin: 0;
+}
+
+.stack img {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 92%;
+  height: auto;
+  max-width: none;
+  user-select: none;
+  -webkit-user-drag: none;
+  -webkit-touch-callout: none;
+  transition: opacity 180ms;
+}
+
+.stack img[data-dim] {
+  opacity: 0.34;
+}
+
+.say {
+  min-height: 6em;
+}
+
+.say b {
+  font-weight: 600;
+}
+
+@media (min-width: 640px) {
+  .say {
+    min-height: 4.4em;
+  }
+}
+
+/* ---- guess fifty ---- */
+
+.modes {
+  margin-top: 0;
+}
+
+.pad {
+  display: block;
+  width: 100%;
+  margin-top: 1em;
+  padding: 1.1em 1em 1em;
+  border: 1px solid #141414;
+  background: #fff;
+  font: inherit;
+  color: inherit;
+  text-align: center;
+  cursor: pointer;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-touch-callout: none;
+}
+
+.pad:hover {
+  border-color: var(--blue);
+}
+
+.pad[data-over] {
+  border-color: #c8432b;
+}
+
+.pad img {
+  display: block;
+  width: 100%;
+  max-width: 420px;
+  height: auto;
+  margin: 0.4em auto 0.6em;
+  pointer-events: none;
+}
+
+.pad b {
+  display: block;
+  font-family: var(--font-mono), ui-monospace, monospace;
+  font-size: 2.1em;
+  font-weight: 400;
+  line-height: 1.2;
+}
+
+.pad[data-over] b {
+  color: #c8432b;
+}
+
+.pad span {
+  font-size: 0.9em;
+}
+
+.verdict {
+  min-height: 3.6em;
+}
+
+.key {
+  display: inline-block;
+  width: 0.62em;
+  height: 0.62em;
+  margin-right: 0.35em;
+  border: 1.5px solid #141414;
+  border-radius: 50%;
+}
+
+.key[data-with] {
+  border-color: var(--blue);
+  background: var(--blue);
+}
+
+/* ---- the film ---- */
+
+.film {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  padding: 0;
+  border: 0;
+  background: #141414;
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.film > :is(img, iframe) {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+  object-fit: cover;
+}
+
+.film span {
+  position: absolute;
+  left: 1em;
+  bottom: 1em;
+  padding: 0.3em 0.8em;
+  background: #fff;
+  font: inherit;
+  font-size: 0.9em;
+  color: #141414;
+}
+
+button.film:hover span {
+  background: var(--blue);
+  color: #fff;
+}

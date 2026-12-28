@@ -23,6 +23,7 @@ import { Spin } from "./spin";
 import { Split } from "./split";
 import { Table } from "./table";
 import { Tape } from "./tape";
+import { Therapeuo } from "./therapeuo";
 import { Web } from "./web";
 
 const FOREST: readonly [Layer, Layer, Layer] = [
@@ -55,6 +56,8 @@ export function Toy({ slug, mini }: { slug: string; mini?: boolean }) {
       return <Prove mini={mini} />;
     case "animation-archive":
       return <Ark mini={mini} />;
+    case "therapeuo":
+      return <Therapeuo mini={mini} />;
     case "model-picker":
       return <Picker mini={mini} />;
     case "prelude":

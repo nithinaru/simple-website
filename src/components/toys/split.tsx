@@ -173,9 +173,9 @@ const VEINS = Array.from({ length: 11 }, (_, i) => {
 // what the little one does on its own
 const SHOW: { rules: Rules; say: string }[] = [
   { rules: { cap: 1 }, say: "keep it calm" },
-  { rules: { cap: 0.3 }, say: "nothing over 30%" },
+  { rules: { cap: 0.3 }, say: "Nothing over 30%" },
   { rules: { cap: 0.4, three: true }, say: "only three names" },
-  { rules: { cap: 0.25, three: true }, say: "and nothing over 25%" },
+  { rules: { cap: 0.25, three: true }, say: "And nothing over 25%" },
 ];
 
 export function Split({ mini }: { mini?: boolean }) {
@@ -338,7 +338,7 @@ export function Split({ mini }: { mini?: boolean }) {
           >
             {pct(1 - full)}
             <tspan x={spot(middle, 0.68).split(" ")[0]} dy="15">
-              {full < 0.8 ? "left over" : "left"}
+              {full < 0.8 ? "Left over" : "Left"}
             </tspan>
           </text>
         ) : null}
@@ -349,7 +349,7 @@ export function Split({ mini }: { mini?: boolean }) {
             <span style={{ minWidth: "11.5em" }}>
               {mine.cap >= 1
                 ? "no limit on any"
-                : `nothing over ${pct(mine.cap)}`}
+                : `Nothing over ${pct(mine.cap)}`}
             </span>
             <input
               type="range"
@@ -384,7 +384,7 @@ export function Split({ mini }: { mini?: boolean }) {
               aria-pressed={!!mine.floor}
               onClick={() => flip("floor")}
             >
-              at least 20% in EEE
+              At least 20% in EEE
             </button>
           </div>
           <div className="toy-row split-say">

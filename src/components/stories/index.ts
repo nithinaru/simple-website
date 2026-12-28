@@ -20,6 +20,7 @@ import Prelude from "./prelude";
 import Prompt2pump from "./prompt2pump";
 import Scrutineer from "./scrutineer";
 import Terran from "./terran";
+import Therapeuo from "./therapeuo";
 import Truffle from "./truffle";
 import TwentySquares from "./twenty-squares";
 import Weaver from "./weaver";
@@ -51,5 +52,6 @@ export const STORIES: Record<string, ComponentType> = {
   celestial: Celestial,
   "ordinary-days": OrdinaryDays,
   "model-picker": ModelPicker,
+  therapeuo: Therapeuo,
   "animation-archive": AnimationArchive,
 };
