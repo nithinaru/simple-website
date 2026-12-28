@@ -1,5 +1,6 @@
 import NextLink from "next/link";
 import { useEffect, useLayoutEffect, useRef, useState } from "react";
+import { Aka } from "@/components/aka";
 import { Dock, type DockItem, keepDockInView } from "@/components/dock";
 import { LOOK, TEXT_FAMILY, TextureFilters } from "@/components/options";
 import {
@@ -45,8 +46,8 @@ type Link = {
   preview?: string;
   /** the page moves: there's a looping clip beside the screenshot */
   moving?: boolean;
-  /** a link, but without the drawn underline */
-  plain?: boolean;
+  /** what it's really called, for anyone who doesn't know: see Aka */
+  aka?: string;
 };
 /** a phrase that opens the socials when hovered */
 type Net = { net: string };
@@ -72,8 +73,8 @@ const COPY: Token[][] = [
         "#fdb515",
         1.44,
       ],
+      aka: "UC Berkeley",
     },
-    ".",
   ],
   [
     "I'm building the future of dynamic pricing at ",
@@ -92,22 +93,22 @@ const COPY: Token[][] = [
       logo: "idler.ai",
       preview: "idler-widget-factory",
       moving: true,
-      plain: true,
     },
     " (YC S25).",
   ],
   [
-    "Outside of work, I ",
+    "I post ",
+    { text: "creative projects", href: "/projects" },
+    " on X, have traveled to ",
     {
-      text: "travel",
+      text: "50+ countries",
       href: "https://travel.nithinaruswamy.com/",
       preview: "travel",
       moving: true,
     },
-    // the projects page is switched off for now (see next.config.ts)
-    ", play pickleball, and tend my ",
+    " & run ",
     {
-      text: "Private Garden",
+      text: "a design studio",
       href: "https://studio.nithinaruswamy.com",
       icon: "fountain",
       preview: "private-garden",
@@ -387,13 +388,15 @@ export default function Home() {
           </span>
         ) : null}
         <span
-          className={l.href && !l.plain ? "lnk-t" : undefined}
+          className={l.href ? "lnk-t" : undefined}
           style={{ "--pen": underline(seed) } as React.CSSProperties}
         >
           <span className={l.wordless ? "tx sr-only" : "tx"}>{l.text}</span>
         </span>
       </>
     );
+    if (l.aka)
+      return <Aka key={key} word={l.text} means={l.aka} mark={inner} />;
     if (!l.href) {
       return (
         <span key={key} className="lnk fade">
