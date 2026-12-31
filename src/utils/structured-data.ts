@@ -31,6 +31,8 @@ const WEBSITE_ID = `${SITE_URL}/#website`;
 const PROFILE_ID = `${SITE_URL}/#profile`;
 const BOOK_ID = `${SITE_URL}/#jet-set-teen`;
 const PERSON_REF = { "@id": PERSON_ID };
+const LIDCORDION_ID = `${SITE_URL}/#lidcordion`;
+const LIDCORDION_REF = { "@id": LIDCORDION_ID };
 
 // every profile and site that is Nithin's, so search engines can tie them to
 // the one person
@@ -157,7 +159,10 @@ const pressNode = (item: PressItem) => {
           ? { "@type": "Person", name: item.author }
           : undefined,
         publisher: organisation(item.outlet, item.outletUrl ?? item.url),
-        about: PERSON_REF,
+        about:
+          item.about === "lidcordion"
+            ? [LIDCORDION_REF, PERSON_REF]
+            : PERSON_REF,
       };
     case "podcast":
       return {
@@ -219,7 +224,8 @@ const person = {
   subjectOf: pressAboutPerson,
 };
 
-// as reported in the AgriTech Insights and Independent pieces (see PRESS)
+// as reported in the Independent piece (see PRESS), and by AgriTech Insights
+// before that page went away
 const TERRAN_AWARDS = [
   "Second place, 2024 Zuora Climate Action Challenge (Network for Teaching Entrepreneurship)",
   "Top 100 team, 2024-25 Blue Ocean Student Entrepreneur Competition",
@@ -251,6 +257,18 @@ const app = oneDay && {
   author: PERSON_REF,
 };
 
+const lidcordion = {
+  "@type": "SoftwareSourceCode",
+  "@id": LIDCORDION_ID,
+  name: "Lidcordion",
+  url: `${SITE_URL}/projects/lidcordion`,
+  codeRepository: "https://github.com/nithinaru/lidcordion",
+  description: "Turns a MacBook into an accordion, with the lid as the bellows",
+  runtimePlatform: "macOS 14 or later",
+  isAccessibleForFree: true,
+  author: PERSON_REF,
+};
+
 const papers = PAPERS.map((paper) => ({
   "@type": "ScholarlyArticle",
   name: paper.title,
@@ -278,6 +296,7 @@ const GRAPH = {
     ...pressNodes,
     ...founded,
     ...(app ? [app] : []),
+    lidcordion,
     ...papers,
     ...patents,
   ],

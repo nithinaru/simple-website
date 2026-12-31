@@ -582,6 +582,15 @@
   height: var(--tall);
 }
 
+/* a tall clip would run down over the list */
+.v2 .shelf-toy video {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+  max-height: var(--tall);
+  margin: 0 auto;
+}
+
 .shelf-toy :is(.toy-layers, .toy-globe) {
   max-width: var(--tall);
   margin: 0 auto;
