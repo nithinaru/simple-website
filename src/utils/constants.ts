@@ -49,6 +49,8 @@ export type Patent = {
 export type PressItem = {
   slug: string;
   kind: "article" | "podcast";
+  /** the project it's about, by its slug in projects.ts */
+  about?: string;
   title: string;
   outlet: string;
   url: string;
@@ -169,29 +171,53 @@ export const PROJECTS: readonly Project[] = [
 
 export const PRESS: readonly PressItem[] = [
   {
-    slug: "pleasanton-weekly-terran",
+    slug: "macrumors-lidcordion",
     kind: "article",
-    title: "Dublin teen leads agriculture tech startup",
-    outlet: "Pleasanton Weekly",
-    outletUrl: "https://www.pleasantonweekly.com",
-    url: "https://www.pleasantonweekly.com/technology/2025/12/22/dublin-teen-leads-agriculture-tech-startup/",
-    date: "2025-12-22",
-    author: "Jude Strzemp",
+    about: "lidcordion",
+    title: "Free App Turns Your MacBook Into an Accordion",
+    outlet: "MacRumors",
+    outletUrl: "https://www.macrumors.com",
+    url: "https://www.macrumors.com/2026/12/30/app-turns-your-macbook-into-an-accordion/",
+    date: "2026-12-30",
+    author: "Hartley Charlton",
   },
   {
-    slug: "agritech-insights-terran",
+    slug: "ithinkdifferent-lidcordion",
     kind: "article",
+    about: "lidcordion",
+    title: "Lidcordion Is an Accordion You Pump With Your MacBook Lid",
+    outlet: "iThinkDifferent",
+    outletUrl: "https://www.ithinkdiff.com",
+    url: "https://www.ithinkdiff.com/lidcordion-macbook-lid-accordion-app/",
+    date: "2026-12-30",
+    author: "Asma Hussain",
+  },
+  {
+    slug: "analytics-insight-lidcordion",
+    kind: "article",
+    about: "lidcordion",
     title:
-      "Dublin High Senior Revolutionizes Farming with Agritech Innovations",
-    outlet: "AgriTech Insights",
-    outletUrl: "https://agritechinsights.com",
-    url: "https://agritechinsights.com/index.php/2025/12/23/dublin-high-senior-revolutionizes-farming-with-agritech-innovations/",
-    date: "2025-12-23",
-    author: "John Hutton",
+      "MacBook's Hidden Sensor Gets a Musical Upgrade With Free Lidcordion App",
+    outlet: "Analytics Insight",
+    outletUrl: "https://www.analyticsinsight.net",
+    url: "https://www.analyticsinsight.net/news/macbooks-hidden-sensor-gets-a-musical-upgrade-with-free-lidcordion-app",
+    date: "2026-12-30",
+    author: "Soham Halder",
+  },
+  {
+    slug: "gadget-hacks-lidcordion",
+    kind: "article",
+    about: "lidcordion",
+    title: "Lidcordion MacBook Accordion App: How It Works and Setup",
+    outlet: "Gadget Hacks",
+    outletUrl: "https://apple.gadgethacks.com",
+    url: "https://apple.gadgethacks.com/news/lidcordion-macbook-accordion-app-how-it-works-and-setup/",
+    date: "2026-12",
   },
   {
     slug: "independent-terran",
     kind: "article",
+    about: "terran",
     title:
       "Startup Company Led by Students Develops Hydroponics System for Small-Scale Farms",
     outlet: "The Independent",
@@ -199,6 +225,17 @@ export const PRESS: readonly PressItem[] = [
     url: "https://www.independentnews.com/news/dublin_news/startup-company-led-by-students-develops-hydroponics-system-for-small-scale-farms/article_ef16be81-3b20-4c67-8d80-ae59f3b0e4d3.html",
     date: "2026-01-15",
     author: "Sanestina Hunter",
+  },
+  {
+    slug: "pleasanton-weekly-terran",
+    kind: "article",
+    about: "terran",
+    title: "Dublin teen leads agriculture tech startup",
+    outlet: "Pleasanton Weekly",
+    outletUrl: "https://www.pleasantonweekly.com",
+    url: "https://www.pleasantonweekly.com/technology/2025/12/22/dublin-teen-leads-agriculture-tech-startup/",
+    date: "2025-12-22",
+    author: "Jude Strzemp",
   },
   {
     slug: "spotify-jet-set-teen",
