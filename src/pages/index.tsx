@@ -108,9 +108,10 @@ const COPY: Token[][] = [
       preview: "projects",
       moving: true,
     },
-    ", have traveled to ",
+    ", have ",
     {
-      text: "50+ countries",
+      // "travel" in the link text helps google list it under the main result
+      text: "traveled to 50+ countries",
       href: "https://travel.nithinaruswamy.com/",
       preview: "travel",
       moving: true,
