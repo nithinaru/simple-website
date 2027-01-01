@@ -27,7 +27,7 @@ export type Project = {
 
 export const PROJECTS_TITLE = "Projects by Nithin";
 export const PROJECTS_DESCRIPTION =
-  "Things Nithin Aruswamy built, posted on X, researched and painted, with how each one was made.";
+  "Research, Tweets & Creative Showcases of AI";
 
 const REPO = "https://github.com/nithinaru";
 
